@@ -3,6 +3,28 @@
   "scope": "仅明确公开或明确授权公开元数据的成果；不自动扫描对话、Library或本机目录。",
   "artifacts": [
     {
+      "id": "ai-model-selection-20261204",
+      "title": "AI 模型能力与选型 · 2026-12-04",
+      "type": "report",
+      "task": "project-4",
+      "url": "../research/ai-models/index.html",
+      "updatedAt": "2026-12-04",
+      "summary": "AA v5.0.2 全档位成本和智能度图，区分普通 Chat 与 Work/Codex，按任务给模型选择。",
+      "access": "public",
+      "metadataApproved": true
+    },
+    {
+      "id": "ai-model-evidence-20261204",
+      "title": "AI 模型对比 · 数据快照",
+      "type": "dataset",
+      "task": "project-4",
+      "url": "../research/ai-models/2026-12-04.json",
+      "updatedAt": "2026-12-04",
+      "summary": "27 个可追溯点位，成本为 API 基准题成本，不是套餐扣额。",
+      "access": "public",
+      "metadataApproved": true
+    },
+    {
       "id": "upstream-round1",
       "title": "AI上游调研 · 第一轮完整报告",
       "type": "report",
