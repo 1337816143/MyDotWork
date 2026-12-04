@@ -1,0 +1,237 @@
+{
+  "version": "1",
+  "checked": "2026-12-04",
+  "benchmark": "Artificial Analysis Intelligence Index v5.0.2",
+  "cost_unit": "USD per benchmark task, API-equivalent",
+  "minutes_unit": "average minutes per benchmark task",
+  "sources": {
+    "aa": "https://artificialanalysis.ai/models/comparisons/gpt-6-2-astra-vs-gpt-6-2-sol",
+    "provider": "https://artificialanalysis.ai/providers/openai",
+    "leader": "https://artificialanalysis.ai/leaderboards/models",
+    "coding": "https://artificialanalysis.ai/agents/coding-agents/codex",
+    "codingCompare": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-mistral-vibe",
+    "guide": "https://developers.openai.com/api/docs/guides/model-selection",
+    "announcement": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+    "chat": "https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt",
+    "release": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+  },
+  "points": [
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "Low",
+      "score": 41,
+      "cost": 0.18,
+      "minutes": 2,
+      "source": "aa"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "Medium",
+      "score": 52,
+      "cost": 0.41,
+      "minutes": 4.2,
+      "source": "aa"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "High",
+      "score": 55,
+      "cost": 0.56,
+      "minutes": 6.6,
+      "source": "aa"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "xhigh",
+      "score": 56,
+      "cost": 0.65,
+      "minutes": 7.5,
+      "source": "aa"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "Max",
+      "score": 57,
+      "cost": 1.01,
+      "minutes": 12.2,
+      "source": "aa"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "Low",
+      "score": 46,
+      "cost": 0.66,
+      "minutes": 2.5,
+      "source": "aa"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "Medium",
+      "score": 57,
+      "cost": 1.62,
+      "minutes": 5.7,
+      "source": "aa"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "High",
+      "score": 60,
+      "cost": 2.07,
+      "minutes": 8,
+      "source": "aa"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "xhigh",
+      "score": 62,
+      "cost": 2.52,
+      "minutes": 10.3,
+      "source": "aa"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "Max",
+      "score": 62,
+      "cost": 4,
+      "minutes": 18.4,
+      "source": "aa"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "Low",
+      "score": 35,
+      "cost": 0.16,
+      "minutes": 2.6,
+      "source": "provider"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "Medium",
+      "score": 46,
+      "cost": 0.36,
+      "minutes": 6,
+      "source": "provider"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "High",
+      "score": 50,
+      "cost": 0.59,
+      "minutes": 9.8,
+      "source": "provider"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "xhigh",
+      "score": 52,
+      "cost": 0.76,
+      "minutes": 12.7,
+      "source": "provider"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "Max",
+      "score": 55,
+      "cost": 1.27,
+      "minutes": 27.6,
+      "source": "provider"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "Low",
+      "score": 29,
+      "cost": 0.0713,
+      "minutes": 1.5,
+      "source": "provider"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "Medium",
+      "score": 38,
+      "cost": 0.17,
+      "minutes": 3.4,
+      "source": "provider"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "High",
+      "score": 43,
+      "cost": 0.26,
+      "minutes": 5.8,
+      "source": "provider"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "xhigh",
+      "score": 45,
+      "cost": 0.4,
+      "minutes": 8.4,
+      "source": "provider"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "Max",
+      "score": 51,
+      "cost": 0.96,
+      "minutes": 19.1,
+      "source": "provider"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "Low",
+      "score": 10,
+      "cost": 0.0051,
+      "minutes": 0.5,
+      "source": "provider"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "Medium",
+      "score": 18,
+      "cost": 0.0422,
+      "minutes": 2.6,
+      "source": "provider"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "High",
+      "score": 21,
+      "cost": 0.0729,
+      "minutes": 4.4,
+      "source": "provider"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "xhigh",
+      "score": 23,
+      "cost": 0.1,
+      "minutes": 5.6,
+      "source": "provider"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "Max",
+      "score": 28,
+      "cost": 0.15,
+      "minutes": 9,
+      "source": "provider"
+    },
+    {
+      "model": "Claude Fable 5.2 · Default Fallback",
+      "effort": "Max",
+      "score": 65,
+      "cost": 26.54,
+      "minutes": 42,
+      "source": "leader"
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "xhigh",
+      "score": 62,
+      "cost": 6.44,
+      "minutes": 26.4,
+      "source": "leader"
+    }
+  ]
+}
+
