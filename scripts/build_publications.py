@@ -4,8 +4,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLICATIONS = (
+    ('research/unlimited-token/2026-12-05-heavy.json', '05fed95a62341e6a96b65a2342d28454280f11bfb1e62b6520f1d7df4f613ed1'),
     ('research/unlimited-token/2026-12-05.json', '3fe8a459e6be9b3beeb992b89a85b560dbe29e40b60cd151a2bbea69599197a7'),
-    ('research/unlimited-token/index.html', '3fe23171f05b204c0a52e7d486ba55b54256385aeac43a03cdd5e921c6b6aee7'),
+    ('research/unlimited-token/index.html', 'dac22f44906c083baaa1843d4c1055e810589cd364de3310c0088baee9c029ab'),
     ('research/ai-models/index.html', '0c0018049cf62a3ed0eb33ef5843a3042b2e798d151d3736cfc063a9fd62bf6e'),
     ('research/ai-models/2026-12-05.json', 'f0ddf755a4a4076d366a0d7ce489ed7efbabe9da389df41ccb390918b706cc94'),
     ('research/ai-models/2026-12-04.html', 'f61cdba7cb6c8c279e042934969e1779f0de0260142e57ebc416b0bcff9971f5'),
