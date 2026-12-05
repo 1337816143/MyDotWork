@@ -1,0 +1,1425 @@
+{
+  "date": "2026-12-05",
+  "basis": "Artificial Analysis Intelligence Index v5.0.2",
+  "sources": {
+    "openai": "https://artificialanalysis.ai/providers/openai",
+    "cross": "https://artificialanalysis.ai/models/comparisons/gemini-4-neon-vs-claude-sonnet-5-5",
+    "deepseek": "https://artificialanalysis.ai/models/comparisons/deepseek-v4-1-flash-1017-vs-nova-2-0-pro-preview",
+    "market": "https://artificialanalysis.ai/leaderboards/models",
+    "minimax": "https://platform.minimax.io/docs/guides/text-generation",
+    "minimax-m4": "https://www.minimax.io/blog/m4",
+    "rates": "https://learn.chatgpt.com/docs/pricing#token-rates",
+    "official": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan",
+    "deepseek-guide": "https://api-docs.deepseek.com/guides/thinking_mode",
+    "antigravity": "https://antigravity.google/docs/models/",
+    "enterprise": "https://antigravity.google/docs/enterprise/",
+    "agy_cli": "https://antigravity.google/docs/cli/headless/",
+    "codex_catalog": "https://github.com/openai/codex/blob/6c0cee502d215e5df2dd9a303cf2e252229c9e12/codex-rs/models-manager/models.json",
+    "codex_models": "https://learn.chatgpt.com/docs/models",
+    "aa_gh": "https://artificialanalysis.ai/models/comparisons/gemini-4-hydrogen-vs-gemini-4-carbon",
+    "aa_co": "https://artificialanalysis.ai/models/comparisons/gemini-4-argon-vs-claude-opus-5-5"
+  },
+  "labels": {
+    "openai": "AA OpenAI 分档原表",
+    "cross": "AA Gemini × Claude 原表",
+    "deepseek": "AA DeepSeek 分档原表",
+    "market": "AA 全市场原榜",
+    "minimax": "MiniMax 官方档位文档",
+    "minimax-m4": "MiniMax M4 发布说明",
+    "rates": "OpenAI 官方额外积分费率",
+    "official": "OpenAI 套餐用量说明",
+    "deepseek-guide": "DeepSeek 官方推理文档",
+    "antigravity": "Antigravity 官方模型及套餐",
+    "enterprise": "Antigravity 企业档位",
+    "agy_cli": "Antigravity CLI 公开选择器示例",
+    "codex_catalog": "Codex 开源客户端固定版本目录",
+    "codex_models": "Codex 官方可用性与退役规则",
+    "aa_gh": "AA Carbon × Hydrogen 分档",
+    "aa_co": "AA Argon × Opus 分档"
+  },
+  "models": [
+    {
+      "name": "GPT-6.2 Sol",
+      "color": "#15736b",
+      "key": "m0",
+      "points": [
+        {
+          "tier": "low",
+          "score": 41.0,
+          "cost": 0.18,
+          "minutes": 2.1,
+          "source": "openai",
+          "note": "Standard；不混用 Fast、Ultrafast 或 Flex",
+          "actual_quota": null
+        },
+        {
+          "tier": "medium",
+          "score": 52.0,
+          "cost": 0.41,
+          "minutes": 4.4,
+          "source": "openai",
+          "note": "Standard；不混用 Fast、Ultrafast 或 Flex",
+          "actual_quota": null
+        },
+        {
+          "tier": "high",
+          "score": 55.0,
+          "cost": 0.56,
+          "minutes": 6.6,
+          "source": "openai",
+          "note": "Standard；不混用 Fast、Ultrafast 或 Flex",
+          "actual_quota": null
+        },
+        {
+          "tier": "xhigh",
+          "score": 56.0,
+          "cost": 0.65,
+          "minutes": 8.0,
+          "source": "openai",
+          "note": "Standard；不混用 Fast、Ultrafast 或 Flex",
+          "actual_quota": null
+        },
+        {
+          "tier": "max",
+          "score": 57.0,
+          "cost": 1.01,
+          "minutes": 12.4,
+          "source": "openai",
+          "note": "Standard；不混用 Fast、Ultrafast 或 Flex",
+          "actual_quota": null
+        }
+      ],
+      "tiers": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "ultra"
+      ],
+      "notes": " Ultra 是代理协作模式，未当作单模型基准。",
+      "missing": [
+        "ultra"
+      ],
+      "platforms": {
+        "codex": {
+          "tiers": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultra"
+          ],
+          "access": "公开客户端目录；实际显示依账号、客户端与组织策略",
+          "default": "low",
+          "source": "codex_catalog"
+        }
+      },
+      "id": "gpt-6.2-sol"
+    },
+    {
+      "name": "GPT-6.2 Astra",
+      "color": "#334db5",
+      "key": "m1",
+      "points": [
+        {
+          "tier": "low",
+          "score": 46.0,
+          "cost": 0.66,
+          "minutes": 2.5,
+          "source": "openai",
+          "note": "Standard；不混用 Fast、Ultrafast 或 Flex",
+          "actual_quota": null
+        },
+        {
+          "tier": "medium",
+          "score": 57.0,
+          "cost": 1.62,
+          "minutes": 5.9,
+          "source": "openai",
+          "note": "Standard；不混用 Fast、Ultrafast 或 Flex",
+          "actual_quota": null
+        },
+        {
+          "tier": "high",
+          "score": 60.0,
+          "cost": 2.07,
+          "minutes": 8.2,
+          "source": "openai",
+          "note": "Standard；不混用 Fast、Ultrafast 或 Flex",
+          "actual_quota": null
+        },
+        {
+          "tier": "xhigh",
+          "score": 62.0,
+          "cost": 2.52,
+          "minutes": 10.6,
+          "source": "openai",
+          "note": "Standard；不混用 Fast、Ultrafast 或 Flex",
+          "actual_quota": null
+        },
+        {
+          "tier": "max",
+          "score": 62.0,
+          "cost": 4.0,
+          "minutes": 18.4,
+          "source": "openai",
+          "note": "Standard；不混用 Fast、Ultrafast 或 Flex",
+          "actual_quota": null
+        }
+      ],
+      "tiers": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "ultra"
+      ],
+      "notes": " Ultra 是代理协作模式，未当作单模型基准。",
+      "missing": [
+        "ultra"
+      ],
+      "platforms": {
+        "codex": {
+          "tiers": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultra"
+          ],
+          "access": "公开客户端目录；实际显示依账号、客户端与组织策略",
+          "default": "low",
+          "source": "codex_catalog"
+        }
+      },
+      "id": "gpt-6.2-astra"
+    },
+    {
+      "name": "GPT-6.1 Sol",
+      "color": "#9e5414",
+      "key": "m2",
+      "points": [
+        {
+          "tier": "low",
+          "score": 35.0,
+          "cost": 0.16,
+          "minutes": 2.5,
+          "source": "openai",
+          "note": "Standard；不混用 Fast、Ultrafast 或 Flex",
+          "actual_quota": null
+        },
+        {
+          "tier": "medium",
+          "score": 46.0,
+          "cost": 0.36,
+          "minutes": 5.7,
+          "source": "openai",
+          "note": "Standard；不混用 Fast、Ultrafast 或 Flex",
+          "actual_quota": null
+        },
+        {
+          "tier": "high",
+          "score": 50.0,
+          "cost": 0.59,
+          "minutes": 9.5,
+          "source": "openai",
+          "note": "Standard；不混用 Fast、Ultrafast 或 Flex",
+          "actual_quota": null
+        },
+        {
+          "tier": "xhigh",
+          "score": 52.0,
+          "cost": 0.76,
+          "minutes": 12.3,
+          "source": "openai",
+          "note": "Standard；不混用 Fast、Ultrafast 或 Flex",
+          "actual_quota": null
+        },
+        {
+          "tier": "max",
+          "score": 55.0,
+          "cost": 1.27,
+          "minutes": 25.6,
+          "source": "openai",
+          "note": "Standard；不混用 Fast、Ultrafast 或 Flex",
+          "actual_quota": null
+        }
+      ],
+      "tiers": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "ultra"
+      ],
+      "notes": " Ultra 是代理协作模式，未当作单模型基准。",
+      "missing": [
+        "ultra"
+      ],
+      "platforms": {
+        "codex": {
+          "tiers": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultra"
+          ],
+          "access": "公开客户端目录；实际显示依账号、客户端与组织策略",
+          "default": "low",
+          "source": "codex_catalog"
+        }
+      },
+      "id": "gpt-6.1-sol"
+    },
+    {
+      "name": "GPT-6 Astra",
+      "color": "#72438f",
+      "key": "m3",
+      "points": [
+        {
+          "tier": "low",
+          "score": 43.0,
+          "cost": 1.42,
+          "minutes": 3.9,
+          "source": "openai",
+          "note": "Standard；不混用 Fast、Ultrafast 或 Flex",
+          "actual_quota": null
+        },
+        {
+          "tier": "medium",
+          "score": 52.0,
+          "cost": 2.73,
+          "minutes": 7.1,
+          "source": "openai",
+          "note": "Standard；不混用 Fast、Ultrafast 或 Flex",
+          "actual_quota": null
+        },
+        {
+          "tier": "high",
+          "score": 55.0,
+          "cost": 3.24,
+          "minutes": 8.9,
+          "source": "openai",
+          "note": "Standard；不混用 Fast、Ultrafast 或 Flex",
+          "actual_quota": null
+        },
+        {
+          "tier": "xhigh",
+          "score": 55.0,
+          "cost": 3.66,
+          "minutes": 10.5,
+          "source": "openai",
+          "note": "Standard；不混用 Fast、Ultrafast 或 Flex",
+          "actual_quota": null
+        },
+        {
+          "tier": "max",
+          "score": 57.0,
+          "cost": 6.24,
+          "minutes": 20.0,
+          "source": "openai",
+          "note": "Standard；不混用 Fast、Ultrafast 或 Flex",
+          "actual_quota": null
+        }
+      ],
+      "tiers": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "ultra"
+      ],
+      "notes": " Ultra 是代理协作模式，未当作单模型基准。",
+      "missing": [
+        "ultra"
+      ],
+      "platforms": {
+        "codex": {
+          "tiers": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultra"
+          ],
+          "access": "公开客户端目录；实际显示依账号、客户端与组织策略",
+          "default": "low",
+          "source": "codex_catalog"
+        }
+      },
+      "id": "gpt-6-astra"
+    },
+    {
+      "name": "GPT-6.1 Terra",
+      "color": "#467037",
+      "key": "m4",
+      "points": [
+        {
+          "tier": "low",
+          "score": 29.0,
+          "cost": 0.0713,
+          "minutes": 1.5,
+          "source": "openai",
+          "note": "Standard；不混用 Fast、Ultrafast 或 Flex",
+          "actual_quota": null
+        },
+        {
+          "tier": "medium",
+          "score": 38.0,
+          "cost": 0.17,
+          "minutes": 3.5,
+          "source": "openai",
+          "note": "Standard；不混用 Fast、Ultrafast 或 Flex",
+          "actual_quota": null
+        },
+        {
+          "tier": "high",
+          "score": 43.0,
+          "cost": 0.26,
+          "minutes": 6.0,
+          "source": "openai",
+          "note": "Standard；不混用 Fast、Ultrafast 或 Flex",
+          "actual_quota": null
+        },
+        {
+          "tier": "xhigh",
+          "score": 45.0,
+          "cost": 0.4,
+          "minutes": 8.9,
+          "source": "openai",
+          "note": "Standard；不混用 Fast、Ultrafast 或 Flex",
+          "actual_quota": null
+        },
+        {
+          "tier": "max",
+          "score": 51.0,
+          "cost": 0.96,
+          "minutes": 19.9,
+          "source": "openai",
+          "note": "Standard；不混用 Fast、Ultrafast 或 Flex",
+          "actual_quota": null
+        }
+      ],
+      "tiers": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "ultra"
+      ],
+      "notes": " Ultra 是代理协作模式，未当作单模型基准。",
+      "missing": [
+        "ultra"
+      ],
+      "platforms": {
+        "codex": {
+          "tiers": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultra"
+          ],
+          "access": "公开客户端目录；实际显示依账号、客户端与组织策略",
+          "default": "low",
+          "source": "codex_catalog"
+        }
+      },
+      "id": "gpt-6.1-terra"
+    },
+    {
+      "name": "GPT-6 Luna",
+      "color": "#b43268",
+      "key": "m5",
+      "points": [
+        {
+          "tier": "low",
+          "score": 10.0,
+          "cost": 0.0051,
+          "minutes": 0.5,
+          "source": "openai",
+          "note": "Standard；不混用 Fast、Ultrafast 或 Flex",
+          "actual_quota": null
+        },
+        {
+          "tier": "medium",
+          "score": 18.0,
+          "cost": 0.0422,
+          "minutes": 2.6,
+          "source": "openai",
+          "note": "Standard；不混用 Fast、Ultrafast 或 Flex",
+          "actual_quota": null
+        },
+        {
+          "tier": "high",
+          "score": 21.0,
+          "cost": 0.0729,
+          "minutes": 4.2,
+          "source": "openai",
+          "note": "Standard；不混用 Fast、Ultrafast 或 Flex",
+          "actual_quota": null
+        },
+        {
+          "tier": "xhigh",
+          "score": 23.0,
+          "cost": 0.1,
+          "minutes": 5.4,
+          "source": "openai",
+          "note": "Standard；不混用 Fast、Ultrafast 或 Flex",
+          "actual_quota": null
+        },
+        {
+          "tier": "max",
+          "score": 28.0,
+          "cost": 0.15,
+          "minutes": 8.8,
+          "source": "openai",
+          "note": "Standard；不混用 Fast、Ultrafast 或 Flex",
+          "actual_quota": null
+        }
+      ],
+      "tiers": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "notes": "",
+      "missing": [],
+      "platforms": {
+        "codex": {
+          "tiers": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "access": "公开客户端目录；实际显示依账号、客户端与组织策略",
+          "default": "medium",
+          "source": "codex_catalog"
+        }
+      },
+      "id": "gpt-6-luna"
+    },
+    {
+      "name": "MiniMax-M4",
+      "color": "#be3d35",
+      "key": "m6",
+      "points": [
+        {
+          "tier": "max",
+          "score": 47.0,
+          "cost": 1.74,
+          "minutes": 16.6,
+          "source": "market",
+          "note": "MiniMax 官方默认 Max；AA 此版本只见一个可比点",
+          "actual_quota": null
+        }
+      ],
+      "tiers": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "notes": "官方支持 Low / Medium / High / Xhigh / Max，默认 Max；其余 4 档未找到同版可比实测。",
+      "missing": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ]
+    },
+    {
+      "name": "MiniMax-M3.1-Flash",
+      "color": "#984c66",
+      "key": "m7",
+      "points": [
+        {
+          "tier": "max",
+          "score": 29.0,
+          "cost": 0.49,
+          "minutes": 18.6,
+          "source": "market",
+          "note": "MiniMax 官方默认 Max；AA 此版本只见一个可比点",
+          "actual_quota": null
+        }
+      ],
+      "tiers": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "notes": "官方支持 Low / Medium / High / Xhigh / Max，默认 Max；其余 4 档未找到同版可比实测。",
+      "missing": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ]
+    },
+    {
+      "name": "DeepSeek V4.1 Flash 1017",
+      "color": "#294c70",
+      "key": "m8",
+      "points": [
+        {
+          "tier": "non-reasoning",
+          "score": 19.0,
+          "cost": 0.43,
+          "minutes": 6.5,
+          "source": "deepseek",
+          "note": "AA 原始配置",
+          "actual_quota": null
+        },
+        {
+          "tier": "high",
+          "score": 29.0,
+          "cost": 0.46,
+          "minutes": 10.5,
+          "source": "deepseek",
+          "note": "AA 原始配置",
+          "actual_quota": null
+        },
+        {
+          "tier": "max",
+          "score": 32.0,
+          "cost": 0.6,
+          "minutes": 13.7,
+          "source": "deepseek",
+          "note": "AA 原始配置",
+          "actual_quota": null
+        }
+      ],
+      "tiers": [
+        "non-reasoning",
+        "low",
+        "high",
+        "max"
+      ],
+      "notes": "AA 画了关闭推理 / High / Max；Low 缺同版可比点。",
+      "missing": [
+        "low"
+      ]
+    },
+    {
+      "name": "Gemini 4 Neon",
+      "color": "#8a5810",
+      "key": "m9",
+      "points": [
+        {
+          "tier": "low",
+          "score": 44.0,
+          "cost": 0.88,
+          "minutes": 3.9,
+          "source": "cross",
+          "note": "AA 原始配置",
+          "actual_quota": null
+        },
+        {
+          "tier": "medium",
+          "score": 55.0,
+          "cost": 1.9,
+          "minutes": 8.6,
+          "source": "cross",
+          "note": "AA 原始配置",
+          "actual_quota": null
+        },
+        {
+          "tier": "high",
+          "score": 60.0,
+          "cost": 3.74,
+          "minutes": 15.7,
+          "source": "cross",
+          "note": "AA 原始配置",
+          "actual_quota": null
+        },
+        {
+          "tier": "xhigh",
+          "score": 62.0,
+          "cost": 6.44,
+          "minutes": 27.6,
+          "source": "cross",
+          "note": "AA 原始配置",
+          "actual_quota": null
+        }
+      ],
+      "tiers": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "notes": "",
+      "missing": [],
+      "platforms": {
+        "antigravity": {
+          "tiers": [
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "access": "付费 Pro／指定设备试用、Ultra、企业；有权限且未手选时默认",
+          "default": "medium",
+          "source": "antigravity"
+        }
+      }
+    },
+    {
+      "name": "Claude Sonnet 5.5",
+      "color": "#715155",
+      "key": "m10",
+      "points": [
+        {
+          "tier": "low",
+          "score": 26.0,
+          "cost": 0.51,
+          "minutes": 2.5,
+          "source": "cross",
+          "note": "AA 默认回退配置",
+          "actual_quota": null
+        },
+        {
+          "tier": "medium",
+          "score": 31.0,
+          "cost": 0.78,
+          "minutes": 3.8,
+          "source": "cross",
+          "note": "AA 默认回退配置",
+          "actual_quota": null
+        },
+        {
+          "tier": "high",
+          "score": 41.0,
+          "cost": 1.64,
+          "minutes": 7.1,
+          "source": "cross",
+          "note": "AA 默认回退配置",
+          "actual_quota": null
+        },
+        {
+          "tier": "xhigh",
+          "score": 50.0,
+          "cost": 4.09,
+          "minutes": 14.8,
+          "source": "cross",
+          "note": "AA 默认回退配置",
+          "actual_quota": null
+        },
+        {
+          "tier": "max",
+          "score": 55.0,
+          "cost": 10.02,
+          "minutes": 32.1,
+          "source": "cross",
+          "note": "AA 默认回退配置",
+          "actual_quota": null
+        }
+      ],
+      "tiers": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "notes": "AA 的 Default Fallback 口径；不可当原生工具体验。 原图保留 AA Xhigh 点，但 Antigravity 公开档位不含 Xhigh。",
+      "missing": [],
+      "platforms": {
+        "antigravity": {
+          "tiers": [
+            "low",
+            "medium",
+            "high",
+            "max"
+          ],
+          "access": "付费 Pro、Ultra；企业由管理员启用",
+          "default": "medium",
+          "source": "enterprise"
+        }
+      }
+    },
+    {
+      "name": "Qwen4 Max",
+      "color": "#53607a",
+      "key": "m11",
+      "points": [
+        {
+          "tier": "default",
+          "score": 43.0,
+          "cost": 3.27,
+          "minutes": 19.0,
+          "source": "market",
+          "note": "AA 当前快照只有一个纳入的可比点；不表示只提供一个档位",
+          "actual_quota": null
+        }
+      ],
+      "tiers": [
+        "default"
+      ],
+      "notes": "",
+      "missing": []
+    },
+    {
+      "name": "GLM-5.4",
+      "color": "#66733b",
+      "key": "m12",
+      "points": [
+        {
+          "tier": "max",
+          "score": 42.0,
+          "cost": 5.08,
+          "minutes": 14.1,
+          "source": "market",
+          "note": "AA 当前快照只有一个纳入的可比点；不表示只提供一个档位",
+          "actual_quota": null
+        }
+      ],
+      "tiers": [
+        "max"
+      ],
+      "notes": "",
+      "missing": []
+    },
+    {
+      "name": "Kimi K3.1 Pro",
+      "color": "#525b90",
+      "key": "m13",
+      "points": [
+        {
+          "tier": "default",
+          "score": 47.0,
+          "cost": 3.68,
+          "minutes": 39.2,
+          "source": "market",
+          "note": "AA 当前快照只有一个纳入的可比点；不表示只提供一个档位",
+          "actual_quota": null
+        }
+      ],
+      "tiers": [
+        "default"
+      ],
+      "notes": "",
+      "missing": []
+    },
+    {
+      "key": "m14",
+      "name": "GPT-6 Sol",
+      "color": "#4e5b93",
+      "points": [
+        {
+          "tier": "max",
+          "score": 44.0,
+          "cost": 2.47,
+          "minutes": 7.9,
+          "source": "openai",
+          "note": "公开 API 评测，不是平台实测",
+          "actual_quota": null
+        }
+      ],
+      "tiers": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "ultra"
+      ],
+      "notes": " Ultra 是代理协作模式，未当作单模型基准。",
+      "platforms": {
+        "codex": {
+          "tiers": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultra"
+          ],
+          "access": "公开客户端目录；实际显示依账号、客户端与组织策略",
+          "default": "medium",
+          "source": "codex_catalog"
+        }
+      },
+      "id": "gpt-6-sol",
+      "missing": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "ultra"
+      ]
+    },
+    {
+      "key": "m15",
+      "name": "GPT-5.6 Sol",
+      "color": "#176d9e",
+      "points": [],
+      "tiers": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "ultra"
+      ],
+      "notes": " Ultra 是代理协作模式，未当作单模型基准。",
+      "platforms": {
+        "codex": {
+          "tiers": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultra"
+          ],
+          "access": "12 月 2 日起多数 ChatGPT 账号不再出现在选择器；特定例外／旧会话见官方说明",
+          "default": "low",
+          "source": "codex_catalog"
+        }
+      },
+      "id": "gpt-5.6-sol",
+      "missing": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "ultra"
+      ]
+    },
+    {
+      "key": "m16",
+      "name": "GPT-5.6 Terra",
+      "color": "#a57813",
+      "points": [
+        {
+          "tier": "max",
+          "score": 32.0,
+          "cost": 3.73,
+          "minutes": 12.7,
+          "source": "openai",
+          "note": "公开 API 评测，不是平台实测",
+          "actual_quota": null
+        }
+      ],
+      "tiers": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "ultra"
+      ],
+      "notes": " Ultra 是代理协作模式，未当作单模型基准。",
+      "platforms": {
+        "codex": {
+          "tiers": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultra"
+          ],
+          "access": "12 月 2 日起多数 ChatGPT 账号不再出现在选择器；特定例外／旧会话见官方说明",
+          "default": "medium",
+          "source": "codex_catalog"
+        }
+      },
+      "id": "gpt-5.6-terra",
+      "missing": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "ultra"
+      ]
+    },
+    {
+      "key": "m17",
+      "name": "GPT-5.6 Luna",
+      "color": "#a03b20",
+      "points": [
+        {
+          "tier": "max",
+          "score": 24.0,
+          "cost": 0.33,
+          "minutes": 10.8,
+          "source": "openai",
+          "note": "公开 API 评测，不是平台实测",
+          "actual_quota": null
+        }
+      ],
+      "tiers": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "notes": "",
+      "platforms": {
+        "codex": {
+          "tiers": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "access": "兼容旧款；实际选择器以账号下发目录为准",
+          "default": "medium",
+          "source": "codex_catalog"
+        }
+      },
+      "id": "gpt-5.6-luna",
+      "missing": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ]
+    },
+    {
+      "key": "m18",
+      "name": "GPT-5.5",
+      "color": "#827046",
+      "points": [],
+      "tiers": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "notes": "",
+      "platforms": {
+        "codex": {
+          "tiers": [
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "access": "ChatGPT 登录已退役；API Key 不受该退役影响",
+          "default": "medium",
+          "source": "codex_catalog"
+        }
+      },
+      "id": "gpt-5.5",
+      "missing": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ]
+    },
+    {
+      "key": "m19",
+      "name": "Gemini 4 Carbon",
+      "color": "#315f39",
+      "points": [
+        {
+          "tier": "low",
+          "score": 54.0,
+          "cost": 7.19,
+          "minutes": 30.2,
+          "source": "aa_gh",
+          "note": "公开 API 评测，不是平台实测",
+          "actual_quota": null
+        },
+        {
+          "tier": "medium",
+          "score": 58.0,
+          "cost": 6.59,
+          "minutes": 33.1,
+          "source": "aa_gh",
+          "note": "公开 API 评测，不是平台实测",
+          "actual_quota": null
+        },
+        {
+          "tier": "high",
+          "score": 60.0,
+          "cost": 7.76,
+          "minutes": 39.6,
+          "source": "aa_gh",
+          "note": "公开 API 评测，不是平台实测",
+          "actual_quota": null
+        }
+      ],
+      "tiers": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "notes": "",
+      "platforms": {
+        "antigravity": {
+          "tiers": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "access": "付费 Pro／指定设备试用、Ultra、企业",
+          "default": "medium",
+          "source": "agy_cli"
+        }
+      },
+      "missing": []
+    },
+    {
+      "key": "m20",
+      "name": "Gemini 4 Hydrogen",
+      "color": "#7756a2",
+      "points": [
+        {
+          "tier": "low",
+          "score": 27.0,
+          "cost": 0.37,
+          "minutes": 1.6,
+          "source": "aa_gh",
+          "note": "公开 API 评测，不是平台实测",
+          "actual_quota": null
+        },
+        {
+          "tier": "medium",
+          "score": 41.0,
+          "cost": 0.8,
+          "minutes": 4.0,
+          "source": "aa_gh",
+          "note": "公开 API 评测，不是平台实测",
+          "actual_quota": null
+        },
+        {
+          "tier": "high",
+          "score": 51.0,
+          "cost": 1.87,
+          "minutes": 9.2,
+          "source": "aa_gh",
+          "note": "公开 API 评测，不是平台实测",
+          "actual_quota": null
+        },
+        {
+          "tier": "xhigh",
+          "score": 54.0,
+          "cost": 3.16,
+          "minutes": 15.5,
+          "source": "aa_gh",
+          "note": "公开 API 评测，不是平台实测",
+          "actual_quota": null
+        }
+      ],
+      "tiers": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "notes": "",
+      "platforms": {
+        "antigravity": {
+          "tiers": [
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "access": "全部；Free、Plus、普通 Pro 试用默认",
+          "default": "medium",
+          "source": "antigravity"
+        }
+      },
+      "missing": []
+    },
+    {
+      "key": "m21",
+      "name": "Gemini 4 Argon",
+      "color": "#5a70a2",
+      "points": [
+        {
+          "tier": "medium",
+          "score": 48.0,
+          "cost": 8.63,
+          "minutes": 23.5,
+          "source": "aa_co",
+          "note": "公开 API 评测，不是平台实测",
+          "actual_quota": null
+        },
+        {
+          "tier": "high",
+          "score": 51.0,
+          "cost": 7.06,
+          "minutes": 25.5,
+          "source": "aa_co",
+          "note": "公开 API 评测，不是平台实测",
+          "actual_quota": null
+        }
+      ],
+      "tiers": [
+        "medium",
+        "high"
+      ],
+      "notes": "",
+      "platforms": {
+        "antigravity": {
+          "tiers": [
+            "medium",
+            "high"
+          ],
+          "access": "企业；已离开个人套餐目录",
+          "default": "medium",
+          "source": "agy_cli"
+        }
+      },
+      "missing": []
+    },
+    {
+      "key": "m22",
+      "name": "Gemini 3.8 Flash",
+      "color": "#886553",
+      "points": [],
+      "tiers": [
+        "medium",
+        "high"
+      ],
+      "notes": "",
+      "platforms": {
+        "antigravity": {
+          "tiers": [
+            "medium",
+            "high"
+          ],
+          "access": "企业；已离开个人套餐目录",
+          "default": "medium",
+          "source": "agy_cli"
+        }
+      },
+      "missing": [
+        "medium",
+        "high"
+      ]
+    },
+    {
+      "key": "m23",
+      "name": "Gemini 3.7 Flash",
+      "color": "#8c355d",
+      "points": [],
+      "tiers": [
+        "medium",
+        "high"
+      ],
+      "notes": "",
+      "platforms": {
+        "antigravity": {
+          "tiers": [
+            "medium",
+            "high"
+          ],
+          "access": "企业",
+          "default": "medium",
+          "source": "agy_cli"
+        }
+      },
+      "missing": [
+        "medium",
+        "high"
+      ]
+    },
+    {
+      "key": "m24",
+      "name": "Gemini 3.6 Flash",
+      "color": "#395d72",
+      "points": [],
+      "tiers": [
+        "medium",
+        "high"
+      ],
+      "notes": "",
+      "platforms": {
+        "antigravity": {
+          "tiers": [
+            "medium",
+            "high"
+          ],
+          "access": "企业",
+          "default": "medium",
+          "source": "agy_cli"
+        }
+      },
+      "missing": [
+        "medium",
+        "high"
+      ]
+    },
+    {
+      "key": "m25",
+      "name": "Gemini 3.1 Pro",
+      "color": "#596b29",
+      "points": [],
+      "tiers": [
+        "high"
+      ],
+      "notes": "",
+      "platforms": {
+        "antigravity": {
+          "tiers": [
+            "high"
+          ],
+          "access": "企业；公开示例只核到 High，不猜其他档",
+          "default": "high",
+          "source": "agy_cli"
+        }
+      },
+      "missing": [
+        "high"
+      ]
+    },
+    {
+      "key": "m26",
+      "name": "Claude Opus 5.5",
+      "color": "#4e5b93",
+      "points": [
+        {
+          "tier": "low",
+          "score": 35.0,
+          "cost": 0.98,
+          "minutes": 3.0,
+          "source": "aa_co",
+          "note": "公开 API 评测，不是平台实测",
+          "actual_quota": null
+        },
+        {
+          "tier": "medium",
+          "score": 48.0,
+          "cost": 2.45,
+          "minutes": 6.8,
+          "source": "aa_co",
+          "note": "公开 API 评测，不是平台实测",
+          "actual_quota": null
+        },
+        {
+          "tier": "high",
+          "score": 52.0,
+          "cost": 3.46,
+          "minutes": 9.4,
+          "source": "aa_co",
+          "note": "公开 API 评测，不是平台实测",
+          "actual_quota": null
+        },
+        {
+          "tier": "xhigh",
+          "score": 58.0,
+          "cost": 6.05,
+          "minutes": 16.1,
+          "source": "aa_co",
+          "note": "公开 API 评测，不是平台实测",
+          "actual_quota": null
+        },
+        {
+          "tier": "max",
+          "score": 59.0,
+          "cost": 10.04,
+          "minutes": 25.5,
+          "source": "aa_co",
+          "note": "公开 API 评测，不是平台实测",
+          "actual_quota": null
+        }
+      ],
+      "tiers": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "notes": " AA Xhigh 仅用于跨平台参考，不是 Antigravity 的可选档。",
+      "platforms": {
+        "antigravity": {
+          "tiers": [
+            "low",
+            "medium",
+            "high",
+            "max"
+          ],
+          "access": "付费 Pro、Ultra；企业由管理员启用",
+          "default": "medium",
+          "source": "enterprise"
+        }
+      },
+      "missing": []
+    }
+  ],
+  "rates": {
+    "GPT-6.2 Astra": [
+      200,
+      10,
+      1000
+    ],
+    "GPT-6 Astra": [
+      250,
+      25,
+      1250
+    ],
+    "GPT-6.2 Sol": [
+      50,
+      2.5,
+      250
+    ],
+    "GPT-6.1 Sol": [
+      50,
+      2.5,
+      250
+    ],
+    "GPT-6.1 Terra": [
+      25,
+      1.25,
+      125
+    ],
+    "GPT-6 Luna": [
+      2.5,
+      0.25,
+      12.5
+    ]
+  },
+  "evidence_sha256": {
+    "openai-cost.html": "ec24ba7df827302e6023421b33b055c1c42caaa7b3f07fb49abd7300cbfd6fa1",
+    "cross.html": "fcf3bf1d49c046ae667e7d82858d8cd0d62ab5651a9c4577f01353cb6b438bb3",
+    "deepseek-cost.html": "eae1d1d933b48ccc72cc2dc1f952b1224956b3d49baa49f58a87191da48a5ed0",
+    "research_ai-models_2026-12-05.json": "f0ddf755a4a4076d366a0d7ce489ed7efbabe9da389df41ccb390918b706cc94",
+    "codex-pinned.json": "d50b6749506d97e5f334dbabcb666eb1689f423cf3e88cfabdcf3c536b873068",
+    "antigravity.html": "5574ea99b92f19cdcf0363746df7c4f012764878464648b4885acdf9d20bbd7d",
+    "enterprise.html": "49f5858abc1d4b5d45862efc307b76f61c406594a1413dcc473ef34621ac91ea",
+    "headless.html": "06f91eae2d4a6275f64b3ecaa03b17e5437a2a76a0996628e75e811c63a71601",
+    "gemini-4-argon-vs-claude-opus-5-5.html": "cea7cc90c0a632c6daab276239743dfe1bbb495ba134545f93bfc6565e7c0be1",
+    "gemini-4-hydrogen-vs-gemini-4-carbon.html": "cbb2deb221e692c7314aef15f65fbedc9d863d58fd1d902e625eb9a0e9cd4165"
+  },
+  "actual_quota": null,
+  "scope": "2026-12-05 UTC；Antigravity 公开个人与 Enterprise 目录、Codex 官方客户端公开 list 目录；不含隐藏内部模型、任意 API 自定义模型或未经验证的个人账号权限。",
+  "workflow": {
+    "antigravity": "个人付费编排器：规划 Neon（默认）／Carbon／Opus 5.5，执行 Hydrogen（默认）／Neon／Sonnet 5.5。角色档位随套餐及模型；CLI v1.5.14+ 可调执行模型及档位。企业固定 Carbon High + Hydrogen High。相同模型同档位按官方规则直接运行，不产生独立交接。",
+    "codex": "Ultra 为多代理任务模式；Fast 与 Ultrafast 是速度模式，不是推理档位。"
+  },
+  "antigravity_retired": [
+    "GPT-OSS-120b",
+    "Claude Sonnet 4.6 Thinking",
+    "Claude Opus 4.6 Thinking"
+  ]
+}
