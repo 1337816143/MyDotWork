@@ -1,0 +1,180 @@
+{
+  "schema": "mydotwork.unlimited-token.heavy.v1",
+  "observed": "2026-12-05",
+  "verifiedPaidCalls": 0,
+  "fx": "https://www.banque-france.fr/en/statistics/rates-and-prices/exchange-rates-daily-parities-2026-12-04",
+  "groups": [
+    {
+      "id": "uncapped",
+      "label": "一、商称不限 token 总量",
+      "rows": [
+        {
+          "sku": "OhhMyAgent GPT Unlimited",
+          "models": "6.2 Astra",
+          "priceUsd": "$64／30 天",
+          "quota": "商称不限总 token",
+          "limits": "50 RPM／账号；200 RPM／IP；并发、TPM 未公布；Astra 上游容量有限。",
+          "source": "https://ohhmyagent.com/docs"
+        },
+        {
+          "sku": "NEXORA Standard",
+          "models": "6.1 Sol",
+          "priceUsd": "$19／30 天",
+          "quota": "商称没有日/月 token 上限",
+          "limits": "120 RPM、200 万 TPM／池；并发未公布。首页称 Responses，详细文档未列，Codex 未验证。",
+          "source": "https://nexora-app.su/docs"
+        },
+        {
+          "sku": "UnlimitedAI Ultron 日卡",
+          "models": "三个型号",
+          "priceUsd": "$35／24 小时",
+          "quota": "商称不限总 token",
+          "limits": "16 并发；数字 RPM／TPM 未公布；排队可能超时。",
+          "source": "https://unlimitedai.sh/product/ultron-24-hours"
+        },
+        {
+          "sku": "UnlimitedAI All 29",
+          "models": "三个型号",
+          "priceUsd": "$300／28 天",
+          "quota": "商称不限总 token",
+          "limits": "16 并发；数字 RPM／TPM 未公布；排队可能超时。",
+          "source": "https://unlimitedai.sh/product/premium-unlimited-ai-subscription-28-days"
+        },
+        {
+          "sku": "UnlimitedAI Enterprise",
+          "models": "三个型号",
+          "priceUsd": "$1,000／28 天",
+          "quota": "商称不限总 token",
+          "limits": "150 RPM、32 并发，TPM 未公布。",
+          "source": "https://unlimitedai.sh/product/enterprise-unlimited-ai"
+        },
+        {
+          "sku": "UnlimitedAI Ultra Max",
+          "models": "三个型号",
+          "priceUsd": "$1,800／28 天",
+          "quota": "商称不限总 token",
+          "limits": "16 并发；RPM 与 Ultron 同档，无公开数字；只收 USDT／USDC。",
+          "source": "https://unlimitedai.sh/product/ultra-max"
+        },
+        {
+          "sku": "UnlimitedAI Reseller",
+          "models": "三个型号",
+          "priceUsd": "$5,000／28 天",
+          "quota": "商称不限总 token",
+          "limits": "商称不限 RPM 和并发；TPM 无公开数字；仅 USDT／USDC，面向转售，不是个人档。",
+          "source": "https://unlimitedai.sh/product/unlimited-reseller-gateway"
+        },
+        {
+          "sku": "CodexAPI.pro Uncapped",
+          "models": "三个型号",
+          "priceUsd": "$55／7 天；$95／14 天；$195／30 天",
+          "quota": "不设 5 小时或 24 小时用量窗；购买连续可用时段",
+          "limits": "共享容量与公平排队，失败不倒回时钟；RPM／TPM／并发未公布。",
+          "source": "https://codexapi.pro/docs"
+        }
+      ]
+    },
+    {
+      "id": "heavy",
+      "label": "二、超高量但有明示上限",
+      "rows": [
+        {
+          "sku": "OhhMyAgent GPT Max",
+          "models": "6.2 Astra",
+          "priceUsd": "$13.50／30 天",
+          "quota": "6.75 亿站内 token",
+          "limits": "50 RPM／账号；200 RPM／IP；并发／TPM 未公布；缓存输入也占额度。",
+          "source": "https://ohhmyagent.com/"
+        },
+        {
+          "sku": "OhhMyAgent GPT 1B",
+          "models": "6.2 Astra",
+          "priceUsd": "$22.22／30 天",
+          "quota": "10 亿站内 token",
+          "limits": "50 RPM／账号；200 RPM／IP；并发／TPM 未公布；缓存输入也占额度。",
+          "source": "https://ohhmyagent.com/"
+        },
+        {
+          "sku": "OhhMyAgent GPT 2B",
+          "models": "6.2 Astra",
+          "priceUsd": "$44.44／30 天",
+          "quota": "20 亿站内 token",
+          "limits": "50 RPM／账号；200 RPM／IP；并发／TPM 未公布；缓存输入也占额度。",
+          "source": "https://ohhmyagent.com/"
+        },
+        {
+          "sku": "QCode 日额 35",
+          "models": "三个型号",
+          "priceUsd": "$53.57／30 天",
+          "quota": "$35／天；满用 30 天 $1,050",
+          "limits": "5 并发／Key；个人 GPT 价格表称不设 RPM；北京时间 0 点清日额，不能跨天攒。",
+          "source": "https://qcode.cc/en/pricing"
+        },
+        {
+          "sku": "QCode 日额 50",
+          "models": "三个型号",
+          "priceUsd": "$74.29／30 天",
+          "quota": "$50／天；满用 30 天 $1,500",
+          "limits": "5 并发／Key；个人 GPT 价格表称不设 RPM；不能跨天攒。",
+          "source": "https://qcode.cc/en/pricing"
+        },
+        {
+          "sku": "QCode 日额 85",
+          "models": "三个型号",
+          "priceUsd": "$122.86／30 天",
+          "quota": "$85／天；满用 30 天 $2,550",
+          "limits": "5 并发／Key；个人 GPT 价格表称不设 RPM；不能跨天攒。",
+          "source": "https://qcode.cc/en/pricing"
+        },
+        {
+          "sku": "QCode 尊享",
+          "models": "三个型号",
+          "priceUsd": "$252.57／30 天（美元价目）",
+          "quota": "$4,000／月池；无日限",
+          "limits": "10 并发／Key；个人 GPT 价目称不设 RPM，TPM 未公布。人民币 ¥1,768 是另一个挂牌，参考汇率约 $265.04，不是美元结算价。",
+          "source": "https://qcode.cc/en/pricing"
+        },
+        {
+          "sku": "QCode 团队",
+          "models": "三个型号",
+          "priceUsd": "$257／份／月 + 首次 $29；一份首月 $286",
+          "quota": "$4,000／份／月池，无日限；可按份扩充",
+          "limits": "35 并发／份；未用不滚入下月；不同份数单价以公开配置报价或结算为准。",
+          "source": "https://qcode.cc/en/enterprise"
+        },
+        {
+          "sku": "CodeI Lab Ultra",
+          "models": "三个型号",
+          "priceUsd": "$99.90／30 天",
+          "quota": "$1,500 站内月池，用完停止",
+          "limits": "数字 RPM、TPM、并发未公布；网站可能有地域限制，勿当作必然可买。",
+          "source": "https://www.codeilab.com/pricing?plan=trial"
+        },
+        {
+          "sku": "CodeI Lab Business $3,000 池",
+          "models": "三个型号",
+          "priceUsd": "一次付 $200",
+          "quota": "$3,000 站内预付余额；商称不过期，无月重置",
+          "limits": "数字 RPM、TPM、并发未公布；现有 Ultra 或定制月额度超过 $2,000 可转换，其他账户须审核。",
+          "source": "https://www.codeilab.com/business"
+        },
+        {
+          "sku": "CodeI Lab Business $10,000 池",
+          "models": "三个型号",
+          "priceUsd": "一次付 $500",
+          "quota": "$10,000 站内预付余额；商称不过期，无月重置",
+          "limits": "同 Business 资格与限速；没有额度无限承诺。",
+          "source": "https://www.codeilab.com/business"
+        },
+        {
+          "sku": "StartupAPI Max Unlimited",
+          "models": "6.2 Sol、6.2 Astra",
+          "priceUsd": "约 $53.76（₹4,999；周期须在结算确认）",
+          "quota": "滚动 5 小时 2,000、7 天 10,000 加权单位",
+          "limits": "较长请求会消耗多个单位，不能拿单位冒充请求数或累计 token；套餐级数字 RPM／并发未核清。",
+          "source": "https://startupapi.io/docs/models"
+        }
+      ]
+    }
+  ]
+}
