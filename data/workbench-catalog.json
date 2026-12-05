@@ -3,11 +3,22 @@
   "scope": "仅明确公开或明确授权公开元数据的成果；不自动扫描对话、Library或本机目录。",
   "artifacts": [
     {
+      "id": "ai-model-selection-20261205",
+      "title": "AI 模型能力与选型 · 跨厂商评测图",
+      "type": "report",
+      "task": "project-4",
+      "url": "../research/ai-models/index.html",
+      "updatedAt": "2026-12-05",
+      "summary": "含 MiniMax、DeepSeek、Kimi、通义、智谱等，分别画综合能力、编程、缺陷修复和用户盲测；保留 GPT 五型号五档。",
+      "access": "public",
+      "metadataApproved": true
+    },
+    {
       "id": "ai-model-selection-20261204",
       "title": "AI 模型能力与选型 · 2026-12-04",
       "type": "report",
       "task": "project-4",
-      "url": "../research/ai-models/index.html",
+      "url": "../research/ai-models/2026-12-04.html",
       "updatedAt": "2026-12-04",
       "summary": "AA v5.0.2 全档位成本和智能度图，区分普通 Chat 与 Work/Codex，按任务给模型选择。",
       "access": "public",

@@ -4,7 +4,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLICATIONS = (
-    ('research/ai-models/index.html', 'f61cdba7cb6c8c279e042934969e1779f0de0260142e57ebc416b0bcff9971f5'),
+    ('research/ai-models/index.html', '0c0018049cf62a3ed0eb33ef5843a3042b2e798d151d3736cfc063a9fd62bf6e'),
+    ('research/ai-models/2026-12-05.json', 'f0ddf755a4a4076d366a0d7ce489ed7efbabe9da389df41ccb390918b706cc94'),
+    ('research/ai-models/2026-12-04.html', 'f61cdba7cb6c8c279e042934969e1779f0de0260142e57ebc416b0bcff9971f5'),
     ('research/ai-models/2026-12-04.json', '0b5d0c39e760e6c55b62bdf9b3943bb347d6e8358f13dd167bc2fba9057506b6'),
     ('research/vpn/index.html', 'fc5787bbba50443336e09ad2a735cc0af6d2c9a2baafb46cb367be4677feb05f'),
     ('research/vpn/evidence.json', 'b7e5f0eabdfeb4ecb760f1fafb07f8a68525a76cdae46cb3953de73972ded2b8'),

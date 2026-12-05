@@ -1,4 +1,819 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 模型能力与选型 · 2026-12-04</title><style>body{margin:0;background:#edf2fa;color:#17253a;font:16px/1.72 system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:24px}header,section{background:#fff;border:1px solid #dce4f0;border-radius:20px;padding:clamp(15px,3vw,30px);margin:16px 0}h1,h2,h3{line-height:1.24}h1{font-size:clamp(28px,5vw,48px);margin:12px 0}h2{font-size:24px}a{color:#164d96}svg{display:block;width:100%;height:auto}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}th,td{padding:10px;border-bottom:1px solid #e1e8f2;white-space:nowrap}small{display:block;color:#52637e}.dot{display:inline-block;width:.65em;height:.65em;border:1px solid #334a62;border-radius:50%;margin-right:.55em}li{margin:.4em 0}.eyebrow{color:#405b7c;text-transform:uppercase;letter-spacing:.08em;font-weight:bold;font-size:.85em}summary{cursor:pointer;color:#164d96}svg circle:hover{r:8}@media(max-width:610px){main{padding:12px}.chart svg{min-width:640px}}</style><main><header><p class="eyebrow">模型选型 · 2026-12-04 · v1</p><h1>哪个模型适合哪种活？</h1><p><strong>普通 Chat：GPT-6.2 Thinking 做日常深度任务，真正困难时单独选 6 Pro。Work / Codex：6.2 Sol Medium 做主力，复杂任务升 High 或 xhigh，Astra 留给失败代价高的任务。</strong></p><p><a href="../../dashboard/index.html">返回工作台</a> · <a href="2026-12-04.json">下载数据</a> · <a href="#chart">看图</a> · <a href="#use">按任务选</a> · <a href="#evidence">核对证据</a></p></header>
-<section id="chart"><h2>智能度 × 每题成本</h2><p>非官方独立实测：Artificial Analysis Intelligence Index v5.0.2。横轴对数，单位 USD／基准题；越靠左上，表示在该基准下分数更高且成本更低。同型号连线仅表示档位顺序。</p><div class="scroll chart" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ct cd" viewBox="0 0 1000 620" font-family="system-ui,sans-serif" font-size="14"><title id="ct">AI model intelligence vs cost per task</title><desc id="cd">Artificial Analysis v5.0.2. A log-axis scatter plot with 27 verified points. The data table lists every point.</desc><rect width="1000" height="620" rx="20" fill="#101a2e"/><text x="80" y="35" fill="white" font-size="24" font-weight="700">Intelligence vs. cost per task</text><text x="80" y="57" fill="#bac8e1">Artificial Analysis v5.0.2 · checked 2026-12-04 · selected standard API variants</text><g fill="#b8c8e0" stroke="none"><path stroke="#343f58" d="M101.51093053121402 70V450"/><text x="101.51093053121402" y="475" text-anchor="middle">0.005</text><path stroke="#343f58" d="M168.3299838317357 70V450"/><text x="168.3299838317357" y="475" text-anchor="middle">0.01</text><path stroke="#343f58" d="M274.23567764675073 70V450"/><text x="274.23567764675073" y="475" text-anchor="middle">0.03</text><path stroke="#343f58" d="M390.2980742645147 70V450"/><text x="390.2980742645147" y="475" text-anchor="middle">0.1</text><path stroke="#343f58" d="M496.2037680795297 70V450"/><text x="496.2037680795297" y="475" text-anchor="middle">0.3</text><path stroke="#343f58" d="M612.2661646972938 70V450"/><text x="612.2661646972938" y="475" text-anchor="middle">1</text><path stroke="#343f58" d="M718.1718585123089 70V450"/><text x="718.1718585123089" y="475" text-anchor="middle">3</text><path stroke="#343f58" d="M834.2342551300727 70V450"/><text x="834.2342551300727" y="475" text-anchor="middle">10</text><path stroke="#343f58" d="M940.1399489450879 70V450"/><text x="940.1399489450879" y="475" text-anchor="middle">30</text><path stroke="#343f58" d="M80 419.8412698412698H955"/><text x="68" y="423.8412698412698" text-anchor="end">10</text><path stroke="#343f58" d="M80 359.5238095238095H955"/><text x="68" y="363.5238095238095" text-anchor="end">20</text><path stroke="#343f58" d="M80 299.2063492063492H955"/><text x="68" y="303.2063492063492" text-anchor="end">30</text><path stroke="#343f58" d="M80 238.88888888888889H955"/><text x="68" y="242.88888888888889" text-anchor="end">40</text><path stroke="#343f58" d="M80 178.57142857142856H955"/><text x="68" y="182.57142857142856" text-anchor="end">50</text><path stroke="#343f58" d="M80 118.25396825396825H955"/><text x="68" y="122.25396825396825" text-anchor="end">60</text><path stroke="#343f58" d="M80 88.09523809523813H955"/><text x="68" y="92.09523809523813" text-anchor="end">65</text></g><g fill="#53d4ff"><polyline points="446.9604247622874,232.85714285714286 526.3165367886281,166.5079365079365 556.3719419037495,148.41269841269843 570.7388997258302,142.38095238095235 613.2253717838732,136.34920634920638" fill="none" stroke="#53d4ff" stroke-width="2.5"/><circle cx="446.9604247622874" cy="232.85714285714286" r="5.2" fill="#53d4ff" stroke="#101a2e" stroke-width="1.5"><title>GPT-6.2 Sol Low · 41 / $0.18 / 2 min</title></circle><circle cx="526.3165367886281" cy="166.5079365079365" r="5.2" fill="#53d4ff" stroke="#101a2e" stroke-width="1.5"><title>GPT-6.2 Sol Medium · 52 / $0.41 / 4.2 min</title></circle><circle cx="556.3719419037495" cy="148.41269841269843" r="5.2" fill="#53d4ff" stroke="#101a2e" stroke-width="1.5"><title>GPT-6.2 Sol High · 55 / $0.56 / 6.6 min</title></circle><circle cx="570.7388997258302" cy="142.38095238095235" r="5.2" fill="#53d4ff" stroke="#101a2e" stroke-width="1.5"><title>GPT-6.2 Sol xhigh · 56 / $0.65 / 7.5 min</title></circle><circle cx="613.2253717838732" cy="136.34920634920638" r="5.2" fill="#53d4ff" stroke="#101a2e" stroke-width="1.5"><title>GPT-6.2 Sol Max · 57 / $1.01 / 12.2 min</title></circle></g><g fill="#ffa260"><polyline points="572.2106766625079,202.69841269841268 658.7718123923174,136.34920634920638 682.4014989117513,118.25396825396825 701.3642762332579,106.1904761904762 745.9042712983371,106.1904761904762" fill="none" stroke="#ffa260" stroke-width="2.5"/><circle cx="572.2106766625079" cy="202.69841269841268" r="5.2" fill="#ffa260" stroke="#101a2e" stroke-width="1.5"><title>GPT-6.2 Astra Low · 46 / $0.66 / 2.5 min</title></circle><circle cx="658.7718123923174" cy="136.34920634920638" r="5.2" fill="#ffa260" stroke="#101a2e" stroke-width="1.5"><title>GPT-6.2 Astra Medium · 57 / $1.62 / 5.7 min</title></circle><circle cx="682.4014989117513" cy="118.25396825396825" r="5.2" fill="#ffa260" stroke="#101a2e" stroke-width="1.5"><title>GPT-6.2 Astra High · 60 / $2.07 / 8 min</title></circle><circle cx="701.3642762332579" cy="106.1904761904762" r="5.2" fill="#ffa260" stroke="#101a2e" stroke-width="1.5"><title>GPT-6.2 Astra xhigh · 62 / $2.52 / 10.3 min</title></circle><circle cx="745.9042712983371" cy="106.1904761904762" r="5.2" fill="#ffa260" stroke="#101a2e" stroke-width="1.5"><title>GPT-6.2 Astra Max · 62 / $4.00 / 18.4 min</title></circle></g><g fill="#bac1d6"><polyline points="435.6061970338223,269.04761904761904 513.7794780628091,202.69841269841268 561.4026232949877,178.57142857142856 585.8105853703184,166.5079365079365 635.3072784177045,148.41269841269843" fill="none" stroke="#bac1d6" stroke-width="2.5"/><circle cx="435.6061970338223" cy="269.04761904761904" r="5.2" fill="#bac1d6" stroke="#101a2e" stroke-width="1.5"><title>GPT-6.1 Sol Low · 35 / $0.16 / 2.6 min</title></circle><circle cx="513.7794780628091" cy="202.69841269841268" r="5.2" fill="#bac1d6" stroke="#101a2e" stroke-width="1.5"><title>GPT-6.1 Sol Medium · 46 / $0.36 / 6 min</title></circle><circle cx="561.4026232949877" cy="178.57142857142856" r="5.2" fill="#bac1d6" stroke="#101a2e" stroke-width="1.5"><title>GPT-6.1 Sol High · 50 / $0.59 / 9.8 min</title></circle><circle cx="585.8105853703184" cy="166.5079365079365" r="5.2" fill="#bac1d6" stroke="#101a2e" stroke-width="1.5"><title>GPT-6.1 Sol xhigh · 52 / $0.76 / 12.7 min</title></circle><circle cx="635.3072784177045" cy="148.41269841269843" r="5.2" fill="#bac1d6" stroke="#101a2e" stroke-width="1.5"><title>GPT-6.1 Sol Max · 55 / $1.27 / 27.6 min</title></circle></g><g fill="#a8e981"><polyline points="357.6886377411516,305.23809523809524 441.4503812851438,250.95238095238093 482.4089158940943,220.7936507936508 523.9361808655581,208.73015873015873 608.330944149359,172.53968253968253" fill="none" stroke="#a8e981" stroke-width="2.5"/><circle cx="357.6886377411516" cy="305.23809523809524" r="5.2" fill="#a8e981" stroke="#101a2e" stroke-width="1.5"><title>GPT-6.1 Terra Low · 29 / $0.0713 / 1.5 min</title></circle><circle cx="441.4503812851438" cy="250.95238095238093" r="5.2" fill="#a8e981" stroke="#101a2e" stroke-width="1.5"><title>GPT-6.1 Terra Medium · 38 / $0.17 / 3.4 min</title></circle><circle cx="482.4089158940943" cy="220.7936507936508" r="5.2" fill="#a8e981" stroke="#101a2e" stroke-width="1.5"><title>GPT-6.1 Terra High · 43 / $0.26 / 5.8 min</title></circle><circle cx="523.9361808655581" cy="208.73015873015873" r="5.2" fill="#a8e981" stroke="#101a2e" stroke-width="1.5"><title>GPT-6.1 Terra xhigh · 45 / $0.40 / 8.4 min</title></circle><circle cx="608.330944149359" cy="172.53968253968253" r="5.2" fill="#a8e981" stroke="#101a2e" stroke-width="1.5"><title>GPT-6.1 Terra Max · 51 / $0.96 / 19.1 min</title></circle></g><g fill="#bd9bff"><polyline points="103.41989423460076,419.8412698412698 307.12939449553926,371.58730158730157 359.82796585626784,353.4920634920635 390.2980742645147,341.42857142857144 429.3847147790081,311.26984126984127" fill="none" stroke="#bd9bff" stroke-width="2.5"/><circle cx="103.41989423460076" cy="419.8412698412698" r="5.2" fill="#bd9bff" stroke="#101a2e" stroke-width="1.5"><title>GPT-6 Luna Low · 10 / $0.0051 / 0.5 min</title></circle><circle cx="307.12939449553926" cy="371.58730158730157" r="5.2" fill="#bd9bff" stroke="#101a2e" stroke-width="1.5"><title>GPT-6 Luna Medium · 18 / $0.0422 / 2.6 min</title></circle><circle cx="359.82796585626784" cy="353.4920634920635" r="5.2" fill="#bd9bff" stroke="#101a2e" stroke-width="1.5"><title>GPT-6 Luna High · 21 / $0.0729 / 4.4 min</title></circle><circle cx="390.2980742645147" cy="341.42857142857144" r="5.2" fill="#bd9bff" stroke="#101a2e" stroke-width="1.5"><title>GPT-6 Luna xhigh · 23 / $0.10 / 5.6 min</title></circle><circle cx="429.3847147790081" cy="311.26984126984127" r="5.2" fill="#bd9bff" stroke="#101a2e" stroke-width="1.5"><title>GPT-6 Luna Max · 28 / $0.15 / 9 min</title></circle></g><g fill="#ff8dbe"><circle cx="928.3267325485264" cy="88.09523809523813" r="5.2" fill="#ff8dbe" stroke="#101a2e" stroke-width="1.5"><title>Claude Fable 5.2 · Default Fallback Max · 65 / $26.54 / 42 min</title></circle></g><g fill="#f7df76"><circle cx="791.8130160532135" cy="106.1904761904762" r="5.2" fill="#f7df76" stroke="#101a2e" stroke-width="1.5"><title>Gemini 4 Neon xhigh · 62 / $6.44 / 26.4 min</title></circle></g><circle cx="85" cy="512" r="5" fill="#53d4ff"/><text x="97" y="516" fill="#e6edff">GPT-6.2 Sol</text><circle cx="397" cy="512" r="5" fill="#ffa260"/><text x="409" y="516" fill="#e6edff">GPT-6.2 Astra</text><circle cx="709" cy="512" r="5" fill="#bac1d6"/><text x="721" y="516" fill="#e6edff">GPT-6.1 Sol</text><circle cx="85" cy="538" r="5" fill="#a8e981"/><text x="97" y="542" fill="#e6edff">GPT-6.1 Terra</text><circle cx="397" cy="538" r="5" fill="#bd9bff"/><text x="409" y="542" fill="#e6edff">GPT-6 Luna</text><circle cx="709" cy="538" r="5" fill="#ff8dbe"/><text x="721" y="542" fill="#e6edff">Claude Fable 5.2 · Default Fallback</text><circle cx="85" cy="564" r="5" fill="#f7df76"/><text x="97" y="568" fill="#e6edff">Gemini 4 Neon</text><text x="520" y="594" text-anchor="middle" fill="#b8c8e0">USD per benchmark task · logarithmic scale · not a subscription usage charge</text></svg></div><p>范围：5 个 GPT 型号各 5 个推理档位，加 2 个外厂参照点；不代表全球全模型。外厂参照未在本文绘制全部档位。悬停显点位；手机可看下表。</p><div class="scroll" tabindex="0"><table><caption>智能度指数 / USD 每题；次行为平均推理用时</caption><thead><tr><th scope="col">型号</th><th scope="col">Low</th><th scope="col">Medium</th><th scope="col">High</th><th scope="col">xhigh</th><th scope="col">Max</th></tr></thead><tbody><tr><th scope="row"><span class="dot" style="background:#53d4ff"></span>GPT-6.2 Sol</th><td>41 / $0.18<small>2 分钟</small></td><td>52 / $0.41<small>4.2 分钟</small></td><td>55 / $0.56<small>6.6 分钟</small></td><td>56 / $0.65<small>7.5 分钟</small></td><td>57 / $1.01<small>12.2 分钟</small></td></tr><tr><th scope="row"><span class="dot" style="background:#ffa260"></span>GPT-6.2 Astra</th><td>46 / $0.66<small>2.5 分钟</small></td><td>57 / $1.62<small>5.7 分钟</small></td><td>60 / $2.07<small>8 分钟</small></td><td>62 / $2.52<small>10.3 分钟</small></td><td>62 / $4.00<small>18.4 分钟</small></td></tr><tr><th scope="row"><span class="dot" style="background:#bac1d6"></span>GPT-6.1 Sol</th><td>35 / $0.16<small>2.6 分钟</small></td><td>46 / $0.36<small>6 分钟</small></td><td>50 / $0.59<small>9.8 分钟</small></td><td>52 / $0.76<small>12.7 分钟</small></td><td>55 / $1.27<small>27.6 分钟</small></td></tr><tr><th scope="row"><span class="dot" style="background:#a8e981"></span>GPT-6.1 Terra</th><td>29 / $0.0713<small>1.5 分钟</small></td><td>38 / $0.17<small>3.4 分钟</small></td><td>43 / $0.26<small>5.8 分钟</small></td><td>45 / $0.40<small>8.4 分钟</small></td><td>51 / $0.96<small>19.1 分钟</small></td></tr><tr><th scope="row"><span class="dot" style="background:#bd9bff"></span>GPT-6 Luna</th><td>10 / $0.0051<small>0.5 分钟</small></td><td>18 / $0.0422<small>2.6 分钟</small></td><td>21 / $0.0729<small>4.4 分钟</small></td><td>23 / $0.10<small>5.6 分钟</small></td><td>28 / $0.15<small>9 分钟</small></td></tr><tr><th scope="row"><span class="dot" style="background:#ff8dbe"></span>Claude Fable 5.2 · Default Fallback</th><td>—</td><td>—</td><td>—</td><td>—</td><td>65 / $26.54<small>42 分钟</small></td></tr><tr><th scope="row"><span class="dot" style="background:#f7df76"></span>Gemini 4 Neon</th><td>—</td><td>—</td><td>—</td><td>62 / $6.44<small>26.4 分钟</small></td><td>—</td></tr></tbody></table></div><p>— 表示本报告未纳入，不代表不可用。AA 的成本按基准任务价格和用量加权，不是你的实际任务账单、Codex 周额度或积分费。用时为基准/API，不是你从提需求到完成返工的总时间。</p><p><a href="https://artificialanalysis.ai/models/comparisons/gpt-6-2-astra-vs-gpt-6-2-sol">AA 双型号原始交互图</a> · <a href="https://artificialanalysis.ai/providers/openai">AA OpenAI 全档位表</a> · <a href="https://artificialanalysis.ai/leaderboards/models">AA 跨厂商榜单</a></p></section>
-<section id="use"><h2>按任务选，不按排行榜硬套</h2><ul><li><b>查词、短翻译、润色一两句：</b>普通 Chat 用 Instant。完整 IELTS 口语稿、多段修改或长文结构，用 6.2 Thinking Medium 起步。</li><li><b>论文精读、指标推导、普通 Python/R、GIS 流程：</b>Chat 选 6.2 Thinking；在 Work/Codex 用 Sol Medium。单位、样本筛选或变量定义有冲突，再升 High，并回查原文、页码和代码输出。</li><li><b>跨文件重构、难 Bug、大型网站：</b>Work/Codex 先试 6.2 Sol High/xhigh，先写验收测试；若仍反复失败、依赖链陌生或返工代价高，再交 Astra 独立复核。</li><li><b>开题研究方案、矛盾证据、复杂科学分析或重要最终交付：</b>Work/Codex 里可直接试 6.2 Astra High；普通对话则可在有权限时另选 GPT-6 Pro，它不是 6.2 Astra。任何档位都不代替原始资料和复现。</li><li><b>看地图、图表、截图，操作浏览器或桌面软件：</b>单纯识别界面、校对图例与操作记录可先试 6.1 Terra Medium。若涉及遥感分类结论、统计推断或地图与正文不一致，用 Sol/Astra 复核。</li><li><b>字段抽取、固定格式重排、重复巡检：</b>Work/Codex 用 GPT-6 Luna Low/Medium 起步，给明确验收规则；不拿它做无标准的开放性科研判断。</li></ul><p><a href="https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt">普通 Chat 型号说明</a>：GPT-6.2 有 Instant 和 Thinking；Pro 仍是 GPT-6 Pro。<a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes">Work/Codex 发布说明</a>与<a href="https://developers.openai.com/api/docs/guides/model-selection">官方选型指南</a>另列 Astra、Sol、Terra、Luna。实际可选项依套餐、客户端与工作区而定。</p></section>
-<section id="evidence"><h2>为什么把主力从 6.1 Sol 移到 6.2 Sol？</h2><ul><li>在同一版 AA 指数，6.2 Sol Medium 与 6.1 Sol xhigh 都是 52 分；前者 $0.41 / 4.2 分钟，后者 $0.76 / 12.7 分钟。仅在该测试中，前者成本约低 46%、平均用时约短 67%，不是套餐节省承诺。</li><li>6.2 Sol xhigh→Max：56→57，$0.65→$1.01，7.5→12.2 分钟；Astra xhigh→Max 都显示 62 分，$2.52→$4.00。整数同分不能证明等价，但不足以建议常开 Max。</li><li>独立编码代理基准 AA Coding Agent Index v2.1：Codex + Astra Max 53 分、$5.12/题、25.1 分钟；Codex + Sol Max 49 分、$1.22/题、17.5 分钟。编码图与综合能力图不是同一基准；这些 Max 实测不能代替 xhigh 的实测。<a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-mistral-vibe">看原始编码表</a></li><li>OpenAI 官方内部 GDPval v2：6.2 Sol 相对 6.1 Sol 提升 5.3 个百分点；6.2 Astra 相对 6 Astra 提升 6.2 个百分点。仅适用于该测试，不能和 AA 的指数相加。<a href="https://openai.com/index/introducing-gpt-6-2-astra-sol/">看官方原始发布与评测条件</a></li></ul><p><b>仍待验证：</b>没有同套餐、同仓库、同验收的个人额度 A/B；旧版 AA v4.x 不与本页 v5.0.2 直接比绝对分数。小数和用时可能随 AA 刷新而变，本页保留核查时的观测值。</p></section></main></html>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 模型能力与选型 · 跨厂商评测图</title><style>
+body{margin:0;background:#edf4f7;color:#172b3a;font:16px/1.65 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:20px}header,section{margin:14px 0;background:#fff;border:1px solid #d5e4ed;border-radius:16px;padding:clamp(14px,3.5vw,32px)}header{border-top:5px solid #176780}h1,h2,h3{line-height:1.25}h1{font-size:clamp(27px,5vw,46px);margin:8px 0}p{margin:.65em 0}a,summary{color:#0b5984}nav,.legend{display:flex;gap:13px;flex-wrap:wrap}nav a{padding:5px 8px;border:1px solid #c9dfe7;border-radius:8px}small,.muted{color:#4c6575}.scroll{max-width:100%;overflow:auto}svg{display:block;width:100%;min-width:780px;height:auto;font-size:13px}svg .pointLabel{font-size:11px;font-weight:600;paint-order:stroke;stroke:white;stroke-width:2.8px;stroke-linejoin:round}table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}th,td{padding:7px 10px;border-bottom:1px solid #e1ebf0;white-space:nowrap}th{background:#e9f3f8}details{margin:12px 0}summary{cursor:pointer;font-weight:650}section:target{border-color:#176780}@media(max-width:620px){main{padding:10px}}
+</style></head><body><main><header><p class="muted">MYDOTWORK · 2026-12-05 公开快照</p><h1>AI 模型能力与选型</h1><p>不只比 GPT。把多厂商综合能力、编程代理、真实缺陷修复和用户偏好拆开看。</p>
+<nav><a href="#market">综合全市场</a><a href="#gpt">GPT 分档</a><a href="#coding">编程代理</a><a href="#bugs">缺陷修复</a><a href="#arena">Arena 盲测</a><a href="#allowance">套餐与实用选型</a><a href="#sources">项目与原图</a></nav>
+<p><a href="../../dashboard/index.html">返回工作台</a> · <a href="2026-12-04.html">12 月 4 日完整原图存档</a> · <a href="2026-12-05.json">下载本次数据 JSON</a></p></header>
+<section id="market"><h2>1 · 综合能力 × 每题成本</h2><p>非官方独立评测：<a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis 原榜</a> Intelligence Index v5.0.2。读取 210 个榜单配置，其中 74 个有该版本综合分；本图画出同时有分数及正成本的点。每个点是具体配置，不等于厂商数量；未公布或显示为 $0.00 的成本不挪到对数轴。</p>
+<div class="scroll chart" tabindex="0"><svg role="img" aria-label="AA 综合指数 对 API 等价美元／综合基准题；下方有等价数据表" viewBox="0 0 1000 425">
+<path d="M86 38V358" stroke="#dbe6ef"/><text x="86" y="380" text-anchor="middle">$0.001</text>
+<path d="M261.2 38V358" stroke="#dbe6ef"/><text x="261.2" y="380" text-anchor="middle">$0.01</text>
+<path d="M436.4 38V358" stroke="#dbe6ef"/><text x="436.4" y="380" text-anchor="middle">$0.1</text>
+<path d="M611.6 38V358" stroke="#dbe6ef"/><text x="611.6" y="380" text-anchor="middle">$1</text>
+<path d="M786.8 38V358" stroke="#dbe6ef"/><text x="786.8" y="380" text-anchor="middle">$10</text>
+<path d="M962 38V358" stroke="#dbe6ef"/><text x="962" y="380" text-anchor="middle">$100</text>
+<path d="M86 358H962" stroke="#dbe6ef"/><text x="74" y="363" text-anchor="end">0</text>
+<path d="M86 312.286H962" stroke="#dbe6ef"/><text x="74" y="317.286" text-anchor="end">10</text>
+<path d="M86 266.571H962" stroke="#dbe6ef"/><text x="74" y="271.571" text-anchor="end">20</text>
+<path d="M86 220.857H962" stroke="#dbe6ef"/><text x="74" y="225.857" text-anchor="end">30</text>
+<path d="M86 175.143H962" stroke="#dbe6ef"/><text x="74" y="180.143" text-anchor="end">40</text>
+<path d="M86 129.429H962" stroke="#dbe6ef"/><text x="74" y="134.429" text-anchor="end">50</text>
+<path d="M86 83.7143H962" stroke="#dbe6ef"/><text x="74" y="88.7143" text-anchor="end">60</text>
+<path d="M86 38H962" stroke="#dbe6ef"/><text x="74" y="43" text-anchor="end">70</text>
+<path d="M86 38V358H962" fill="none" stroke="#567180"/><text x="530" y="413" text-anchor="middle">API 等价美元／综合基准题（对数）</text><text x="18" y="202" transform="rotate(-90 18 202)" text-anchor="middle">AA 综合指数</text>
+<circle cx="861.067" cy="60.8571" r="5" fill="#9b3f14" stroke="white" stroke-width="1"><title>Claude Fable 5.2 Max, Default Fallback: 65, $26.54</title></circle>
+<text x="724.067" y="53.8571" class="pointLabel" fill="#9b3f14">Claude Fable 5.2 Max</text>
+<circle cx="717.081" cy="74.5714" r="5" fill="#1452a0" stroke="white" stroke-width="1"><title>GPT-6.2 Astra Max: 62, $4</title></circle>
+<text x="725.081" y="67.5714" class="pointLabel" fill="#1452a0">GPT-6.2 Astra Max</text>
+<circle cx="753.317" cy="74.5714" r="5" fill="#037466" stroke="white" stroke-width="1"><title>Gemini 4 Neon Xhigh: 62, $6.44</title></circle>
+<text x="761.317" y="89.5714" class="pointLabel" fill="#037466">Gemini 4 Neon Xhigh</text>
+<circle cx="767.504" cy="83.7143" r="5" fill="#037466" stroke="white" stroke-width="1"><title>Gemini 4 Carbon High: 60, $7.76</title></circle>
+<circle cx="787.104" cy="88.2857" r="5" fill="#9b3f14" stroke="white" stroke-width="1"><title>Claude Opus 5.5 Max, Default Fallback: 59, $10.04</title></circle>
+<circle cx="612.357" cy="97.4286" r="5" fill="#1452a0" stroke="white" stroke-width="1"><title>GPT-6.2 Sol Max: 57, $1.01</title></circle>
+<text x="620.357" y="90.4286" class="pointLabel" fill="#1452a0">GPT-6.2 Sol Max</text>
+<circle cx="786.952" cy="106.571" r="5" fill="#9b3f14" stroke="white" stroke-width="1"><title>Claude Sonnet 5.5 Max, Default Fallback: 55, $10.02</title></circle>
+<circle cx="699.145" cy="111.143" r="5" fill="#037466" stroke="white" stroke-width="1"><title>Gemini 4 Hydrogen Xhigh: 54, $3.16</title></circle>
+<circle cx="608.494" cy="124.857" r="5" fill="#1452a0" stroke="white" stroke-width="1"><title>GPT-6.1 Terra Max: 51, $0.96</title></circle>
+<circle cx="760.311" cy="124.857" r="5" fill="#037466" stroke="white" stroke-width="1"><title>Gemini 4 Argon High: 51, $7.06</title></circle>
+<circle cx="653.744" cy="143.143" r="5" fill="#a02767" stroke="white" stroke-width="1"><title>MiniMax-M4: 47, $1.74</title></circle>
+<text x="661.744" y="136.143" class="pointLabel" fill="#a02767">MiniMax-M4</text>
+<circle cx="710.737" cy="143.143" r="5" fill="#1d746d" stroke="white" stroke-width="1"><title>Kimi K3.1 Pro: 47, $3.68</title></circle>
+<text x="718.737" y="158.143" class="pointLabel" fill="#1d746d">Kimi K3.1 Pro</text>
+<circle cx="759.116" cy="156.857" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Muse Wonder Max: 44, $6.95</title></circle>
+<circle cx="701.749" cy="161.429" r="5" fill="#a15100" stroke="white" stroke-width="1"><title>Qwen4 Max: 43, $3.27</title></circle>
+<text x="709.749" y="176.429" class="pointLabel" fill="#a15100">Qwen4 Max</text>
+<circle cx="735.267" cy="166" r="5" fill="#8e2060" stroke="white" stroke-width="1"><title>GLM-5.4 Max: 42, $5.08</title></circle>
+<text x="743.267" y="144" class="pointLabel" fill="#8e2060">GLM-5.4 Max</text>
+<circle cx="641.43" cy="175.143" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Step 5: 40, $1.48</title></circle>
+<circle cx="650.62" cy="184.286" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Amazon Ergo: 38, $1.67</title></circle>
+<circle cx="543.76" cy="188.857" r="5" fill="#9b3f14" stroke="white" stroke-width="1"><title>Claude Haiku 5.5 Max: 37, $0.41</title></circle>
+<circle cx="462.002" cy="193.429" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Muse Ember Max: 36, $0.14</title></circle>
+<circle cx="767.602" cy="198" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Grok 4.7 Xhigh: 35, $7.77</title></circle>
+<circle cx="613.849" cy="198" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Tencent Hy4: 35, $1.03</title></circle>
+<circle cx="572.732" cy="211.714" r="5" fill="#5843a4" stroke="white" stroke-width="1"><title>DeepSeek V4.1 Flash 1017 Max: 32, $0.6</title></circle>
+<text x="580.732" y="204.714" class="pointLabel" fill="#5843a4">DeepSeek V4.1 Flash 1017 Max</text>
+<circle cx="621.57" cy="216.286" r="5" fill="#556780" stroke="white" stroke-width="1"><title>ERNIE 5.5 Flash Preview: 31, $1.14</title></circle>
+<circle cx="624.194" cy="216.286" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Inkling 2 Small: 31, $1.18</title></circle>
+<circle cx="509.103" cy="220.857" r="5" fill="#556780" stroke="white" stroke-width="1"><title>MiMo-V2.6-Pro: 30, $0.26</title></circle>
+<text x="517.103" y="235.857" class="pointLabel" fill="#556780">MiMo-V2.6-Pro</text>
+<circle cx="699.864" cy="220.857" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Ling 3.1 Flash 1019: 30, $3.19</title></circle>
+<circle cx="557.322" cy="225.429" r="5" fill="#a02767" stroke="white" stroke-width="1"><title>MiniMax-M3.1-Flash: 29, $0.49</title></circle>
+<text x="565.322" y="218.429" class="pointLabel" fill="#a02767">MiniMax-M3.1-Flash</text>
+<circle cx="568.829" cy="230" r="5" fill="#a15100" stroke="white" stroke-width="1"><title>Qwen3.8-Flash-Next: 28, $0.57</title></circle>
+<circle cx="467.251" cy="230" r="5" fill="#1452a0" stroke="white" stroke-width="1"><title>GPT-6 Luna Max: 28, $0.15</title></circle>
+<circle cx="570.153" cy="230" r="5" fill="#8e2060" stroke="white" stroke-width="1"><title>GLM-5.3-Flash Max: 28, $0.58</title></circle>
+<circle cx="456.363" cy="234.571" r="5" fill="#556780" stroke="white" stroke-width="1"><title>MiMo-V2.6-Flash: 27, $0.13</title></circle>
+<text x="464.363" y="249.571" class="pointLabel" fill="#556780">MiMo-V2.6-Flash</text>
+<circle cx="666.59" cy="239.143" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Mistral Large 4 High: 26, $2.06</title></circle>
+<circle cx="655.045" cy="243.714" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Muse Spark Open Xhigh: 25, $1.77</title></circle>
+<circle cx="566.112" cy="243.714" r="5" fill="#a15100" stroke="white" stroke-width="1"><title>Qwen4 35B A3B Xhigh: 25, $0.55</title></circle>
+<circle cx="392.554" cy="248.286" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Tencent Hy4 Flash: 24, $0.0562</title></circle>
+<circle cx="550.843" cy="248.286" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Agnes 2.5 Pro Theta: 24, $0.45</title></circle>
+<circle cx="456.363" cy="252.857" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Quasar 1.2 358B Max, Based on GLM-5.3: 23, $0.13</title></circle>
+<circle cx="655.045" cy="252.857" r="5" fill="#5843a4" stroke="white" stroke-width="1"><title>DeepSeek V4 Pro 0813 Max: 23, $1.77</title></circle>
+<text x="663.045" y="245.857" class="pointLabel" fill="#5843a4">DeepSeek V4 Pro 0813 Max</text>
+<circle cx="571.453" cy="266.571" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Inkling 2 Mini: 20, $0.59</title></circle>
+<circle cx="514.742" cy="275.714" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Beam 1.0: 18, $0.28</title></circle>
+<circle cx="633.299" cy="294" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Solar Pro 4: 14, $1.33</title></circle>
+<circle cx="590.719" cy="294" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Apodex 1.1: 14, $0.76</title></circle>
+<circle cx="560.366" cy="294" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Nemotron 3.5 Super VL: 14, $0.51</title></circle>
+<circle cx="634.434" cy="298.571" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Inkling Xhigh: 13, $1.35</title></circle>
+<circle cx="681.319" cy="303.143" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Nemotron 3 Ultra 550B A55B Reasoning: 12, $2.5</title></circle>
+<circle cx="583.366" cy="303.143" r="5" fill="#037466" stroke="white" stroke-width="1"><title>Gemini 3.5 Flash-Lite: 12, $0.69</title></circle>
+<circle cx="467.251" cy="330.571" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Muse Glimmer High: 6, $0.15</title></circle>
+<circle cx="476.775" cy="330.571" r="5" fill="#556780" stroke="white" stroke-width="1"><title>LFM3-1.7B: 6, $0.17</title></circle>
+<circle cx="503.013" cy="330.571" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Nemotron 3.5 Lightning: 6, $0.24</title></circle>
+<circle cx="614.584" cy="335.143" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Mistral Medium 3.5: 5, $1.04</title></circle>
+<circle cx="366.49" cy="339.714" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Mistral Small 4 Reasoning: 4, $0.0399</title></circle>
+<circle cx="472.162" cy="339.714" r="5" fill="#037466" stroke="white" stroke-width="1"><title>Gemma 4 26B A4B Reasoning: 4, $0.16</title></circle>
+<circle cx="531.721" cy="339.714" r="5" fill="#1452a0" stroke="white" stroke-width="1"><title>gpt-oss-120b High: 4, $0.35</title></circle>
+<circle cx="450.273" cy="348.857" r="5" fill="#556780" stroke="white" stroke-width="1"><title>LFM3-VL-2B: 2, $0.12</title></circle>
+</svg></div>
+<p>重点例子：MiniMax-M4 和 Kimi K3.1 Pro 的整数分同为 47，但 AA 每题成本为 $1.74 和 $3.68；这不保证在具体编程任务上 M4 更强或更省。DeepSeek V4.1 Flash 1017 Max 与 V4 Pro 0813 Max 是两条独立配置，请勿混名。</p>
+<details><summary>展开 74 个已评分配置（含缺成本）</summary>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">模型与档位</th><th scope="col">指数</th><th scope="col">每题成本</th><th scope="col">平均分钟</th><th scope="col">上下文</th></tr></thead><tbody>
+<tr><td>Claude Fable 5.2 Max, Default Fallback</td><td>65</td><td>$26.54</td><td>41.9</td><td>1M</td></tr>
+<tr><td>GPT-6.2 Astra Max</td><td>62</td><td>$4</td><td>18.4</td><td>1M</td></tr>
+<tr><td>Gemini 4 Neon Xhigh</td><td>62</td><td>$6.44</td><td>27.6</td><td>1M</td></tr>
+<tr><td>Gemini 4 Carbon High</td><td>60</td><td>$7.76</td><td>39.6</td><td>1M</td></tr>
+<tr><td>Claude Opus 5.5 Max, Default Fallback</td><td>59</td><td>$10.04</td><td>25.5</td><td>1M</td></tr>
+<tr><td>GPT-6.2 Sol Max</td><td>57</td><td>$1.01</td><td>12.4</td><td>1M</td></tr>
+<tr><td>Claude Sonnet 5.5 Max, Default Fallback</td><td>55</td><td>$10.02</td><td>32.1</td><td>1M</td></tr>
+<tr><td>Gemini 4 Hydrogen Xhigh</td><td>54</td><td>$3.16</td><td>15.5</td><td>1M</td></tr>
+<tr><td>GPT-6.1 Terra Max</td><td>51</td><td>$0.96</td><td>19.9</td><td>1M</td></tr>
+<tr><td>Gemini 4 Argon High</td><td>51</td><td>$7.06</td><td>25.5</td><td>1M</td></tr>
+<tr><td>Muse Wonder Full Max</td><td>50</td><td>--</td><td>--</td><td>1M</td></tr>
+<tr><td>MiniMax-M4</td><td>47</td><td>$1.74</td><td>16.6</td><td>1M</td></tr>
+<tr><td>Kimi K3.1 Pro</td><td>47</td><td>$3.68</td><td>39.2</td><td>1M</td></tr>
+<tr><td>Muse Wonder Max</td><td>44</td><td>$6.95</td><td>17.4</td><td>1M</td></tr>
+<tr><td>Qwen4 Max</td><td>43</td><td>$3.27</td><td>19</td><td>984k</td></tr>
+<tr><td>GLM-5.4 Max</td><td>42</td><td>$5.08</td><td>14.1</td><td>1M</td></tr>
+<tr><td>Step 5</td><td>40</td><td>$1.48</td><td>7.8</td><td>1M</td></tr>
+<tr><td>Amazon Ergo</td><td>38</td><td>$1.67</td><td>7.8</td><td>1M</td></tr>
+<tr><td>Claude Haiku 5.5 Max</td><td>37</td><td>$0.41</td><td>15.5</td><td>1M</td></tr>
+<tr><td>Muse Ember Max</td><td>36</td><td>$0.14</td><td>4.3</td><td>1M</td></tr>
+<tr><td>Grok 4.7 Xhigh</td><td>35</td><td>$7.77</td><td>20.9</td><td>500k</td></tr>
+<tr><td>Tencent Hy4</td><td>35</td><td>$1.03</td><td>13.7</td><td>1M</td></tr>
+<tr><td>DeepSeek V4.1 Flash 1017 Max</td><td>32</td><td>$0.6</td><td>13.7</td><td>1M</td></tr>
+<tr><td>ERNIE 5.5 Flash Preview</td><td>31</td><td>$1.14</td><td>14.5</td><td>1M</td></tr>
+<tr><td>Inkling 2 Small</td><td>31</td><td>$1.18</td><td>23.7</td><td>1M</td></tr>
+<tr><td>MiMo-V2.6-Pro</td><td>30</td><td>$0.26</td><td>39.3</td><td>1M</td></tr>
+<tr><td>Ling 3.1 Flash 1019</td><td>30</td><td>$3.19</td><td>--</td><td>1M</td></tr>
+<tr><td>MiniMax-M3.1-Flash</td><td>29</td><td>$0.49</td><td>18.6</td><td>1M</td></tr>
+<tr><td>Qwen3.8-Flash-Next</td><td>28</td><td>$0.57</td><td>28.5</td><td>256k</td></tr>
+<tr><td>JoyAI-VL-Preview</td><td>28</td><td>--</td><td>--</td><td>1M</td></tr>
+<tr><td>GPT-6 Luna Max</td><td>28</td><td>$0.15</td><td>8.8</td><td>1M</td></tr>
+<tr><td>GLM-5.3-Flash Max</td><td>28</td><td>$0.58</td><td>41.4</td><td>1M</td></tr>
+<tr><td>MiMo-V2.6-Flash</td><td>27</td><td>$0.13</td><td>67</td><td>1M</td></tr>
+<tr><td>Mistral Large 4 High</td><td>26</td><td>$2.06</td><td>14.5</td><td>1M</td></tr>
+<tr><td>Muse Spark Open Xhigh</td><td>25</td><td>$1.77</td><td>5.6</td><td>1M</td></tr>
+<tr><td>Qwen4 35B A3B Xhigh</td><td>25</td><td>$0.55</td><td>15.2</td><td>984k</td></tr>
+<tr><td>Tencent Hy4 Flash</td><td>24</td><td>$0.0562</td><td>4.5</td><td>1M</td></tr>
+<tr><td>Agnes 2.5 Pro Theta</td><td>24</td><td>$0.45</td><td>32</td><td>1M</td></tr>
+<tr><td>Ling-3.2-air</td><td>23</td><td>--</td><td>--</td><td>1M</td></tr>
+<tr><td>Quasar 1.2 358B Max, Based on GLM-5.3</td><td>23</td><td>$0.13</td><td>18.7</td><td>1M</td></tr>
+<tr><td>DeepSeek V4 Pro 0813 Max</td><td>23</td><td>$1.77</td><td>20.9</td><td>1M</td></tr>
+<tr><td>Nanbeige4.3-33B</td><td>20</td><td>--</td><td>--</td><td>524k</td></tr>
+<tr><td>Inkling 2 Mini</td><td>20</td><td>$0.59</td><td>15.4</td><td>1M</td></tr>
+<tr><td>JT-4.1 Flash 236B A21B</td><td>19</td><td>--</td><td>--</td><td>262k</td></tr>
+<tr><td>K2 Horizon 375B A23B</td><td>18</td><td>$0</td><td>3.6</td><td>524k</td></tr>
+<tr><td>Beam 1.0</td><td>18</td><td>$0.28</td><td>1.6</td><td>1M</td></tr>
+<tr><td>Solar Pro 4</td><td>14</td><td>$1.33</td><td>57.5</td><td>512k</td></tr>
+<tr><td>K2 Horizon 32B</td><td>14</td><td>--</td><td>--</td><td>524k</td></tr>
+<tr><td>K2 Horizon MoVA 36B A4B</td><td>14</td><td>--</td><td>--</td><td>524k</td></tr>
+<tr><td>Apodex 1.1</td><td>14</td><td>$0.76</td><td>14.1</td><td>256k</td></tr>
+<tr><td>Nemotron 3.5 Super VL</td><td>14</td><td>$0.51</td><td>4.1</td><td>1M</td></tr>
+<tr><td>Inkling Xhigh</td><td>13</td><td>$1.35</td><td>8.2</td><td>1M</td></tr>
+<tr><td>Nemotron 3 Ultra 550B A55B Reasoning</td><td>12</td><td>$2.5</td><td>4.8</td><td>262k</td></tr>
+<tr><td>Gemini 3.5 Flash-Lite</td><td>12</td><td>$0.69</td><td>1.6</td><td>1M</td></tr>
+<tr><td>MiniCPM5-15B-A2.5B</td><td>11</td><td>$0</td><td>11.1</td><td>524k</td></tr>
+<tr><td>Mi:dm K 3.0 Pro</td><td>11</td><td>--</td><td>--</td><td>262k</td></tr>
+<tr><td>K2 Horizon 7B</td><td>11</td><td>--</td><td>--</td><td>524k</td></tr>
+<tr><td>A.X-K2</td><td>9</td><td>--</td><td>--</td><td>262k</td></tr>
+<tr><td>K2 Horizon 3.7B</td><td>8</td><td>--</td><td>--</td><td>524k</td></tr>
+<tr><td>K-EXAONE 2.0</td><td>8</td><td>--</td><td>--</td><td>262k</td></tr>
+<tr><td>Muse Glimmer High</td><td>6</td><td>$0.15</td><td>4.6</td><td>131k</td></tr>
+<tr><td>Command A+</td><td>6</td><td>$0</td><td>3.2</td><td>192k</td></tr>
+<tr><td>LFM3-1.7B</td><td>6</td><td>$0.17</td><td>5.5</td><td>262k</td></tr>
+<tr><td>Nemotron 3.5 Lightning</td><td>6</td><td>$0.24</td><td>3.8</td><td>1M</td></tr>
+<tr><td>Gemma 4 E4B Reasoning</td><td>5</td><td>--</td><td>--</td><td>128k</td></tr>
+<tr><td>Mistral Medium 3.5</td><td>5</td><td>$1.04</td><td>5.3</td><td>256k</td></tr>
+<tr><td>Gemma 4 31B Reasoning</td><td>4</td><td>--</td><td>--</td><td>256k</td></tr>
+<tr><td>Mistral Small 4 Reasoning</td><td>4</td><td>$0.0399</td><td>1.8</td><td>256k</td></tr>
+<tr><td>Gemma 4 26B A4B Reasoning</td><td>4</td><td>$0.16</td><td>16.3</td><td>256k</td></tr>
+<tr><td>gpt-oss-120b High</td><td>4</td><td>$0.35</td><td>6.7</td><td>131k</td></tr>
+<tr><td>North Mini Code</td><td>3</td><td>$0</td><td>1.9</td><td>256k</td></tr>
+<tr><td>K2 Horizon 0.9B</td><td>3</td><td>--</td><td>--</td><td>131k</td></tr>
+<tr><td>NVIDIA Nemotron 3 Nano 4B</td><td>2</td><td>--</td><td>--</td><td>262k</td></tr>
+<tr><td>LFM3-VL-2B</td><td>2</td><td>$0.12</td><td>2.1</td><td>128k</td></tr>
+</tbody></table></div>
+</details>
+<details><summary>展开当前榜缺同版综合分的 136 个条目</summary>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">模型与档位</th><th scope="col">原榜上下文</th></tr></thead><tbody>
+<tr><td>JT-35B-Flash</td><td>256k</td></tr>
+<tr><td>Qwen3.5 Omni Plus</td><td>256k</td></tr>
+<tr><td>Nova 2.0 Omni Medium</td><td>1M</td></tr>
+<tr><td>Qwen3.5 122B A10B Non-reasoning</td><td>262k</td></tr>
+<tr><td>Gemma 4 12B Non-reasoning</td><td>262k</td></tr>
+<tr><td>Gemma 3 270M</td><td>32k</td></tr>
+<tr><td>Nemotron 3.5 Bolt E4B (Q4_K_M) 64K Context</td><td>131k</td></tr>
+<tr><td>Qwen3.5 2B Non-reasoning</td><td>262k</td></tr>
+<tr><td>Qwen3 Omni 30B A3B Instruct</td><td>66k</td></tr>
+<tr><td>Granite 4.2 3B</td><td>131k</td></tr>
+<tr><td>Nova 2.0 Pro Preview Medium</td><td>256k</td></tr>
+<tr><td>Qwen3.5 397B A17B Reasoning</td><td>262k</td></tr>
+<tr><td>Granite 4.2 30B</td><td>131k</td></tr>
+<tr><td>gpt-oss-20b Low</td><td>131k</td></tr>
+<tr><td>o3</td><td>200k</td></tr>
+<tr><td>Granite 4.0 Micro</td><td>128k</td></tr>
+<tr><td>Qwen3.5 9B Non-reasoning</td><td>262k</td></tr>
+<tr><td>Hermes 4 - Llama-3.1 70B Non-reasoning</td><td>128k</td></tr>
+<tr><td>NVIDIA Nemotron 3 Nano 30B A3B Non-reasoning</td><td>1M</td></tr>
+<tr><td>Qwen3 Next 80B A3B Instruct</td><td>262k</td></tr>
+<tr><td>Phi-4 Multimodal Instruct</td><td>128k</td></tr>
+<tr><td>NVIDIA Nemotron Nano 9B V2 Non-reasoning</td><td>131k</td></tr>
+<tr><td>G9v3-3B</td><td>131k</td></tr>
+<tr><td>Qwen3.5 4B Non-reasoning</td><td>262k</td></tr>
+<tr><td>LingSante-3.1-flash</td><td>1M</td></tr>
+<tr><td>Olmo 3 7B Think</td><td>66k</td></tr>
+<tr><td>HyperCLOVA X SEED Think (32B)</td><td>128k</td></tr>
+<tr><td>HyperNova 60B 2605 High, Based on gpt-oss-120b</td><td>131k</td></tr>
+<tr><td>Nova Micro</td><td>130k</td></tr>
+<tr><td>EXAONE 4.5 33B Non-reasoning</td><td>262k</td></tr>
+<tr><td>INTELLECT-3 Based on GLM-4.5-Air</td><td>131k</td></tr>
+<tr><td>Olmo 3.1 32B Think</td><td>66k</td></tr>
+<tr><td>Nex-N2-Pro Based on Qwen3.5-397B-A17B</td><td>262k</td></tr>
+<tr><td>LFM2.5-VL-1.6B</td><td>32k</td></tr>
+<tr><td>JT-MINI</td><td>128k</td></tr>
+<tr><td>Molmo2-8B</td><td>37k</td></tr>
+<tr><td>Qwen3.5 0.8B Non-reasoning</td><td>262k</td></tr>
+<tr><td>Ling-3.0-flash-VL</td><td>262k</td></tr>
+<tr><td>MiniCPM-V 4.6 1.3B</td><td>262k</td></tr>
+<tr><td>Sarvam 105B High</td><td>128k</td></tr>
+<tr><td>Llama 3.1 Instruct 405B</td><td>128k</td></tr>
+<tr><td>Ring-flash-2.0</td><td>128k</td></tr>
+<tr><td>LFM2.5-1.2B-Instruct</td><td>32k</td></tr>
+<tr><td>Apertus 70B Instruct</td><td>66k</td></tr>
+<tr><td>Doubao Seed Code</td><td>256k</td></tr>
+<tr><td>Granite 4.0 350M</td><td>33k</td></tr>
+<tr><td>Astra for Law 6.2 Max</td><td>1M</td></tr>
+<tr><td>Kimi Linear 48B A3B Instruct</td><td>1M</td></tr>
+<tr><td>Solar Open 100B Reasoning</td><td>128k</td></tr>
+<tr><td>GPT-5.3 Codex Xhigh</td><td>400k</td></tr>
+<tr><td>LFM2.5-1.2B-Thinking</td><td>32k</td></tr>
+<tr><td>LongCat 2.0</td><td>1M</td></tr>
+<tr><td>Tri-21B-Think</td><td>32k</td></tr>
+<tr><td>Granite 4.0 H Small</td><td>128k</td></tr>
+<tr><td>Llama 3.2 Instruct 11B (Vision)</td><td>128k</td></tr>
+<tr><td>LongCat Flash Lite</td><td>256k</td></tr>
+<tr><td>Nemotron 3.5 Bolt E4B 4GB Reasoning</td><td>131k</td></tr>
+<tr><td>Nova 2.0 Lite High</td><td>1M</td></tr>
+<tr><td>Solar Mini 4</td><td>1M</td></tr>
+<tr><td>MiniCPM5-2B</td><td>131k</td></tr>
+<tr><td>Motif-2-12.7B-Reasoning</td><td>128k</td></tr>
+<tr><td>Qwen3.6 35B A3B Non-reasoning</td><td>262k</td></tr>
+<tr><td>Ministral 3 3B</td><td>256k</td></tr>
+<tr><td>Ling-3.0-flash-Fin</td><td>262k</td></tr>
+<tr><td>NVIDIA Nemotron Nano 12B v2 VL Reasoning</td><td>128k</td></tr>
+<tr><td>Qwen3.5 Omni Flash</td><td>256k</td></tr>
+<tr><td>Magistral Small 1.2</td><td>128k</td></tr>
+<tr><td>Ministral 3 14B</td><td>256k</td></tr>
+<tr><td>Gemma 4 E2B Non-reasoning</td><td>128k</td></tr>
+<tr><td>Sarvam 30B High</td><td>66k</td></tr>
+<tr><td>Mercury 2.5</td><td>260k</td></tr>
+<tr><td>DeepSeek V4 Flash Vision Max</td><td>1M</td></tr>
+<tr><td>MiniCPM5-1B Reasoning</td><td>128k</td></tr>
+<tr><td>Jamba 1.7 Large</td><td>256k</td></tr>
+<tr><td>Nemotron 3.5 Bolt 74B-A9B</td><td>262k</td></tr>
+<tr><td>Nanbeige4.1-3B</td><td>256k</td></tr>
+<tr><td>Solar Open2 250B</td><td>1M</td></tr>
+<tr><td>Ling 3.0 Tiny</td><td>262k</td></tr>
+<tr><td>Celeris-1</td><td>131k</td></tr>
+<tr><td>Tiny Aya Global</td><td>8k</td></tr>
+<tr><td>Exaone 4.0 1.2B Non-reasoning</td><td>64k</td></tr>
+<tr><td>Hermes 4 - Llama-3.1 405B Reasoning</td><td>128k</td></tr>
+<tr><td>Magistral Medium 1.2</td><td>128k</td></tr>
+<tr><td>Apertus 8B Instruct</td><td>66k</td></tr>
+<tr><td>Nemotron 3 Nano Omni 30B A3B Reasoning</td><td>256k</td></tr>
+<tr><td>Kimi K2.7 Code</td><td>256k</td></tr>
+<tr><td>Qwen3.8 2.4T A95B</td><td>262k</td></tr>
+<tr><td>Olmo 3 7B Instruct</td><td>66k</td></tr>
+<tr><td>Llama 4 Maverick</td><td>1M</td></tr>
+<tr><td>GPT-6 Sol Daybreak Blue, max</td><td>1M</td></tr>
+<tr><td>Olmo 3.1 32B Instruct</td><td>66k</td></tr>
+<tr><td>Ministral 3 8B</td><td>256k</td></tr>
+<tr><td>Llama 3.3 Instruct 70B</td><td>128k</td></tr>
+<tr><td>Nemotron Cascade 2 30B A3B</td><td>1M</td></tr>
+<tr><td>R1 1776</td><td>128k</td></tr>
+<tr><td>Llama 3.2 Instruct 90B (Vision)</td><td>128k</td></tr>
+<tr><td>Phi-4 Mini Instruct</td><td>128k</td></tr>
+<tr><td>Gemini 3 Deep Think</td><td>128k</td></tr>
+<tr><td>ERNIE 5.0 Thinking Preview</td><td>128k</td></tr>
+<tr><td>Granite 4.0 H 350M</td><td>33k</td></tr>
+<tr><td>Apriel-v1.6-15B-Thinker</td><td>128k</td></tr>
+<tr><td>Qwen3.7 Plus</td><td>1M</td></tr>
+<tr><td>DeepHermes 3 - Mistral 24B Preview Non-reasoning</td><td>32k</td></tr>
+<tr><td>Step3 VL 10B</td><td>66k</td></tr>
+<tr><td>Llama 4 Scout</td><td>10M</td></tr>
+<tr><td>Granite 4.2 8B</td><td>131k</td></tr>
+<tr><td>ERNIE 4.5 300B A47B</td><td>131k</td></tr>
+<tr><td>Molmo 7B-D</td><td>4k</td></tr>
+<tr><td>Motif 3</td><td>262k</td></tr>
+<tr><td>Jamba 1.7 Mini</td><td>258k</td></tr>
+<tr><td>Trinity Large Thinking</td><td>512k</td></tr>
+<tr><td>DeepHermes 3 - Llama-3.1 8B Preview Non-reasoning</td><td>128k</td></tr>
+<tr><td>Qwen3 Omni 30B A3B (Reasoning)</td><td>66k</td></tr>
+<tr><td>Gemini 3.1 Pro Preview</td><td>1M</td></tr>
+<tr><td>G9v3-39A5B</td><td>131k</td></tr>
+<tr><td>DiffusionGemma 26B A4B</td><td>256k</td></tr>
+<tr><td>GPT-5.5 Instant (June 2026)</td><td>400k</td></tr>
+<tr><td>Falcon-H1R-7B</td><td>256k</td></tr>
+<tr><td>Qwen3 Next 80B A3B (Reasoning)</td><td>262k</td></tr>
+<tr><td>Llama 3.1 Nemotron Ultra 253B v1 Reasoning</td><td>128k</td></tr>
+<tr><td>Granite 4.0 H 1B</td><td>128k</td></tr>
+<tr><td>Reka Flash 3</td><td>128k</td></tr>
+<tr><td>Mi:dm K 2.5 Pro</td><td>128k</td></tr>
+<tr><td>LFM2.5-2.6B</td><td>128k</td></tr>
+<tr><td>LFM2.5-8B-A1B</td><td>33k</td></tr>
+<tr><td>GPT-5.5 Pro Xhigh</td><td>922k</td></tr>
+<tr><td>Nova Premier</td><td>1M</td></tr>
+<tr><td>Cogito v2.1 Reasoning</td><td>128k</td></tr>
+<tr><td>Ring-2.6-1T</td><td>262k</td></tr>
+<tr><td>Phi-4</td><td>16k</td></tr>
+<tr><td>Agnes 2.5 Pro Beta</td><td>1M</td></tr>
+<tr><td>Jamba Reasoning 3B</td><td>262k</td></tr>
+<tr><td>Quasar 438B Max, Based on GLM-5.2</td><td>1M</td></tr>
+<tr><td>LFM2 24B A2B</td><td>33k</td></tr>
+<tr><td>KAT Coder Pro V2</td><td>256k</td></tr>
+<tr><td>Qwen3 Coder Next</td><td>256k</td></tr>
+</tbody></table></div>
+</details><p><b>另列：Conatus Free</b> 是七牛限免融合接口，底座未公开，本轮未找到同一基准，不画点。豆包 Seed Code、预览型号以榜单原名和证据状态列出。缺分不等于能力为零。</p></section>
+<section id="gpt"><h2>2 · GPT 五个型号各五档</h2><p><a href="https://artificialanalysis.ai/providers/openai">AA OpenAI 同口径数据</a>（非官方独立评测）。Low / Medium / High / Xhigh / Max 分点；连线只连接同一型号。不要把不同公司的同名档位视为等效。</p>
+<div class="scroll chart" tabindex="0"><svg role="img" aria-label="AA 综合指数 对 API 等价美元／综合基准题；下方有等价数据表" viewBox="0 0 1000 425">
+<path d="M86 38V358" stroke="#dbe6ef"/><text x="86" y="380" text-anchor="middle">$0.001</text>
+<path d="M305 38V358" stroke="#dbe6ef"/><text x="305" y="380" text-anchor="middle">$0.01</text>
+<path d="M524 38V358" stroke="#dbe6ef"/><text x="524" y="380" text-anchor="middle">$0.1</text>
+<path d="M743 38V358" stroke="#dbe6ef"/><text x="743" y="380" text-anchor="middle">$1</text>
+<path d="M962 38V358" stroke="#dbe6ef"/><text x="962" y="380" text-anchor="middle">$10</text>
+<path d="M86 358H962" stroke="#dbe6ef"/><text x="74" y="363" text-anchor="end">0</text>
+<path d="M86 312.286H962" stroke="#dbe6ef"/><text x="74" y="317.286" text-anchor="end">10</text>
+<path d="M86 266.571H962" stroke="#dbe6ef"/><text x="74" y="271.571" text-anchor="end">20</text>
+<path d="M86 220.857H962" stroke="#dbe6ef"/><text x="74" y="225.857" text-anchor="end">30</text>
+<path d="M86 175.143H962" stroke="#dbe6ef"/><text x="74" y="180.143" text-anchor="end">40</text>
+<path d="M86 129.429H962" stroke="#dbe6ef"/><text x="74" y="134.429" text-anchor="end">50</text>
+<path d="M86 83.7143H962" stroke="#dbe6ef"/><text x="74" y="88.7143" text-anchor="end">60</text>
+<path d="M86 38H962" stroke="#dbe6ef"/><text x="74" y="43" text-anchor="end">70</text>
+<path d="M86 38V358H962" fill="none" stroke="#567180"/><text x="530" y="413" text-anchor="middle">API 等价美元／综合基准题（对数）</text><text x="18" y="202" transform="rotate(-90 18 202)" text-anchor="middle">AA 综合指数</text>
+<polyline points="703.48,147.714 788.884,97.4286 812.198,83.7143 830.907,74.5714 874.851,74.5714" fill="none" stroke="#152b7b" stroke-width="2" opacity=".7"/>
+<polyline points="579.905,170.571 658.2,120.286 687.853,106.571 702.028,102 743.946,97.4286" fill="none" stroke="#0c6ab5" stroke-width="2" opacity=".7"/>
+<polyline points="568.702,198 645.83,147.714 692.817,129.429 716.898,120.286 765.733,106.571" fill="none" stroke="#00776f" stroke-width="2" opacity=".7"/>
+<polyline points="491.827,225.429 574.468,184.286 614.879,161.429 655.851,152.286 739.117,124.857" fill="none" stroke="#9a4d00" stroke-width="2" opacity=".7"/>
+<polyline points="240.958,312.286 441.943,275.714 493.937,262 524,252.857 562.564,230" fill="none" stroke="#923775" stroke-width="2" opacity=".7"/>
+<circle cx="874.851" cy="74.5714" r="5" fill="#152b7b" stroke="white" stroke-width="1"><title>GPT-6.2 Astra (max): 62, $4</title></circle>
+<text x="769.851" y="67.5714" class="pointLabel" fill="#152b7b">6.2 Astra (max)</text>
+<circle cx="830.907" cy="74.5714" r="5" fill="#152b7b" stroke="white" stroke-width="1"><title>GPT-6.2 Astra (xhigh): 62, $2.52</title></circle>
+<text x="838.907" y="89.5714" class="pointLabel" fill="#152b7b">6.2 Astra (xhigh)</text>
+<circle cx="812.198" cy="83.7143" r="5" fill="#152b7b" stroke="white" stroke-width="1"><title>GPT-6.2 Astra (high): 60, $2.07</title></circle>
+<text x="700.798" y="98.7143" class="pointLabel" fill="#152b7b">6.2 Astra (high)</text>
+<circle cx="743.946" cy="97.4286" r="5" fill="#0c6ab5" stroke="white" stroke-width="1"><title>GPT-6.2 Sol (max): 57, $1.01</title></circle>
+<text x="751.946" y="112.429" class="pointLabel" fill="#0c6ab5">6.2 Sol (max)</text>
+<circle cx="788.884" cy="97.4286" r="5" fill="#152b7b" stroke="white" stroke-width="1"><title>GPT-6.2 Astra (medium): 57, $1.62</title></circle>
+<circle cx="702.028" cy="102" r="5" fill="#0c6ab5" stroke="white" stroke-width="1"><title>GPT-6.2 Sol (xhigh): 56, $0.65</title></circle>
+<text x="597.028" y="95" class="pointLabel" fill="#0c6ab5">6.2 Sol (xhigh)</text>
+<circle cx="687.853" cy="106.571" r="5" fill="#0c6ab5" stroke="white" stroke-width="1"><title>GPT-6.2 Sol (high): 55, $0.56</title></circle>
+<text x="589.253" y="121.571" class="pointLabel" fill="#0c6ab5">6.2 Sol (high)</text>
+<circle cx="765.733" cy="106.571" r="5" fill="#00776f" stroke="white" stroke-width="1"><title>GPT-6.1 Sol (max): 55, $1.27</title></circle>
+<circle cx="658.2" cy="120.286" r="5" fill="#0c6ab5" stroke="white" stroke-width="1"><title>GPT-6.2 Sol (medium): 52, $0.41</title></circle>
+<text x="666.2" y="135.286" class="pointLabel" fill="#0c6ab5">6.2 Sol (medium)</text>
+<circle cx="716.898" cy="120.286" r="5" fill="#00776f" stroke="white" stroke-width="1"><title>GPT-6.1 Sol (xhigh): 52, $0.76</title></circle>
+<circle cx="739.117" cy="124.857" r="5" fill="#9a4d00" stroke="white" stroke-width="1"><title>GPT-6.1 Terra (max): 51, $0.96</title></circle>
+<circle cx="692.817" cy="129.429" r="5" fill="#00776f" stroke="white" stroke-width="1"><title>GPT-6.1 Sol (high): 50, $0.59</title></circle>
+<circle cx="645.83" cy="147.714" r="5" fill="#00776f" stroke="white" stroke-width="1"><title>GPT-6.1 Sol (medium): 46, $0.36</title></circle>
+<text x="653.83" y="162.714" class="pointLabel" fill="#00776f">6.1 Sol (medium)</text>
+<circle cx="703.48" cy="147.714" r="5" fill="#152b7b" stroke="white" stroke-width="1"><title>GPT-6.2 Astra (low): 46, $0.66</title></circle>
+<circle cx="655.851" cy="152.286" r="5" fill="#9a4d00" stroke="white" stroke-width="1"><title>GPT-6.1 Terra (xhigh): 45, $0.4</title></circle>
+<text x="538.051" y="145.286" class="pointLabel" fill="#9a4d00">6.1 Terra (xhigh)</text>
+<circle cx="614.879" cy="161.429" r="5" fill="#9a4d00" stroke="white" stroke-width="1"><title>GPT-6.1 Terra (high): 43, $0.26</title></circle>
+<text x="622.879" y="176.429" class="pointLabel" fill="#9a4d00">6.1 Terra (high)</text>
+<circle cx="579.905" cy="170.571" r="5" fill="#0c6ab5" stroke="white" stroke-width="1"><title>GPT-6.2 Sol (low): 41, $0.18</title></circle>
+<text x="487.705" y="163.571" class="pointLabel" fill="#0c6ab5">6.2 Sol (low)</text>
+<circle cx="574.468" cy="184.286" r="5" fill="#9a4d00" stroke="white" stroke-width="1"><title>GPT-6.1 Terra (medium): 38, $0.17</title></circle>
+<text x="582.468" y="199.286" class="pointLabel" fill="#9a4d00">6.1 Terra (medium)</text>
+<circle cx="568.702" cy="198" r="5" fill="#00776f" stroke="white" stroke-width="1"><title>GPT-6.1 Sol (low): 35, $0.16</title></circle>
+<text x="576.702" y="213" class="pointLabel" fill="#00776f">6.1 Sol (low)</text>
+<circle cx="491.827" cy="225.429" r="5" fill="#9a4d00" stroke="white" stroke-width="1"><title>GPT-6.1 Terra (low): 29, $0.0713</title></circle>
+<text x="499.827" y="240.429" class="pointLabel" fill="#9a4d00">6.1 Terra (low)</text>
+<circle cx="562.564" cy="230" r="5" fill="#923775" stroke="white" stroke-width="1"><title>GPT-6 Luna (max): 28, $0.15</title></circle>
+<text x="476.764" y="223" class="pointLabel" fill="#923775">6 Luna (max)</text>
+<circle cx="524" cy="252.857" r="5" fill="#923775" stroke="white" stroke-width="1"><title>GPT-6 Luna (xhigh): 23, $0.1</title></circle>
+<text x="532" y="267.857" class="pointLabel" fill="#923775">6 Luna (xhigh)</text>
+<circle cx="493.937" cy="262" r="5" fill="#923775" stroke="white" stroke-width="1"><title>GPT-6 Luna (high): 21, $0.0729</title></circle>
+<text x="401.737" y="255" class="pointLabel" fill="#923775">6 Luna (high)</text>
+<circle cx="441.943" cy="275.714" r="5" fill="#923775" stroke="white" stroke-width="1"><title>GPT-6 Luna (medium): 18, $0.0422</title></circle>
+<text x="449.943" y="290.714" class="pointLabel" fill="#923775">6 Luna (medium)</text>
+<circle cx="240.958" cy="312.286" r="5" fill="#923775" stroke="white" stroke-width="1"><title>GPT-6 Luna (low): 10, $0.0051</title></circle>
+<text x="248.958" y="305.286" class="pointLabel" fill="#923775">6 Luna (low)</text>
+</svg></div>
+<p class="legend"><span style="color:#152b7b">● GPT-6.2 Astra</span><span style="color:#0c6ab5">● GPT-6.2 Sol</span><span style="color:#00776f">● GPT-6.1 Sol</span><span style="color:#9a4d00">● GPT-6.1 Terra</span><span style="color:#923775">● GPT-6 Luna</span></p>
+<details><summary>展开五型号 25 档数据</summary>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">型号及档位</th><th scope="col">指数</th><th scope="col">每题成本</th><th scope="col">平均分钟</th></tr></thead><tbody>
+<tr><td>GPT-6.2 Astra (max)</td><td>62</td><td>$4</td><td>18.4</td></tr>
+<tr><td>GPT-6.2 Astra (xhigh)</td><td>62</td><td>$2.52</td><td>10.6</td></tr>
+<tr><td>GPT-6.2 Astra (high)</td><td>60</td><td>$2.07</td><td>8.2</td></tr>
+<tr><td>GPT-6.2 Sol (max)</td><td>57</td><td>$1.01</td><td>12.4</td></tr>
+<tr><td>GPT-6.2 Astra (medium)</td><td>57</td><td>$1.62</td><td>5.9</td></tr>
+<tr><td>GPT-6.2 Sol (xhigh)</td><td>56</td><td>$0.65</td><td>8</td></tr>
+<tr><td>GPT-6.2 Sol (high)</td><td>55</td><td>$0.56</td><td>6.6</td></tr>
+<tr><td>GPT-6.1 Sol (max)</td><td>55</td><td>$1.27</td><td>25.6</td></tr>
+<tr><td>GPT-6.2 Sol (medium)</td><td>52</td><td>$0.41</td><td>4.4</td></tr>
+<tr><td>GPT-6.1 Sol (xhigh)</td><td>52</td><td>$0.76</td><td>12.3</td></tr>
+<tr><td>GPT-6.1 Terra (max)</td><td>51</td><td>$0.96</td><td>19.9</td></tr>
+<tr><td>GPT-6.1 Sol (high)</td><td>50</td><td>$0.59</td><td>9.5</td></tr>
+<tr><td>GPT-6.1 Sol (medium)</td><td>46</td><td>$0.36</td><td>5.7</td></tr>
+<tr><td>GPT-6.2 Astra (low)</td><td>46</td><td>$0.66</td><td>2.5</td></tr>
+<tr><td>GPT-6.1 Terra (xhigh)</td><td>45</td><td>$0.4</td><td>8.9</td></tr>
+<tr><td>GPT-6.1 Terra (high)</td><td>43</td><td>$0.26</td><td>6</td></tr>
+<tr><td>GPT-6.2 Sol (low)</td><td>41</td><td>$0.18</td><td>2.1</td></tr>
+<tr><td>GPT-6.1 Terra (medium)</td><td>38</td><td>$0.17</td><td>3.5</td></tr>
+<tr><td>GPT-6.1 Sol (low)</td><td>35</td><td>$0.16</td><td>2.5</td></tr>
+<tr><td>GPT-6.1 Terra (low)</td><td>29</td><td>$0.0713</td><td>1.5</td></tr>
+<tr><td>GPT-6 Luna (max)</td><td>28</td><td>$0.15</td><td>8.8</td></tr>
+<tr><td>GPT-6 Luna (xhigh)</td><td>23</td><td>$0.1</td><td>5.4</td></tr>
+<tr><td>GPT-6 Luna (high)</td><td>21</td><td>$0.0729</td><td>4.2</td></tr>
+<tr><td>GPT-6 Luna (medium)</td><td>18</td><td>$0.0422</td><td>2.6</td></tr>
+<tr><td>GPT-6 Luna (low)</td><td>10</td><td>$0.0051</td><td>0.5</td></tr>
+</tbody></table></div>
+</details></section>
+<section id="coding"><h2>3 · 编程代理能力 × 每题成本</h2><p><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-kimi-code-cli">AA Coding Agent Index v2.1 原始表</a>（非官方）。既有模型也有工具链：Codex 和 Kimi Code CLI 的结果不能只归因于模型。图只覆盖该原始对照表的配置，源图另见 <a href="https://artificialanalysis.ai/agents/coding-agents">AA 编程代理总图</a>。</p>
+<div class="scroll chart" tabindex="0"><svg role="img" aria-label="AA 编程代理指数 对 API 等价美元／编程基准任务；下方有等价数据表" viewBox="0 0 1000 425">
+<path d="M86 38V358" stroke="#dbe6ef"/><text x="86" y="380" text-anchor="middle">$0.1</text>
+<path d="M524 38V358" stroke="#dbe6ef"/><text x="524" y="380" text-anchor="middle">$1</text>
+<path d="M962 38V358" stroke="#dbe6ef"/><text x="962" y="380" text-anchor="middle">$10</text>
+<path d="M86 322.444H962" stroke="#dbe6ef"/><text x="74" y="327.444" text-anchor="end">20</text>
+<path d="M86 251.333H962" stroke="#dbe6ef"/><text x="74" y="256.333" text-anchor="end">30</text>
+<path d="M86 180.222H962" stroke="#dbe6ef"/><text x="74" y="185.222" text-anchor="end">40</text>
+<path d="M86 109.111H962" stroke="#dbe6ef"/><text x="74" y="114.111" text-anchor="end">50</text>
+<path d="M86 38H962" stroke="#dbe6ef"/><text x="74" y="43" text-anchor="end">60</text>
+<path d="M86 38V358H962" fill="none" stroke="#567180"/><text x="530" y="413" text-anchor="middle">API 等价美元／编程基准任务（对数）</text><text x="18" y="202" transform="rotate(-90 18 202)" text-anchor="middle">AA 编程代理指数</text>
+<circle cx="834.66" cy="87.7778" r="5" fill="#1452a0" stroke="white" stroke-width="1"><title>GPT-6.2 Astra (Max): 53, $5.12</title></circle>
+<text x="842.66" y="80.7778" class="pointLabel" fill="#1452a0">GPT-6.2 Astra (Max)</text>
+<circle cx="745.256" cy="87.7778" r="5" fill="#1452a0" stroke="white" stroke-width="1"><title>GPT-6.2 Astra (Xhigh): 53, $3.2</title></circle>
+<text x="753.256" y="102.778" class="pointLabel" fill="#1452a0">GPT-6.2 Astra (Xhigh)</text>
+<circle cx="910.546" cy="87.7778" r="5" fill="#1452a0" stroke="white" stroke-width="1"><title>GPT-6 Astra (Max): 53, $7.63</title></circle>
+<text x="792.746" y="65.7778" class="pointLabel" fill="#1452a0">GPT-6 Astra (Max)</text>
+<circle cx="688.14" cy="94.8889" r="5" fill="#1452a0" stroke="white" stroke-width="1"><title>GPT-6.2 Astra (High): 52, $2.37</title></circle>
+<text x="696.14" y="87.8889" class="pointLabel" fill="#1452a0">GPT-6.2 Astra (High)</text>
+<circle cx="602.392" cy="94.8889" r="5" fill="#1452a0" stroke="white" stroke-width="1"><title>GPT-6.1 Sol (Max): 52, $1.51</title></circle>
+<text x="610.392" y="109.889" class="pointLabel" fill="#1452a0">GPT-6.1 Sol (Max)</text>
+<circle cx="503.958" cy="109.111" r="5" fill="#1452a0" stroke="white" stroke-width="1"><title>GPT-6.2 Sol (Xhigh): 50, $0.9</title></circle>
+<text x="511.958" y="124.111" class="pointLabel" fill="#1452a0">GPT-6.2 Sol (Xhigh)</text>
+<circle cx="558.681" cy="116.222" r="5" fill="#1452a0" stroke="white" stroke-width="1"><title>GPT-6.2 Astra (Medium): 49, $1.2</title></circle>
+<text x="408.881" y="109.222" class="pointLabel" fill="#1452a0">GPT-6.2 Astra (Medium)</text>
+<circle cx="604.895" cy="116.222" r="5" fill="#1452a0" stroke="white" stroke-width="1"><title>GPT-6.1 Terra (Max): 49, $1.53</title></circle>
+<text x="474.295" y="94.2222" class="pointLabel" fill="#1452a0">GPT-6.1 Terra (Max)</text>
+<circle cx="561.826" cy="116.222" r="5" fill="#1452a0" stroke="white" stroke-width="1"><title>GPT-6.2 Sol (Max): 49, $1.22</title></circle>
+<circle cx="729.136" cy="116.222" r="5" fill="#1d746d" stroke="white" stroke-width="1"><title>Kimi K3.1 Pro: 49, $2.94</title></circle>
+<text x="737.136" y="131.222" class="pointLabel" fill="#1d746d">Kimi K3.1 Pro</text>
+<circle cx="471.796" cy="130.444" r="5" fill="#1452a0" stroke="white" stroke-width="1"><title>GPT-6.2 Sol (High): 47, $0.76</title></circle>
+<text x="479.796" y="145.444" class="pointLabel" fill="#1452a0">GPT-6.2 Sol (High)</text>
+<circle cx="417.073" cy="144.667" r="5" fill="#1452a0" stroke="white" stroke-width="1"><title>GPT-6.2 Sol (Medium): 45, $0.57</title></circle>
+<text x="425.073" y="159.667" class="pointLabel" fill="#1452a0">GPT-6.2 Sol (Medium)</text>
+<circle cx="313.109" cy="201.556" r="5" fill="#1452a0" stroke="white" stroke-width="1"><title>GPT-6.2 Sol (Low): 37, $0.33</title></circle>
+<text x="321.109" y="194.556" class="pointLabel" fill="#1452a0">GPT-6.2 Sol (Low)</text>
+<circle cx="413.706" cy="201.556" r="5" fill="#8e2060" stroke="white" stroke-width="1"><title>GLM-5.3-Flash (Max): 37, $0.56</title></circle>
+<text x="421.706" y="216.556" class="pointLabel" fill="#8e2060">GLM-5.3-Flash (Max)</text>
+<circle cx="456.153" cy="208.667" r="5" fill="#1452a0" stroke="white" stroke-width="1"><title>GPT-6.2 Astra (Low): 36, $0.7</title></circle>
+<text x="464.153" y="201.667" class="pointLabel" fill="#1452a0">GPT-6.2 Astra (Low)</text>
+<circle cx="423.633" cy="265.556" r="5" fill="#8e2060" stroke="white" stroke-width="1"><title>GLM-5.3-Flash (Max): 28, $0.59</title></circle>
+<text x="431.633" y="258.556" class="pointLabel" fill="#8e2060">GLM-5.3-Flash (Max)</text>
+<circle cx="208.094" cy="279.778" r="5" fill="#1452a0" stroke="white" stroke-width="1"><title>GPT-6 Luna (Max): 26, $0.19</title></circle>
+<text x="216.094" y="272.778" class="pointLabel" fill="#1452a0">GPT-6 Luna (Max)</text>
+<circle cx="318.788" cy="322.444" r="5" fill="#1452a0" stroke="white" stroke-width="1"><title>GPT-6 Luna (Max): 20, $0.34</title></circle>
+<text x="326.788" y="315.444" class="pointLabel" fill="#1452a0">GPT-6 Luna (Max)</text>
+</svg></div>
+<p>Kimi K3.1 Pro + Kimi Code CLI 与 Astra Medium + Codex 均显示 49 分：前者 Terminal-Bench 67 对 54，后者 FrontierCode 40 对 22。综合分相同，并不代表同一种活儿表现相同。</p>
+<details><summary>展开 18 个代理配置（含三个子项、用时与 token）</summary>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">配置</th><th scope="col">工具链</th><th scope="col">指数</th><th scope="col">FrontierCode 2.0</th><th scope="col">Terminal-Bench 4.1</th><th scope="col">技术问答</th><th scope="col">每题成本</th><th scope="col">平均用时</th><th scope="col">每任务 token</th></tr></thead><tbody>
+<tr><td>GPT-6.2 Astra (Max)</td><td>Codex</td><td>53</td><td>42</td><td>64</td><td>55</td><td>$5.12</td><td>25.1m</td><td>4.67M</td></tr>
+<tr><td>GPT-6.2 Astra (Xhigh)</td><td>Codex</td><td>53</td><td>43</td><td>62</td><td>54</td><td>$3.2</td><td>16.5m</td><td>3.09M</td></tr>
+<tr><td>GPT-6 Astra (Max)</td><td>Codex</td><td>53</td><td>43</td><td>58</td><td>59</td><td>$7.63</td><td>26.0m</td><td>3.47M</td></tr>
+<tr><td>GPT-6.2 Astra (High)</td><td>Codex</td><td>52</td><td>42</td><td>60</td><td>55</td><td>$2.37</td><td>15.8m</td><td>2.26M</td></tr>
+<tr><td>GPT-6.1 Sol (Max)</td><td>Codex</td><td>52</td><td>42</td><td>54</td><td>60</td><td>$1.51</td><td>21.9m</td><td>4.33M</td></tr>
+<tr><td>GPT-6.2 Sol (Xhigh)</td><td>Codex</td><td>50</td><td>40</td><td>58</td><td>51</td><td>$0.9</td><td>12.6m</td><td>3.26M</td></tr>
+<tr><td>GPT-6.2 Astra (Medium)</td><td>Codex</td><td>49</td><td>40</td><td>54</td><td>54</td><td>$1.2</td><td>11.6m</td><td>1.02M</td></tr>
+<tr><td>GPT-6.1 Terra (Max)</td><td>Codex</td><td>49</td><td>41</td><td>51</td><td>54</td><td>$1.53</td><td>28.1m</td><td>14.4M</td></tr>
+<tr><td>GPT-6.2 Sol (Max)</td><td>Codex</td><td>49</td><td>42</td><td>58</td><td>46</td><td>$1.22</td><td>17.5m</td><td>4.25M</td></tr>
+<tr><td>GPT-6.2 Sol (High)</td><td>Codex</td><td>47</td><td>38</td><td>54</td><td>51</td><td>$0.76</td><td>10.6m</td><td>2.96M</td></tr>
+<tr><td>GPT-6.2 Sol (Medium)</td><td>Codex</td><td>45</td><td>36</td><td>49</td><td>50</td><td>$0.57</td><td>8.4m</td><td>2.28M</td></tr>
+<tr><td>GPT-6.2 Sol (Low)</td><td>Codex</td><td>37</td><td>28</td><td>41</td><td>42</td><td>$0.33</td><td>7.2m</td><td>1.31M</td></tr>
+<tr><td>GPT-6.2 Astra (Low)</td><td>Codex</td><td>36</td><td>27</td><td>44</td><td>36</td><td>$0.7</td><td>7.8m</td><td>551k</td></tr>
+<tr><td>GLM-5.3-Flash (Max)</td><td>Codex</td><td>28</td><td>15</td><td>22</td><td>47</td><td>$0.59</td><td>1.5h</td><td>18M</td></tr>
+<tr><td>GPT-6 Luna (Max)</td><td>Codex</td><td>26</td><td>24</td><td>15</td><td>38</td><td>$0.19</td><td>23.5m</td><td>10.1M</td></tr>
+<tr><td>Kimi K3.1 Pro</td><td>Kimi Code CLI</td><td>49</td><td>22</td><td>67</td><td>57</td><td>$2.94</td><td>41.8m</td><td>8.89M</td></tr>
+<tr><td>GLM-5.3-Flash (Max)</td><td>Kimi Code CLI</td><td>37</td><td>19</td><td>38</td><td>56</td><td>$0.56</td><td>1.2h</td><td>14.6M</td></tr>
+<tr><td>GPT-6 Luna (Max)</td><td>Kimi Code CLI</td><td>20</td><td>22</td><td>15</td><td>24</td><td>$0.34</td><td>44.6m</td><td>14.2M</td></tr>
+</tbody></table></div>
+</details></section>
+<section id="bugs"><h2>4 · 实际缺陷修复 × 成本</h2><p>已找回旧任务引用的 <a href="https://github.com/phuryn/bug-hunt-bench">Bug Hunt Bench 项目与原始记录</a>（非官方原作者测试，榜面更新 12 月 4 日）。两套项目共 105 个缺陷；图选每个模型在公开主表里已显示的最高修复数配置，完整主表可展开。CLI、测试日期、重复次数及成本口径不完全一致；不能用来归因于模型本身。</p>
+<div class="scroll chart" tabindex="0"><svg role="img" aria-label="修复数／105 对 美元／两套项目评测（原作者口径）；下方有等价数据表" viewBox="0 0 1000 425">
+<path d="M86 38V358" stroke="#dbe6ef"/><text x="86" y="380" text-anchor="middle">$0.01</text>
+<path d="M261.2 38V358" stroke="#dbe6ef"/><text x="261.2" y="380" text-anchor="middle">$0.1</text>
+<path d="M436.4 38V358" stroke="#dbe6ef"/><text x="436.4" y="380" text-anchor="middle">$1</text>
+<path d="M611.6 38V358" stroke="#dbe6ef"/><text x="611.6" y="380" text-anchor="middle">$10</text>
+<path d="M786.8 38V358" stroke="#dbe6ef"/><text x="786.8" y="380" text-anchor="middle">$100</text>
+<path d="M962 38V358" stroke="#dbe6ef"/><text x="962" y="380" text-anchor="middle">$1000</text>
+<path d="M86 358H962" stroke="#dbe6ef"/><text x="74" y="363" text-anchor="end">0</text>
+<path d="M86 312.286H962" stroke="#dbe6ef"/><text x="74" y="317.286" text-anchor="end">10</text>
+<path d="M86 266.571H962" stroke="#dbe6ef"/><text x="74" y="271.571" text-anchor="end">20</text>
+<path d="M86 220.857H962" stroke="#dbe6ef"/><text x="74" y="225.857" text-anchor="end">30</text>
+<path d="M86 175.143H962" stroke="#dbe6ef"/><text x="74" y="180.143" text-anchor="end">40</text>
+<path d="M86 129.429H962" stroke="#dbe6ef"/><text x="74" y="134.429" text-anchor="end">50</text>
+<path d="M86 83.7143H962" stroke="#dbe6ef"/><text x="74" y="88.7143" text-anchor="end">60</text>
+<path d="M86 38H962" stroke="#dbe6ef"/><text x="74" y="43" text-anchor="end">70</text>
+<path d="M86 38V358H962" fill="none" stroke="#567180"/><text x="530" y="413" text-anchor="middle">美元／两套项目评测（原作者口径）（对数）</text><text x="18" y="202" transform="rotate(-90 18 202)" text-anchor="middle">修复数／105</text>
+<circle cx="690.887" cy="71.3714" r="5" fill="#1452a0" stroke="white" stroke-width="1"><title>GPT-6.2 Astra: 62.7, $28.35</title></circle>
+<circle cx="705.005" cy="81.8857" r="5" fill="#037466" stroke="white" stroke-width="1"><title>Gemini 4 Neon: 60.4, $34.13</title></circle>
+<text x="713.005" y="74.8857" class="pointLabel" fill="#037466">Gemini 4 Neon</text>
+<circle cx="812.211" cy="92.8571" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Fable 5.2: 58, $139.65</title></circle>
+<text x="820.211" y="85.8571" class="pointLabel" fill="#556780">Fable 5.2</text>
+<circle cx="698.468" cy="96.0571" r="5" fill="#037466" stroke="white" stroke-width="1"><title>Gemini 4 Carbon: 57.3, $31.32</title></circle>
+<circle cx="584.461" cy="107.943" r="5" fill="#1452a0" stroke="white" stroke-width="1"><title>GPT-6.2 Sol: 54.7, $7</title></circle>
+<circle cx="819.668" cy="123.486" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Sonnet 5.5: 51.3, $154.03</title></circle>
+<circle cx="702.513" cy="152.286" r="5" fill="#1452a0" stroke="white" stroke-width="1"><title>GPT-6 Astra: 45, $33.03</title></circle>
+<circle cx="571.195" cy="155.486" r="5" fill="#1452a0" stroke="white" stroke-width="1"><title>GPT-6.1 Sol: 44.3, $5.88</title></circle>
+<circle cx="783.177" cy="159.143" r="5" fill="#1452a0" stroke="white" stroke-width="1"><title>GPT-5.6 Sol: 43.5, $95.35</title></circle>
+<circle cx="776.361" cy="161.429" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Fable 5.1: 43, $87.18</title></circle>
+<circle cx="482.796" cy="162.8" r="5" fill="#5843a4" stroke="white" stroke-width="1"><title>DeepSeek V4.1 Flash 1017: 42.7, $1.84</title></circle>
+<text x="490.796" y="155.8" class="pointLabel" fill="#5843a4">DeepSeek V4.1 Flash 1017</text>
+<circle cx="746.045" cy="167.371" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Opus 5.5: 41.7, $58.53</title></circle>
+<circle cx="608.731" cy="170.571" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Ergo 1.0: 41, $9.63</title></circle>
+<circle cx="539.563" cy="171.943" r="5" fill="#1452a0" stroke="white" stroke-width="1"><title>GPT-6.1 Terra: 40.7, $3.88</title></circle>
+<circle cx="586.181" cy="171.943" r="5" fill="#037466" stroke="white" stroke-width="1"><title>Gemini 4 Argon: 40.7, $7.16</title></circle>
+<circle cx="635.886" cy="193.429" r="5" fill="#1d746d" stroke="white" stroke-width="1"><title>Kimi K3.1 Pro: 36, $13.76</title></circle>
+<text x="643.886" y="186.429" class="pointLabel" fill="#1d746d">Kimi K3.1 Pro</text>
+<circle cx="585.218" cy="208.514" r="5" fill="#037466" stroke="white" stroke-width="1"><title>Gemini 4 Hydrogen: 32.7, $7.07</title></circle>
+<circle cx="656.787" cy="210.8" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Muse Spark 1.3: 32.2, $18.11</title></circle>
+<circle cx="689.888" cy="211.714" r="5" fill="#1452a0" stroke="white" stroke-width="1"><title>GPT-5.6 Terra: 32, $27.98</title></circle>
+<circle cx="689.588" cy="213.086" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Muse Wonder 1.0: 31.7, $27.87</title></circle>
+<circle cx="523.704" cy="214.914" r="5" fill="#1452a0" stroke="white" stroke-width="1"><title>GPT-5.6 Luna: 31.3, $3.15</title></circle>
+<circle cx="596.407" cy="214.914" r="5" fill="#a02767" stroke="white" stroke-width="1"><title>MiniMax M4: 31.3, $8.19</title></circle>
+<text x="604.407" y="207.914" class="pointLabel" fill="#a02767">MiniMax M4</text>
+<circle cx="555.912" cy="217.657" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Pareto (ex-Union Alpha): 30.7, $4.81</title></circle>
+<circle cx="606.323" cy="224.057" r="5" fill="#1452a0" stroke="white" stroke-width="1"><title>GPT-6 Sol: 29.3, $9.33</title></circle>
+<circle cx="674.842" cy="225.429" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Grok 4.7: 29, $22.96</title></circle>
+<circle cx="795.694" cy="225.429" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Fable 5: 29, $112.4</title></circle>
+<circle cx="658.819" cy="226.8" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Grok 4.6: 28.7, $18.6</title></circle>
+<circle cx="741.228" cy="234.571" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Opus 5: 27, $54.94</title></circle>
+<circle cx="481.545" cy="239.143" r="5" fill="#a15100" stroke="white" stroke-width="1"><title>Qwen3.8-Flash: 26, $1.81</title></circle>
+<circle cx="686.496" cy="240.514" r="5" fill="#a15100" stroke="white" stroke-width="1"><title>Qwen3.8-Max: 25.7, $26.76</title></circle>
+<circle cx="382.122" cy="251.486" r="5" fill="#556780" stroke="white" stroke-width="1"><title>MiMo-V2.6-Flash: 23.3, $0.49</title></circle>
+<text x="390.122" y="244.486" class="pointLabel" fill="#556780">MiMo-V2.6-Flash</text>
+<circle cx="424.924" cy="254.229" r="5" fill="#556780" stroke="white" stroke-width="1"><title>MiMo-V2.6-Pro: 22.7, $0.86</title></circle>
+<text x="432.924" y="269.229" class="pointLabel" fill="#556780">MiMo-V2.6-Pro</text>
+<circle cx="598.605" cy="257.429" r="5" fill="#037466" stroke="white" stroke-width="1"><title>Gemini 3.7 Flash: 22, $8.43</title></circle>
+<circle cx="417.495" cy="258.8" r="5" fill="#5843a4" stroke="white" stroke-width="1"><title>DeepSeek V4.1 Flash: 21.7, $0.78</title></circle>
+<text x="286.895" y="273.8" class="pointLabel" fill="#5843a4">DeepSeek V4.1 Flash</text>
+<circle cx="570.545" cy="259.714" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Haiku 5.5: 21.5, $5.83</title></circle>
+<circle cx="682.136" cy="262" r="5" fill="#1d746d" stroke="white" stroke-width="1"><title>Kimi K3: 21, $25.27</title></circle>
+<text x="690.136" y="255" class="pointLabel" fill="#1d746d">Kimi K3</text>
+<circle cx="647.028" cy="271.143" r="5" fill="#8e2060" stroke="white" stroke-width="1"><title>GLM-5.3: 19, $15.93</title></circle>
+<circle cx="386.644" cy="274.343" r="5" fill="#1452a0" stroke="white" stroke-width="1"><title>GPT-6 Luna: 18.3, $0.52</title></circle>
+<circle cx="523.219" cy="275.714" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Hy4 Preview: 18, $3.13</title></circle>
+<circle cx="619.059" cy="275.714" r="5" fill="#037466" stroke="white" stroke-width="1"><title>Gemini 3.8 Flash: 18, $11.03</title></circle>
+<circle cx="438.649" cy="277.086" r="5" fill="#8e2060" stroke="white" stroke-width="1"><title>GLM-5.3 Flash: 17.7, $1.03</title></circle>
+<circle cx="599.234" cy="280.286" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Grok 4.5: 17, $8.5</title></circle>
+<circle cx="637.147" cy="280.286" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Muse Spark 1.2: 17, $13.99</title></circle>
+<circle cx="484.836" cy="284.857" r="5" fill="#5843a4" stroke="white" stroke-width="1"><title>DeepSeek V4-Pro: 16, $1.89</title></circle>
+<text x="492.836" y="299.857" class="pointLabel" fill="#5843a4">DeepSeek V4-Pro</text>
+<circle cx="566.8" cy="289.429" r="5" fill="#a15100" stroke="white" stroke-width="1"><title>Qwen3.8-27B: 15, $5.55</title></circle>
+<circle cx="625.155" cy="289.429" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Mistral Large 4: 15, $11.95</title></circle>
+<circle cx="745.497" cy="289.429" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Opus 4.8: 15, $58.11</title></circle>
+<circle cx="468.259" cy="294" r="5" fill="#5843a4" stroke="white" stroke-width="1"><title>DeepSeek V4-Flash: 14, $1.52</title></circle>
+<text x="350.459" y="287" class="pointLabel" fill="#5843a4">DeepSeek V4-Flash</text>
+<circle cx="519.227" cy="309.086" r="5" fill="#a15100" stroke="white" stroke-width="1"><title>Qwen3.8-27B 8-bit: 10.7, $2.97</title></circle>
+<circle cx="621.436" cy="316.857" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Sonnet 5: 9, $11.38</title></circle>
+<circle cx="600.213" cy="339.714" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Gemma 4 31B: 4, $8.61</title></circle>
+<circle cx="392.283" cy="344.286" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Gemma 4 31B 4-bit: 3, $0.56</title></circle>
+<circle cx="497.081" cy="351.143" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Haiku 4.5: 1.5, $2.22</title></circle>
+<circle cx="268.452" cy="358" r="5" fill="#556780" stroke="white" stroke-width="1"><title>gpt-oss-120b: 0, $0.11</title></circle>
+<circle cx="268.452" cy="358" r="5" fill="#556780" stroke="white" stroke-width="1"><title>gpt-oss-20b: 0, $0.11</title></circle>
+</svg></div>
+<details><summary>展开原 README 可见的 153 条，不声称复制全部原始运行</summary>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">模型</th><th scope="col">档位</th><th scope="col">重复数</th><th scope="col">修复数</th><th scope="col">美元</th><th scope="col">成本口径</th><th scope="col">用时</th><th scope="col">工具链／路由</th><th scope="col">原测日期</th></tr></thead><tbody>
+<tr><td>GPT-6.2 Astra</td><td>max</td><td>3</td><td>62.7</td><td>$28.35</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>122 min</td><td>Codex CLI</td><td>2026-11-18</td></tr>
+<tr><td>Gemini 4 Neon</td><td>xhigh</td><td>5</td><td>60.4</td><td>$34.13</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>69 min</td><td>Antigravity CLI</td><td>2026-12-02</td></tr>
+<tr><td>GPT-6.2 Astra</td><td>xhigh</td><td>5</td><td>60.2</td><td>$22.82</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>84 min</td><td>Codex CLI</td><td>2026-11-18</td></tr>
+<tr><td>GPT-6.2 Astra</td><td>high</td><td>5</td><td>59.6</td><td>$19.84</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>48 min</td><td>Codex CLI</td><td>2026-11-18</td></tr>
+<tr><td>Fable 5.2</td><td>max</td><td>3</td><td>58</td><td>$139.65</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>143 min</td><td>Claude Code</td><td>2026-11-09</td></tr>
+<tr><td>Gemini 4 Neon</td><td>high</td><td>5</td><td>57.6</td><td>$31.71</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>45 min</td><td>Antigravity CLI</td><td>2026-12-02</td></tr>
+<tr><td>Gemini 4 Carbon</td><td>high</td><td>3</td><td>57.3</td><td>$31.32</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>114 min</td><td>Antigravity CLI</td><td>2026-11-10</td></tr>
+<tr><td>Gemini 4 Carbon</td><td>medium</td><td>3</td><td>56</td><td>$24.95</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>81 min</td><td>Antigravity CLI</td><td>2026-11-10</td></tr>
+<tr><td>GPT-6.2 Sol</td><td>max</td><td>3</td><td>54.7</td><td>$7</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>68 min</td><td>Codex CLI</td><td>2026-11-18</td></tr>
+<tr><td>Sonnet 5.5</td><td>max</td><td>3</td><td>51.3</td><td>$154.03</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>287 min</td><td>Claude Code</td><td>2026-09-29</td></tr>
+<tr><td>GPT-6.2 Astra</td><td>medium</td><td>3</td><td>50.3</td><td>$12.34</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>30 min</td><td>Codex CLI</td><td>2026-11-18</td></tr>
+<tr><td>GPT-6.2 Sol</td><td>high</td><td>3</td><td>49.7</td><td>$4.14</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>42 min</td><td>Codex CLI</td><td>2026-11-18</td></tr>
+<tr><td>GPT-6.2 Sol</td><td>xhigh</td><td>3</td><td>49</td><td>$3.89</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>41 min</td><td>Codex CLI</td><td>2026-11-18</td></tr>
+<tr><td>Fable 5.2</td><td>xhigh</td><td>3</td><td>49</td><td>$61.01</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>57 min</td><td>Claude Code</td><td>2026-11-10</td></tr>
+<tr><td>GPT-6.2 Astra</td><td>low</td><td>3</td><td>46.3</td><td>$7.28</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>18 min</td><td>Codex CLI</td><td>2026-11-18</td></tr>
+<tr><td>Gemini 4 Carbon</td><td>low</td><td>3</td><td>46</td><td>$7.67</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>60 min</td><td>Antigravity CLI</td><td>2026-11-13</td></tr>
+<tr><td>GPT-6.2 Sol</td><td>medium</td><td>3</td><td>45.7</td><td>$3.22</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>32 min</td><td>Codex CLI</td><td>2026-11-18</td></tr>
+<tr><td>GPT-6 Astra</td><td>max</td><td>3</td><td>45</td><td>$33.03</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>90 min</td><td>Codex CLI</td><td>2026-09-14</td></tr>
+<tr><td>GPT-6.1 Sol</td><td>max</td><td>3</td><td>44.3</td><td>$5.88</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>139 min</td><td>Codex CLI</td><td>2026-09-30</td></tr>
+<tr><td>Gemini 4 Neon</td><td>medium</td><td>3</td><td>44</td><td>$11.26</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>27 min</td><td>Antigravity CLI</td><td>2026-12-01</td></tr>
+<tr><td>GPT-5.6 Sol</td><td>max</td><td>2</td><td>43.5</td><td>$95.35</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>253 min</td><td>Codex CLI</td><td>2026-09-16</td></tr>
+<tr><td>GPT-6 Astra</td><td>xhigh</td><td>1</td><td>43</td><td>$24.22</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>59 min</td><td>Codex CLI</td><td>2026-09-04</td></tr>
+<tr><td>Fable 5.2</td><td>high</td><td>2</td><td>43</td><td>$46.67</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>40 min</td><td>Claude Code</td><td>2026-11-10</td></tr>
+<tr><td>Fable 5.1</td><td>max</td><td>1</td><td>43</td><td>$87.18</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>73 min</td><td>Claude Code</td><td>2026-09-01</td></tr>
+<tr><td>DeepSeek V4.1 Flash 1017</td><td>max</td><td>7</td><td>42.7</td><td>$1.84</td><td>账单（原作者标 bill）</td><td>62 min</td><td>DeepSeek Harness / DeepSeek API</td><td>2026-10-18</td></tr>
+<tr><td>GPT-6.1 Sol</td><td>xhigh</td><td>3</td><td>42.7</td><td>$4.35</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>99 min</td><td>Codex CLI</td><td>2026-09-30</td></tr>
+<tr><td>Muse Wonder Full 1.0</td><td>max</td><td>2</td><td>42</td><td>--</td><td>未公布</td><td>145 min</td><td>Muse Code / Meta API</td><td>2026-10-14</td></tr>
+<tr><td>Opus 5.5</td><td>max</td><td>3</td><td>41.7</td><td>$58.53</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>67 min</td><td>Claude Code</td><td>2026-09-23</td></tr>
+<tr><td>Fable 5.2</td><td>medium</td><td>2</td><td>41.5</td><td>$26.55</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>20 min</td><td>Claude Code</td><td>2026-11-10</td></tr>
+<tr><td>Muse Wonder Full 1.0</td><td>xhigh</td><td>2</td><td>41.5</td><td>--</td><td>未公布</td><td>90 min</td><td>Muse Code / Meta API</td><td>2026-10-14</td></tr>
+<tr><td>Ergo 1.0</td><td>default</td><td>3</td><td>41</td><td>$9.63</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>71 min</td><td>OpenCode 2 / OpenRouter</td><td>2026-12-03</td></tr>
+<tr><td>Fable 5.2</td><td>low</td><td>2</td><td>41</td><td>$24.32</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>19 min</td><td>Claude Code</td><td>2026-11-10</td></tr>
+<tr><td>GPT-6.1 Terra</td><td>max</td><td>3</td><td>40.7</td><td>$3.88</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>37 min</td><td>Codex CLI</td><td>2026-10-26</td></tr>
+<tr><td>Gemini 4 Argon</td><td>high</td><td>3</td><td>40.7</td><td>$7.16</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>56 min</td><td>Antigravity CLI</td><td>2026-10-14</td></tr>
+<tr><td>Gemini 4 Argon</td><td>medium</td><td>3</td><td>39.3</td><td>$7.5</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>60 min</td><td>Antigravity CLI</td><td>2026-10-14</td></tr>
+<tr><td>DeepSeek V4.1 Flash 1017</td><td>high</td><td>5</td><td>39.2</td><td>$1.27</td><td>账单（原作者标 bill）</td><td>53 min</td><td>DeepSeek Harness / DeepSeek API</td><td>2026-10-18</td></tr>
+<tr><td>GPT-5.6 Sol</td><td>xhigh</td><td>1</td><td>39</td><td>$52.75</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>126 min</td><td>Codex CLI</td><td>2026-08-28</td></tr>
+<tr><td>GPT-6.1 Sol</td><td>high</td><td>2</td><td>36.5</td><td>$3.26</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>70 min</td><td>Codex CLI</td><td>2026-09-30</td></tr>
+<tr><td>GPT-6.2 Sol</td><td>low</td><td>3</td><td>36</td><td>$1.96</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>19 min</td><td>Codex CLI</td><td>2026-11-18</td></tr>
+<tr><td>Kimi K3.1 Pro</td><td>max</td><td>3</td><td>36</td><td>$13.76</td><td>账单（原作者标 bill）</td><td>65 min</td><td>Claude Code / Moonshot API</td><td>2026-10-23</td></tr>
+<tr><td>Opus 5.5</td><td>xhigh</td><td>3</td><td>36</td><td>$34.98</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>42 min</td><td>Claude Code</td><td>2026-09-23</td></tr>
+<tr><td>Sonnet 5.5</td><td>xhigh</td><td>3</td><td>36</td><td>$42.86</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>73 min</td><td>Claude Code</td><td>2026-09-29</td></tr>
+<tr><td>Gemini 4 Argon</td><td>low</td><td>3</td><td>35.3</td><td>$6.47</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>60 min</td><td>Antigravity CLI</td><td>2026-10-14</td></tr>
+<tr><td>GPT-6 Astra</td><td>high</td><td>1</td><td>35</td><td>$20.6</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>40 min</td><td>Codex CLI</td><td>2026-09-04</td></tr>
+<tr><td>DeepSeek V4.1 Flash 1017</td><td>low</td><td>5</td><td>34.8</td><td>$1.06</td><td>账单（原作者标 bill）</td><td>34 min</td><td>DeepSeek Harness / DeepSeek API</td><td>2026-10-18</td></tr>
+<tr><td>Sonnet 5.5</td><td>high</td><td>3</td><td>34.3</td><td>$19.85</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>28 min</td><td>Claude Code</td><td>2026-09-29</td></tr>
+<tr><td>GPT-6 Astra</td><td>medium</td><td>1</td><td>34</td><td>$15.78</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>28 min</td><td>Codex CLI</td><td>2026-09-05</td></tr>
+<tr><td>GPT-5.6 Sol</td><td>high</td><td>1</td><td>34</td><td>$33.92</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>67 min</td><td>Codex CLI</td><td>2026-07-31</td></tr>
+<tr><td>Fable 5.1</td><td>high</td><td>1</td><td>33</td><td>$48.58</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>36 min</td><td>Claude Code</td><td>2026-09-01</td></tr>
+<tr><td>Gemini 4 Hydrogen</td><td>xhigh</td><td>3</td><td>32.7</td><td>$7.07</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>36 min</td><td>Antigravity CLI</td><td>2026-11-13</td></tr>
+<tr><td>Muse Spark 1.3</td><td>max</td><td>5</td><td>32.2</td><td>$18.11</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>86 min</td><td>Muse Code / Meta API</td><td>2026-09-17</td></tr>
+<tr><td>GPT-5.6 Terra</td><td>max</td><td>1</td><td>32</td><td>$27.98</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>160 min</td><td>Codex CLI</td><td>2026-08-27</td></tr>
+<tr><td>Opus 5.5</td><td>high</td><td>3</td><td>31.7</td><td>$22.25</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>24 min</td><td>Claude Code</td><td>2026-09-23</td></tr>
+<tr><td>Muse Wonder 1.0</td><td>max</td><td>3</td><td>31.7</td><td>$27.87</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>96 min</td><td>Muse Code / Meta API</td><td>2026-10-13</td></tr>
+<tr><td>GPT-5.6 Luna</td><td>max</td><td>3</td><td>31.3</td><td>$3.15</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>187 min</td><td>Codex CLI</td><td>2026-09-22</td></tr>
+<tr><td>MiniMax M4</td><td>max</td><td>3</td><td>31.3</td><td>$8.19</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>60 min</td><td>Claude Code / MiniMax API</td><td>2026-12-04</td></tr>
+<tr><td>Pareto (ex-Union Alpha)</td><td>default</td><td>3</td><td>30.7</td><td>$4.81</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>38 min</td><td>Claude Code / OpenRouter</td><td>2026-09-17</td></tr>
+<tr><td>Opus 5.5</td><td>medium</td><td>3</td><td>30.3</td><td>$15.68</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>17 min</td><td>Claude Code</td><td>2026-09-23</td></tr>
+<tr><td>Gemini 4 Neon</td><td>low</td><td>3</td><td>29.7</td><td>$5.03</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>12 min</td><td>Antigravity CLI</td><td>2026-12-01</td></tr>
+<tr><td>GPT-6 Sol</td><td>max</td><td>3</td><td>29.3</td><td>$9.33</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>63 min</td><td>Codex CLI</td><td>2026-09-23</td></tr>
+<tr><td>GPT-6.1 Sol</td><td>medium</td><td>2</td><td>29</td><td>$1.76</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>30 min</td><td>Codex CLI</td><td>2026-09-30</td></tr>
+<tr><td>GPT-5.6 Sol</td><td>medium</td><td>1</td><td>29</td><td>$15.77</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>48 min</td><td>Codex CLI</td><td>2026-09-06</td></tr>
+<tr><td>Grok 4.7</td><td>xhigh</td><td>5</td><td>29</td><td>$22.96</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>45 min</td><td>Grok Build CLI (ACP)</td><td>2026-10-08</td></tr>
+<tr><td>Fable 5.1</td><td>low</td><td>1</td><td>29</td><td>$33</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>33 min</td><td>Claude Code</td><td>2026-09-02</td></tr>
+<tr><td>Fable 5.1</td><td>xhigh</td><td>1</td><td>29</td><td>$53.61</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>60 min</td><td>Claude Code</td><td>2026-09-10</td></tr>
+<tr><td>Fable 5</td><td>max</td><td>1</td><td>29</td><td>$112.4</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>57 min</td><td>Claude Code</td><td>2026-08-01</td></tr>
+<tr><td>Grok 4.6</td><td>xhigh</td><td>3</td><td>28.7</td><td>$18.6</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>43 min</td><td>Grok Build CLI (ACP)</td><td>2026-09-14</td></tr>
+<tr><td>Gemini 4 Hydrogen</td><td>high</td><td>3</td><td>28.3</td><td>$4.42</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>22 min</td><td>Antigravity CLI</td><td>2026-11-13</td></tr>
+<tr><td>GLM-5.4</td><td>max</td><td>1</td><td>28</td><td>--</td><td>未公布</td><td>70 min</td><td>Claude Code / Z.ai API</td><td>2026-11-24</td></tr>
+<tr><td>GPT-6 Astra</td><td>low</td><td>1</td><td>27</td><td>$11.69</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>32 min</td><td>Codex CLI</td><td>2026-09-05</td></tr>
+<tr><td>Opus 5</td><td>max</td><td>1</td><td>27</td><td>$54.94</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>60 min</td><td>Claude Code</td><td>2026-08-01</td></tr>
+<tr><td>Grok 4.7</td><td>medium</td><td>3</td><td>26.7</td><td>$16.76</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>31 min</td><td>Grok Build CLI (ACP)</td><td>2026-09-21</td></tr>
+<tr><td>Qwen3.8-Flash</td><td>max</td><td>1</td><td>26</td><td>$1.81</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>97 min</td><td>Claude Code / Alibaba API</td><td>2026-09-11</td></tr>
+<tr><td>Opus 5</td><td>xhigh</td><td>1</td><td>26</td><td>$63.25</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>50 min</td><td>Claude Code</td><td>2026-08-28</td></tr>
+<tr><td>Qwen3.8-Max</td><td>max</td><td>3</td><td>25.7</td><td>$26.76</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>117 min</td><td>Claude Code / Alibaba API</td><td>2026-09-15</td></tr>
+<tr><td>GPT-6 Sol</td><td>xhigh</td><td>1</td><td>25</td><td>$7.67</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>51 min</td><td>Codex CLI</td><td>2026-09-23</td></tr>
+<tr><td>Gemini 4 Hydrogen</td><td>medium</td><td>3</td><td>24.7</td><td>$2.1</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>20 min</td><td>Antigravity CLI</td><td>2026-11-13</td></tr>
+<tr><td>Opus 5</td><td>medium</td><td>1</td><td>24</td><td>$37.4</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>30 min</td><td>Claude Code</td><td>2026-08-27</td></tr>
+<tr><td>Fable 5</td><td>high</td><td>1</td><td>24</td><td>$74.52</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>31 min</td><td>Claude Code</td><td>2026-07-26</td></tr>
+<tr><td>MiMo-V2.6-Flash</td><td>default</td><td>3</td><td>23.3</td><td>$0.49</td><td>账单（原作者标 bill）</td><td>71 min</td><td>Claude Code / OpenRouter</td><td>2026-09-22</td></tr>
+<tr><td>Sonnet 5.5</td><td>medium</td><td>3</td><td>23.3</td><td>$11.11</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>17 min</td><td>Claude Code</td><td>2026-09-30</td></tr>
+<tr><td>Qwen3.8-Flash</td><td>low</td><td>1</td><td>23</td><td>$1.37</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>98 min</td><td>Claude Code / Alibaba API</td><td>2026-09-11</td></tr>
+<tr><td>GPT-5.6 Luna</td><td>xhigh</td><td>1</td><td>23</td><td>$2.5</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>136 min</td><td>Codex CLI</td><td>2026-08-28</td></tr>
+<tr><td>Grok 4.6</td><td>high</td><td>1</td><td>23</td><td>$15.73</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>33 min</td><td>Grok Build CLI (ACP)</td><td>2026-08-28</td></tr>
+<tr><td>MiMo-V2.6-Pro</td><td>default</td><td>3</td><td>22.7</td><td>$0.86</td><td>账单（原作者标 bill）</td><td>91 min</td><td>Claude Code / OpenRouter</td><td>2026-09-22</td></tr>
+<tr><td>GPT-6.1 Sol</td><td>low</td><td>2</td><td>22.5</td><td>$1.34</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>25 min</td><td>Codex CLI</td><td>2026-10-01</td></tr>
+<tr><td>Opus 5.5</td><td>low</td><td>3</td><td>22.3</td><td>$8.34</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>12 min</td><td>Claude Code</td><td>2026-09-23</td></tr>
+<tr><td>Grok 4.6</td><td>medium</td><td>1</td><td>22</td><td>$5.8</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>26 min</td><td>Grok Build CLI (ACP)</td><td>2026-08-28</td></tr>
+<tr><td>Gemini 3.7 Flash</td><td>high</td><td>1</td><td>22</td><td>$8.43</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>97 min</td><td>Gemini CLI (retired) + model-pinning gateway</td><td>2026-08-24</td></tr>
+<tr><td>DeepSeek V4.1 Flash</td><td>max</td><td>3</td><td>21.7</td><td>$0.78</td><td>账单（原作者标 bill）</td><td>56 min</td><td>Claude Code / DeepSeek API</td><td>2026-09-15</td></tr>
+<tr><td>Haiku 5.5</td><td>max</td><td>2</td><td>21.5</td><td>$5.83</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>32 min</td><td>Claude Code</td><td>2026-10-07</td></tr>
+<tr><td>Fable 5.1</td><td>medium</td><td>1</td><td>21</td><td>$23.73</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>23 min</td><td>Claude Code</td><td>2026-09-10</td></tr>
+<tr><td>Kimi K3</td><td>default</td><td>1</td><td>21</td><td>$25.27</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>108 min</td><td>Claude Code / OpenRouter</td><td>2026-07-26</td></tr>
+<tr><td>Opus 5</td><td>high</td><td>1</td><td>21</td><td>$41.51</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>37 min</td><td>Claude Code</td><td>2026-07-26</td></tr>
+<tr><td>Muse Spark 1.3</td><td>xhigh</td><td>3</td><td>20.3</td><td>$13.71</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>64 min</td><td>Muse Code / Meta API</td><td>2026-09-14</td></tr>
+<tr><td>GPT-6 Sol</td><td>high</td><td>1</td><td>20</td><td>$4.16</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>34 min</td><td>Codex CLI</td><td>2026-09-23</td></tr>
+<tr><td>GPT-5.6 Terra</td><td>xhigh</td><td>1</td><td>20</td><td>$8.98</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>57 min</td><td>Codex CLI</td><td>2026-08-28</td></tr>
+<tr><td>Grok 4.7</td><td>high</td><td>3</td><td>19.3</td><td>$12.29</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>38 min</td><td>Grok Build CLI (ACP)</td><td>2026-09-21</td></tr>
+<tr><td>DeepSeek V4.1 Flash</td><td>high</td><td>1</td><td>19</td><td>$0.31</td><td>账单（原作者标 bill）</td><td>26 min</td><td>Claude Code / DeepSeek API</td><td>2026-09-10</td></tr>
+<tr><td>Sonnet 5.5</td><td>low</td><td>3</td><td>19</td><td>$5.73</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>8 min</td><td>Claude Code</td><td>2026-09-30</td></tr>
+<tr><td>GLM-5.3</td><td>max</td><td>1</td><td>19</td><td>$15.93</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>40 min</td><td>Claude Code / Z.ai API</td><td>2026-09-10</td></tr>
+<tr><td>Muse Spark 1.3</td><td>high</td><td>3</td><td>18.7</td><td>$12.94</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>76 min</td><td>Muse Code / Meta API</td><td>2026-09-14</td></tr>
+<tr><td>GPT-6 Luna</td><td>max</td><td>3</td><td>18.3</td><td>$0.52</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>99 min</td><td>Codex CLI</td><td>2026-09-23</td></tr>
+<tr><td>Haiku 5.5</td><td>xhigh</td><td>3</td><td>18.3</td><td>$4.8</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>24 min</td><td>Claude Code</td><td>2026-10-07</td></tr>
+<tr><td>MiMo-V2.6-Pro</td><td>enabled</td><td>1</td><td>18</td><td>$0.59</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>75 min</td><td>Claude Code / Xiaomi first-party</td><td>2026-09-22</td></tr>
+<tr><td>Hy4 Preview</td><td>default</td><td>1</td><td>18</td><td>$3.13</td><td>账单（原作者标 bill）</td><td>68 min</td><td>Claude Code / OpenRouter</td><td>2026-08-28</td></tr>
+<tr><td>GPT-5.6 Terra</td><td>high</td><td>1</td><td>18</td><td>$5.89</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>28 min</td><td>Codex CLI</td><td>2026-08-27</td></tr>
+<tr><td>Gemini 3.8 Flash</td><td>high</td><td>3</td><td>18</td><td>$11.03</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>39 min</td><td>Antigravity CLI</td><td>2026-09-15</td></tr>
+<tr><td>GLM-5.3 Flash</td><td>max</td><td>3</td><td>17.7</td><td>$1.03</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>63 min</td><td>Claude Code / Z.ai API</td><td>2026-09-15</td></tr>
+<tr><td>Grok 4.5</td><td>high</td><td>1</td><td>17</td><td>$8.5</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>28 min</td><td>Grok Build CLI (ACP)</td><td>2026-08-06</td></tr>
+<tr><td>Muse Spark 1.2</td><td>xhigh</td><td>1</td><td>17</td><td>$13.99</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>36 min</td><td>Claude Code / Meta API</td><td>2026-08-06</td></tr>
+<tr><td>Ox Alpha (stealth)</td><td>default</td><td>1</td><td>16</td><td>--</td><td>未公布</td><td>59 min</td><td>Claude Code / OpenRouter</td><td>2026-08-25</td></tr>
+<tr><td>GLM-5.3 Flash</td><td>high</td><td>1</td><td>16</td><td>$0.94</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>62 min</td><td>Claude Code / Z.ai API</td><td>2026-09-13</td></tr>
+<tr><td>DeepSeek V4-Pro</td><td>max</td><td>1</td><td>16</td><td>$1.89</td><td>账单（原作者标 bill）</td><td>37 min</td><td>Claude Code / DeepSeek API</td><td>2026-09-10</td></tr>
+<tr><td>Haiku 5.5</td><td>high</td><td>2</td><td>16</td><td>$3.56</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>19 min</td><td>Claude Code</td><td>2026-10-07</td></tr>
+<tr><td>Gemini 3.7 Flash</td><td>high</td><td>1</td><td>16</td><td>$6.36</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>23 min</td><td>Antigravity CLI</td><td>2026-08-28</td></tr>
+<tr><td>Grok 4.7</td><td>low</td><td>3</td><td>15.7</td><td>$9.36</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>22 min</td><td>Grok Build CLI (ACP)</td><td>2026-09-21</td></tr>
+<tr><td>GPT-5.6 Terra</td><td>medium</td><td>1</td><td>15</td><td>$3.87</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>20 min</td><td>Codex CLI</td><td>2026-08-27</td></tr>
+<tr><td>Grok 4.6</td><td>low</td><td>1</td><td>15</td><td>$4.14</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>18 min</td><td>Grok Build CLI (ACP)</td><td>2026-08-27</td></tr>
+<tr><td>Qwen3.8-27B</td><td>xhigh</td><td>3</td><td>15</td><td>$5.55</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>57 min</td><td>Claude Code / Alibaba API</td><td>2026-09-15</td></tr>
+<tr><td>Mistral Large 4</td><td>high</td><td>3</td><td>15</td><td>$11.95</td><td>账单（原作者标 bill）</td><td>111 min</td><td>Claude Code / OpenRouter</td><td>2026-10-07</td></tr>
+<tr><td>Opus 4.8</td><td>max</td><td>1</td><td>15</td><td>$58.11</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>109 min</td><td>Claude Code</td><td>2026-09-10</td></tr>
+<tr><td>GPT-6 Luna</td><td>xhigh</td><td>1</td><td>14</td><td>$0.39</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>57 min</td><td>Codex CLI</td><td>2026-09-23</td></tr>
+<tr><td>DeepSeek V4-Flash</td><td>default</td><td>1</td><td>14</td><td>$1.52</td><td>账单（原作者标 bill）</td><td>48 min</td><td>Claude Code / OpenRouter</td><td>2026-08-01</td></tr>
+<tr><td>GPT-6 Sol</td><td>medium</td><td>1</td><td>14</td><td>$2.39</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>24 min</td><td>Codex CLI</td><td>2026-09-23</td></tr>
+<tr><td>GPT-5.6 Luna</td><td>high</td><td>1</td><td>13</td><td>$0.57</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>64 min</td><td>Codex CLI</td><td>2026-07-31</td></tr>
+<tr><td>GLM-5.3 Flash</td><td>default</td><td>1</td><td>13</td><td>$0.79</td><td>账单（原作者标 bill）</td><td>57 min</td><td>Claude Code / OpenRouter</td><td>2026-08-27</td></tr>
+<tr><td>DeepSeek V4-Pro</td><td>high</td><td>1</td><td>13</td><td>$1.08</td><td>账单（原作者标 bill）</td><td>27 min</td><td>Claude Code / DeepSeek API</td><td>2026-09-10</td></tr>
+<tr><td>Muse Spark 1.3</td><td>medium</td><td>3</td><td>13</td><td>$9.24</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>58 min</td><td>Muse Code / Meta API</td><td>2026-09-14</td></tr>
+<tr><td>Haiku 5.5</td><td>medium</td><td>1</td><td>12</td><td>$2.66</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>16 min</td><td>Claude Code</td><td>2026-10-08</td></tr>
+<tr><td>GPT-6.1 Terra</td><td>xhigh</td><td>3</td><td>11.3</td><td>$0.75</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>16 min</td><td>Codex CLI</td><td>2026-10-26</td></tr>
+<tr><td>Haiku 5.5</td><td>low</td><td>1</td><td>11</td><td>$1.61</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>9 min</td><td>Claude Code</td><td>2026-10-08</td></tr>
+<tr><td>Qwen3.8-27B 8-bit</td><td>default</td><td>3</td><td>10.7</td><td>$2.97</td><td>账单（原作者标 bill）</td><td>57 min</td><td>Claude Code / OpenRouter</td><td>2026-09-16</td></tr>
+<tr><td>Gemini 4 Hydrogen</td><td>low</td><td>3</td><td>10.3</td><td>$0.43</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>7 min</td><td>Antigravity CLI</td><td>2026-11-13</td></tr>
+<tr><td>GPT-6.1 Terra</td><td>high</td><td>3</td><td>9.7</td><td>$0.56</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>13 min</td><td>Codex CLI</td><td>2026-10-26</td></tr>
+<tr><td>Muse Spark 1.3</td><td>low</td><td>3</td><td>9.7</td><td>$5.61</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>36 min</td><td>Muse Code / Meta API</td><td>2026-09-14</td></tr>
+<tr><td>GPT-6 Luna</td><td>high</td><td>1</td><td>9</td><td>$0.13</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>24 min</td><td>Codex CLI</td><td>2026-09-23</td></tr>
+<tr><td>GPT-5.6 Luna</td><td>medium</td><td>1</td><td>9</td><td>$0.33</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>15 min</td><td>Codex CLI</td><td>2026-08-27</td></tr>
+<tr><td>GLM-5.3 Flash</td><td>low</td><td>1</td><td>9</td><td>$0.42</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>29 min</td><td>Claude Code / Z.ai API</td><td>2026-09-13</td></tr>
+<tr><td>Sonnet 5</td><td>high</td><td>1</td><td>9</td><td>$11.38</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>33 min</td><td>Claude Code</td><td>2026-07-26</td></tr>
+<tr><td>Sonnet 5</td><td>max</td><td>1</td><td>9</td><td>$17.96</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>61 min</td><td>Claude Code</td><td>2026-09-10</td></tr>
+<tr><td>Opus 4.8</td><td>high</td><td>1</td><td>9</td><td>$21.3</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>35 min</td><td>Claude Code</td><td>2026-07-26</td></tr>
+<tr><td>GPT-6.1 Terra</td><td>medium</td><td>3</td><td>7.3</td><td>$0.31</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>10 min</td><td>Codex CLI</td><td>2026-10-27</td></tr>
+<tr><td>GPT-6.1 Terra</td><td>low</td><td>3</td><td>6</td><td>$0.3</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>10 min</td><td>Codex CLI</td><td>2026-10-27</td></tr>
+<tr><td>GPT-6 Sol</td><td>low</td><td>1</td><td>6</td><td>$1.08</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>11 min</td><td>Codex CLI</td><td>2026-09-23</td></tr>
+<tr><td>GPT-6 Luna</td><td>medium</td><td>1</td><td>4</td><td>$0.06</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>9 min</td><td>Codex CLI</td><td>2026-09-23</td></tr>
+<tr><td>GPT-5.6 Luna</td><td>low</td><td>1</td><td>4</td><td>$0.1</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>6 min</td><td>Codex CLI</td><td>2026-08-27</td></tr>
+<tr><td>GPT-6 Luna</td><td>low</td><td>1</td><td>4</td><td>$0.2</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>19 min</td><td>Codex CLI</td><td>2026-09-23</td></tr>
+<tr><td>Gemma 4 31B</td><td>default</td><td>1</td><td>4</td><td>$8.61</td><td>账单（原作者标 bill）</td><td>222 min</td><td>Claude Code / OpenRouter</td><td>2026-09-16</td></tr>
+<tr><td>Gemma 4 31B 4-bit</td><td>default</td><td>1</td><td>3</td><td>$0.56</td><td>账单（原作者标 bill）</td><td>25 min</td><td>Claude Code / OpenRouter</td><td>2026-09-16</td></tr>
+<tr><td>Haiku 4.5</td><td>default</td><td>2</td><td>1.5</td><td>$2.22</td><td>原作者列值（未标 bill，不视为实际账单）</td><td>17 min</td><td>Claude Code</td><td>2026-10-08</td></tr>
+<tr><td>gpt-oss-120b</td><td>default</td><td>3</td><td>0</td><td>$0.11</td><td>账单（原作者标 bill）</td><td>4 min</td><td>Claude Code / OpenRouter</td><td>2026-09-15</td></tr>
+<tr><td>gpt-oss-20b</td><td>default</td><td>3</td><td>0</td><td>$0.11</td><td>账单（原作者标 bill）</td><td>7 min</td><td>Claude Code / OpenRouter</td><td>2026-09-15</td></tr>
+</tbody></table></div>
+</details></section>
+<section id="arena"><h2>5 · Arena 用户盲测：文本与编程分开</h2><p>非官方独立平台公开榜。取原站当日标出的 Pareto 候选子集，不是全榜；价格为源页面显示的任务成本中位数（P50）。同为整数附近也不保证显著差异，源站标初步的点保留初步标记。</p>
+<h3><a href="https://arena.ai/leaderboard/chat/text">Text Arena · 文本偏好原图</a></h3>
+<div class="scroll chart" tabindex="0"><svg role="img" aria-label="Arena 文本分 对 美元／文本任务（P50）；下方有等价数据表" viewBox="0 0 1000 425">
+<path d="M86 38V358" stroke="#dbe6ef"/><text x="86" y="380" text-anchor="middle">$0.001</text>
+<path d="M378 38V358" stroke="#dbe6ef"/><text x="378" y="380" text-anchor="middle">$0.01</text>
+<path d="M670 38V358" stroke="#dbe6ef"/><text x="670" y="380" text-anchor="middle">$0.1</text>
+<path d="M962 38V358" stroke="#dbe6ef"/><text x="962" y="380" text-anchor="middle">$1</text>
+<path d="M86 358H962" stroke="#dbe6ef"/><text x="74" y="363" text-anchor="end">1300</text>
+<path d="M86 251.333H962" stroke="#dbe6ef"/><text x="74" y="256.333" text-anchor="end">1400</text>
+<path d="M86 144.667H962" stroke="#dbe6ef"/><text x="74" y="149.667" text-anchor="end">1500</text>
+<path d="M86 38H962" stroke="#dbe6ef"/><text x="74" y="43" text-anchor="end">1600</text>
+<path d="M86 38V358H962" fill="none" stroke="#567180"/><text x="530" y="413" text-anchor="middle">美元／文本任务（P50）（对数）</text><text x="18" y="202" transform="rotate(-90 18 202)" text-anchor="middle">Arena 文本分</text>
+<circle cx="656.639" cy="115.867" r="5" fill="#037466" stroke="white" stroke-width="1"><title>Gemini 4 Carbon (High): 1527, $0.09</title></circle>
+<text x="664.639" y="108.867" class="pointLabel" fill="#037466">Gemini 4 Carbon (High)</text>
+<circle cx="553.802" cy="123.333" r="5" fill="#037466" stroke="white" stroke-width="1"><title>Gemini 4 Argon (High): 1520, $0.04</title></circle>
+<text x="561.802" y="138.333" class="pointLabel" fill="#037466">Gemini 4 Argon (High)</text>
+<circle cx="378" cy="146.8" r="5" fill="#037466" stroke="white" stroke-width="1"><title>Gemini 3.8 Flash (High): 1498, $0.01</title></circle>
+<text x="386" y="139.8" class="pointLabel" fill="#037466">Gemini 3.8 Flash (High)</text>
+<circle cx="378" cy="164.933" r="5" fill="#556780" stroke="white" stroke-width="1"><title>MiMo-V2.6-Pro: 1481, $0.01</title></circle>
+<text x="386" y="157.933" class="pointLabel" fill="#556780">MiMo-V2.6-Pro</text>
+<circle cx="378" cy="170.267" r="5" fill="#8e2060" stroke="white" stroke-width="1"><title>GLM-5.3-Flash: 1476, $0.01</title></circle>
+<text x="386" y="185.267" class="pointLabel" fill="#8e2060">GLM-5.3-Flash</text>
+<circle cx="378" cy="175.6" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Muse Ember (Max): 1471, $0.01</title></circle>
+<text x="266.6" y="168.6" class="pointLabel" fill="#556780">Muse Ember (Max)</text>
+<circle cx="378" cy="189.467" r="5" fill="#5843a4" stroke="white" stroke-width="1"><title>DeepSeek-V4-Pro: 1458, $0.01</title></circle>
+<text x="386" y="204.467" class="pointLabel" fill="#5843a4">DeepSeek-V4-Pro</text>
+<circle cx="378" cy="200.133" r="5" fill="#556780" stroke="white" stroke-width="1"><title>MiMo-V2.6-Flash: 1448, $0.01</title></circle>
+<text x="273" y="193.133" class="pointLabel" fill="#556780">MiMo-V2.6-Flash</text>
+<circle cx="378" cy="212.933" r="5" fill="#5843a4" stroke="white" stroke-width="1"><title>DeepSeek-V4-Flash: 1436, $0.01</title></circle>
+<text x="386" y="227.933" class="pointLabel" fill="#5843a4">DeepSeek-V4-Flash</text>
+<circle cx="378" cy="352.667" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Granite 4.1 8B: 1305, $0.01</title></circle>
+<text x="386" y="345.667" class="pointLabel" fill="#556780">Granite 4.1 8B</text>
+</svg></div>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">模型</th><th scope="col">文本分</th><th scope="col">成本 P50</th></tr></thead><tbody>
+<tr><td>Gemini 4 Carbon (High)</td><td>1527</td><td>$0.09</td></tr>
+<tr><td>Gemini 4 Argon (High)</td><td>1520</td><td>$0.04</td></tr>
+<tr><td>Gemini 3.8 Flash (High)</td><td>1498</td><td>$0.01</td></tr>
+<tr><td>MiMo-V2.6-Pro</td><td>1481</td><td>$0.01</td></tr>
+<tr><td>GLM-5.3-Flash</td><td>1476</td><td>$0.01</td></tr>
+<tr><td>Muse Ember (Max)</td><td>1471</td><td>$0.01</td></tr>
+<tr><td>DeepSeek-V4-Pro</td><td>1458</td><td>$0.01</td></tr>
+<tr><td>MiMo-V2.6-Flash</td><td>1448</td><td>$0.01</td></tr>
+<tr><td>DeepSeek-V4-Flash</td><td>1436</td><td>$0.01</td></tr>
+<tr><td>Granite 4.1 8B</td><td>1305</td><td>$0.01</td></tr>
+</tbody></table></div>
+<h3><a href="https://arena.ai/leaderboard/agent/code">Agent Arena · Coding Index 原图</a></h3>
+<div class="scroll chart" tabindex="0"><svg role="img" aria-label="Arena Coding Index 对 美元／编程任务（P50）；下方有等价数据表" viewBox="0 0 1000 425">
+<path d="M86 38V358" stroke="#dbe6ef"/><text x="86" y="380" text-anchor="middle">$0.01</text>
+<path d="M305 38V358" stroke="#dbe6ef"/><text x="305" y="380" text-anchor="middle">$0.1</text>
+<path d="M524 38V358" stroke="#dbe6ef"/><text x="524" y="380" text-anchor="middle">$1</text>
+<path d="M743 38V358" stroke="#dbe6ef"/><text x="743" y="380" text-anchor="middle">$10</text>
+<path d="M962 38V358" stroke="#dbe6ef"/><text x="962" y="380" text-anchor="middle">$100</text>
+<path d="M86 358H962" stroke="#dbe6ef"/><text x="74" y="363" text-anchor="end">1000</text>
+<path d="M86 294H962" stroke="#dbe6ef"/><text x="74" y="299" text-anchor="end">1100</text>
+<path d="M86 230H962" stroke="#dbe6ef"/><text x="74" y="235" text-anchor="end">1200</text>
+<path d="M86 166H962" stroke="#dbe6ef"/><text x="74" y="171" text-anchor="end">1300</text>
+<path d="M86 102H962" stroke="#dbe6ef"/><text x="74" y="107" text-anchor="end">1400</text>
+<path d="M86 38H962" stroke="#dbe6ef"/><text x="74" y="43" text-anchor="end">1500</text>
+<path d="M86 38V358H962" fill="none" stroke="#567180"/><text x="530" y="413" text-anchor="middle">美元／编程任务（P50）（对数）</text><text x="18" y="202" transform="rotate(-90 18 202)" text-anchor="middle">Arena Coding Index</text>
+<circle cx="866.843" cy="48.88" r="5" fill="#9b3f14" stroke="white" stroke-width="1"><title>Claude Fable 5.2 (Max): 1483, $36.77</title></circle>
+<text x="717.043" y="41.88" class="pointLabel" fill="#9b3f14">Claude Fable 5.2 (Max)</text>
+<circle cx="824.748" cy="114.16" r="5" fill="#9b3f14" stroke="white" stroke-width="1"><title>Claude Opus 5.5 (Max): 1381, $23.62</title></circle>
+<text x="832.748" y="107.16" class="pointLabel" fill="#9b3f14">Claude Opus 5.5 (Max)</text>
+<circle cx="683.509" cy="155.12" r="5" fill="#037466" stroke="white" stroke-width="1"><title>Gemini 4 Neon (xHigh) · 初步: 1317, $5.35</title></circle>
+<text x="691.509" y="148.12" class="pointLabel" fill="#037466">Gemini 4 Neon (xHigh) · 初步</text>
+<circle cx="595.468" cy="186.48" r="5" fill="#1452a0" stroke="white" stroke-width="1"><title>GPT-6.1 Terra (Max): 1268, $2.12</title></circle>
+<text x="603.468" y="179.48" class="pointLabel" fill="#1452a0">GPT-6.1 Terra (Max)</text>
+<circle cx="565.067" cy="204.4" r="5" fill="#a02767" stroke="white" stroke-width="1"><title>MiniMax-M4: 1240, $1.54</title></circle>
+<text x="573.067" y="197.4" class="pointLabel" fill="#a02767">MiniMax-M4</text>
+<circle cx="553.245" cy="205.04" r="5" fill="#1452a0" stroke="white" stroke-width="1"><title>GPT-6.1 Sol (Medium): 1239, $1.36</title></circle>
+<text x="561.245" y="220.04" class="pointLabel" fill="#1452a0">GPT-6.1 Sol (Medium)</text>
+<circle cx="487.319" cy="233.2" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Hy4: 1195, $0.68</title></circle>
+<text x="495.319" y="226.2" class="pointLabel" fill="#556780">Hy4</text>
+<circle cx="406.265" cy="237.04" r="5" fill="#1452a0" stroke="white" stroke-width="1"><title>GPT-6.1 Terra (Medium): 1189, $0.29</title></circle>
+<text x="414.265" y="252.04" class="pointLabel" fill="#1452a0">GPT-6.1 Terra (Medium)</text>
+<circle cx="366.047" cy="279.28" r="5" fill="#1452a0" stroke="white" stroke-width="1"><title>GPT-6 Luna (Max): 1123, $0.19</title></circle>
+<text x="374.047" y="272.28" class="pointLabel" fill="#1452a0">GPT-6 Luna (Max)</text>
+<circle cx="329.954" cy="281.2" r="5" fill="#a15100" stroke="white" stroke-width="1"><title>Qwen4-35B-A3B: 1120, $0.13</title></circle>
+<text x="337.954" y="296.2" class="pointLabel" fill="#a15100">Qwen4-35B-A3B</text>
+<circle cx="151.926" cy="299.12" r="5" fill="#556780" stroke="white" stroke-width="1"><title>Muse Ember (Max): 1092, $0.02</title></circle>
+<text x="159.926" y="292.12" class="pointLabel" fill="#556780">Muse Ember (Max)</text>
+<circle cx="151.926" cy="331.76" r="5" fill="#1452a0" stroke="white" stroke-width="1"><title>GPT-6 Luna (Low): 1041, $0.02</title></circle>
+<text x="159.926" y="324.76" class="pointLabel" fill="#1452a0">GPT-6 Luna (Low)</text>
+</svg></div>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">模型</th><th scope="col">编程分</th><th scope="col">成本 P50</th></tr></thead><tbody>
+<tr><td>Claude Fable 5.2 (Max)</td><td>1483</td><td>$36.77</td></tr>
+<tr><td>Claude Opus 5.5 (Max)</td><td>1381</td><td>$23.62</td></tr>
+<tr><td>Gemini 4 Neon (xHigh) · 初步</td><td>1317</td><td>$5.35</td></tr>
+<tr><td>GPT-6.1 Terra (Max)</td><td>1268</td><td>$2.12</td></tr>
+<tr><td>MiniMax-M4</td><td>1240</td><td>$1.54</td></tr>
+<tr><td>GPT-6.1 Sol (Medium)</td><td>1239</td><td>$1.36</td></tr>
+<tr><td>Hy4</td><td>1195</td><td>$0.68</td></tr>
+<tr><td>GPT-6.1 Terra (Medium)</td><td>1189</td><td>$0.29</td></tr>
+<tr><td>GPT-6 Luna (Max)</td><td>1123</td><td>$0.19</td></tr>
+<tr><td>Qwen4-35B-A3B</td><td>1120</td><td>$0.13</td></tr>
+<tr><td>Muse Ember (Max)</td><td>1092</td><td>$0.02</td></tr>
+<tr><td>GPT-6 Luna (Low)</td><td>1041</td><td>$0.02</td></tr>
+</tbody></table></div>
+</section>
+<section id="allowance"><h2>6 · 额度、API 成本和用途不要混</h2><p><a href="https://learn.chatgpt.com/docs/pricing#token-rates">官方购买积分费率</a>：Standard 每百万「未缓存输入 / 缓存输入 / 输出」；6.2 Sol 为 50 / 2.5 / 250，6.2 Astra 为 200 / 10 / 1000。同 token 组合下费率 4 倍，不是套餐扣额 4 倍。<a href="https://help.openai.com/en/articles/20001498-how-resets-work-in-codex">官方重置说明</a>与实际账户面板须分别确认；尚无 Pro 5× 同题扣额对照。</p>
+<ul><li>日常 Python/R、网站维护：Sol Medium 起步，复杂脚本升 High。对成败敏感的跨文件疑难问题再试 Astra Xhigh。</li><li>国产候选优先做同题试验：MiniMax-M4 可用作代码试点，Kimi 可优先试终端任务，DeepSeek Flash 可试批量和有测试的脚本。用相同输入和验收测漏检、误报、首次通过率及返工用时。</li><li>论文、图表与 GIS：厂商综合分不是科研正确率；核来源、数据单位与可重复性，禁止用公开基准代替正式项目验收。</li></ul></section>
+<section id="sources"><h2>来源目录、原图和历史实测</h2><p>同一份评测的转载不增加独立证据。不跨来源拼一个总分。</p>
+<ul><li><a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis 综合榜与原图</a></li><li><a href="https://artificialanalysis.ai/changelog">Artificial Analysis 评测版本变更</a></li><li><a href="https://artificialanalysis.ai/agents/coding-agents">Artificial Analysis 编程代理原图</a></li><li><a href="https://arena.ai/leaderboard/chat/text">Arena 文本原图</a></li><li><a href="https://arena.ai/leaderboard/agent/code">Arena 编程原图</a></li><li><a href="https://github.com/phuryn/bug-hunt-bench">Bug Hunt Bench 源项目、原始表和记录</a></li><li><a href="https://www.bitsminds.com/news/gpt-6-1-sol-vs-gpt-6-astra-vs-gpt-6-sol-build-off-2026">BitsMinds 原作者历史 3 题可视化试验（每题一次、非盲、不同日期，未并入当前图）</a></li><li><a href="https://www.qiniu.com/ai/model/qiniu/conatus-free">七牛 Conatus 模型页</a></li></ul></section></main></body></html>
