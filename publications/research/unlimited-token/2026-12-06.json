@@ -1,0 +1,93 @@
+{
+  "schema": "mydotwork.unlimited-token.delta.v1",
+  "observed": "2026-12-06",
+  "baseCommit": "a07d8de749deac3f650f5ee56206dcb0c4752e85",
+  "sources": {
+    "homepage": "https://nexora-app.su/",
+    "catalogScript": "https://nexora-app.su/_ikh/landing.js?v=20261124v1",
+    "docs": "https://nexora-app.su/docs",
+    "legal": "https://nexora-app.su/legal"
+  },
+  "sourceDigests": {
+    "homepage": {
+      "file": "nexora.html",
+      "sha256": "9f9cf56228abbdd39b2e032f8cc3c5f5988a738842566ae6d6cb25bb7394bc6a"
+    },
+    "catalogScript": {
+      "file": "landing.js",
+      "sha256": "b9409b33800abc1d9682bd8eafbabc581da009b87e927f144cc42175341e3b96"
+    },
+    "docs": {
+      "file": "nexora-docs.html",
+      "sha256": "b08a2f16a88b6feef831e5b3fbcdd43a2ae7f4bf94f111fc971a18ba1a9df5de"
+    },
+    "legal": {
+      "file": "nexora-legal.html",
+      "sha256": "ef9179d73f2c0a71e93e2df93d9f8e28fe716e37709c4554f0bb333ece9e368a"
+    }
+  },
+  "plans": [
+    {
+      "pool": "Standard",
+      "model": "gpt-6.1-sol",
+      "listedUsd": 19,
+      "listedRub": 1600,
+      "days": 30,
+      "requestsPerMinute": 120,
+      "tokensPerMinute": 2000000,
+      "concurrency": null,
+      "dailyOrMonthlyTotal": "merchant claims no cap; abuse throttling applies",
+      "evidence": "static card and dynamic catalog"
+    },
+    {
+      "pool": "Standard",
+      "model": "gpt-6.2-sol",
+      "listedUsd": 19,
+      "listedRub": 1600,
+      "days": 30,
+      "requestsPerMinute": 120,
+      "tokensPerMinute": 2000000,
+      "concurrency": null,
+      "dailyOrMonthlyTotal": "merchant claims no cap; abuse throttling applies",
+      "evidence": "dynamic catalog only"
+    },
+    {
+      "pool": "Max",
+      "model": "gpt-6.2-astra",
+      "listedUsd": 39,
+      "listedRub": 3200,
+      "days": 30,
+      "requestsPerMinute": 240,
+      "tokensPerMinute": 4000000,
+      "concurrency": null,
+      "dailyOrMonthlyTotal": "merchant claims no cap; abuse throttling applies",
+      "evidence": "dynamic catalog only"
+    }
+  ],
+  "allPools": {
+    "homepage": {
+      "USD": 49,
+      "RUB": 4000
+    },
+    "docs": {
+      "USD": 59,
+      "RUB": 4800
+    },
+    "checkout": null,
+    "limitScope": "each pool retains own quota"
+  },
+  "usdBasis": "merchant USD list prices, not conversions or all-in checkout amounts",
+  "protocol": {
+    "responses": "home marketing yes; endpoint list/FAQ not corroborated",
+    "codexOriginal": null,
+    "thinkingEffort": null,
+    "upstreamIdentity": null
+  },
+  "terms": {
+    "refund": "vendor offers refund request for unused accidental purchases within 24h, and partial refund or extension on verified gateway outage exceeding 24 consecutive hours",
+    "logging": "vendor claims zero prompt logging and no training; not audited",
+    "regionalAccess": null
+  },
+  "review": "Searches across English, Chinese and Russian discovery, Reddit, GitHub, V2EX and LINUX DO did not establish a new independent exact-model paid test. Price aggregators and official subscription discussions are not paid relay tests.",
+  "paidCalls": 0
+}
