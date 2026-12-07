@@ -1,0 +1,211 @@
+{
+  "schema": "mydotwork.unlimited-token.observation.v1",
+  "observed_at": "2026-12-07",
+  "previous_public_release": "1.9.299",
+  "classification": "公开有上限的请求单位套餐，并非不限，Sol Ultra 为重度对照",
+  "router_one": {
+    "sources": {
+      "pricing": "https://router.one/pricing",
+      "pricing_md": "https://router.one/pricing.md",
+      "models": "https://router.one/models.md",
+      "codex": "https://router.one/blog/gpt-6-2-astra-api-guide",
+      "faq": "https://router.one/faq",
+      "refund": "https://router.one/refund",
+      "privacy": "https://router.one/privacy"
+    },
+    "models": [
+      "gpt-6.1-sol",
+      "gpt-6.2-sol",
+      "gpt-6.2-astra"
+    ],
+    "plans": [
+      {
+        "name": "Pro",
+        "price_usd": 20.19,
+        "period_days": 30,
+        "shared_sol_units": 300,
+        "shared_astra_units": null,
+        "rpm": null,
+        "tpm": null,
+        "concurrency": null,
+        "minimum_checkout_total_usd": null,
+        "short_window": null
+      },
+      {
+        "name": "Max",
+        "price_usd": 47.99,
+        "period_days": 30,
+        "shared_sol_units": 1000,
+        "shared_astra_units": 150,
+        "rpm": null,
+        "tpm": null,
+        "concurrency": null,
+        "minimum_checkout_total_usd": null,
+        "short_window": null
+      },
+      {
+        "name": "Ultra",
+        "price_usd": 149,
+        "period_days": 30,
+        "shared_sol_units": 5000,
+        "shared_astra_units": 450,
+        "rpm": null,
+        "tpm": null,
+        "concurrency": null,
+        "minimum_checkout_total_usd": null,
+        "short_window": null
+      }
+    ],
+    "tier_rules": {
+      "input_threshold_tokens": 272000,
+      "at_or_below": 1,
+      "above": 2,
+      "cached_input_counts": true,
+      "all_model_ids_in_same_tier_share": true,
+      "overage": "wallet pay-as-you-go at posted token prices; channel IDs are not in the plan",
+      "balance_expiry": "merchant claims no expiry",
+      "wallet_minimum_usd": null,
+      "refund": "credited wallet top-ups not refundable except vendor billing error or law; subscription eligibility not assumed identical",
+      "region": "merchant claims Mainland availability; no real network or checkout test",
+      "data": "merchant claims direct requests do not retain prompt or output bodies. Playground stores history; upstream policy separate.",
+      "transport": "merchant documents Responses and own tests; native Codex compatibility not independently tested",
+      "vendor_same_model_failover_claim": true,
+      "independent_tests_found": 0
+    },
+    "posted_wallet_usd_per_million": {
+      "x_order": [
+        "input",
+        "cache_read",
+        "output",
+        "cache_write"
+      ],
+      "gpt-6.1-sol": {
+        "at_or_below_272000": [
+          0.4,
+          0.02,
+          2,
+          0.5
+        ],
+        "above_272000": [
+          0.8,
+          0.04,
+          3,
+          1
+        ]
+      },
+      "gpt-6.2-sol": {
+        "at_or_below_272000": [
+          0.4,
+          0.02,
+          2,
+          0.5
+        ],
+        "above_272000": [
+          0.8,
+          0.04,
+          3,
+          1
+        ]
+      },
+      "gpt-6.2-astra": {
+        "at_or_below_272000": [
+          1.6,
+          0.08,
+          8,
+          2
+        ],
+        "above_272000": [
+          3.2,
+          0.16,
+          12,
+          4
+        ]
+      }
+    }
+  },
+  "checks": [
+    {
+      "supplier": "OhhMyAgent",
+      "urls": [
+        "https://ohhmyagent.com/",
+        "https://www.ohhmyagent.com/",
+        "https://ohhmyagent.com/docs"
+      ],
+      "http_status": 523,
+      "scope": "public page requests in one network environment",
+      "conclusion": "Cannot verify new terms or API outage; prior $64 and 50 RPM remain last observed.",
+      "api_tested": false
+    },
+    {
+      "supplier": "CodeI Lab",
+      "urls": [
+        "https://www.codeilab.com/pricing?plan=trial",
+        "https://www.codeilab.com/business"
+      ],
+      "conclusion": "Public price FAQ states 14-day guarantee for new subscriptions; standard paid personal top-ups valid 30 days. Neither terms statement is applied to Business prepaid refund. Key count is not concurrency."
+    },
+    {
+      "supplier": "QCode",
+      "urls": [
+        "https://qcode.cc/en/pricing",
+        "https://qcode.cc/en/enterprise"
+      ],
+      "conclusion": "Team cost analysis still cites $257/unit plus $29 setup; FAQ 35 concurrent requests per unit, no published numeric TPM."
+    },
+    {
+      "supplier": "UnlimitedAI",
+      "urls": [
+        "https://unlimitedai.sh/product/ultron-24-hours",
+        "https://unlimitedai.sh/product/premium-unlimited-ai-subscription-28-days",
+        "https://unlimitedai.sh/product/enterprise-unlimited-ai"
+      ],
+      "conclusion": "$35 and $300 plans still state 16 simultaneous sessions. Enterprise states 32 and 150 RPM. Indexed model-count headings vary; exact target model IDs, not counts, govern comparisons."
+    },
+    {
+      "supplier": "CodexAPI.pro",
+      "urls": [
+        "https://codexapi.pro/docs",
+        "https://codexapi.pro/api-docs"
+      ],
+      "conclusion": "7/14/30 day prices still $55/$95/$195. Includes public models subject to app compatibility; no independent assurance or numeric concurrency."
+    },
+    {
+      "supplier": "NEXORA",
+      "urls": [
+        "https://nexora-app.su/docs",
+        "https://nexora-app.su/"
+      ],
+      "conclusion": "Docs still separate pools; no verified evidence resolving prior homepage/catalog/Responses conflict. Prior evidence date unchanged."
+    },
+    {
+      "supplier": "OpenAI",
+      "urls": [
+        "https://developers.openai.com/api/docs/pricing",
+        "https://developers.openai.com/api/docs/guides/rate-limits"
+      ],
+      "conclusion": "Metered official comparator, not flat unlimited; rate tiers separate from Codex subscriptions."
+    },
+    {
+      "supplier": "NewCodex",
+      "urls": [
+        "https://newcodex.cn/",
+        "https://linux.do/t/topic/3246479",
+        "https://linux.do/t/topic/3194483"
+      ],
+      "conclusion": "Merchant promotion of usage-based pools and expiring offers; no public high-volume subscription or verified concurrency. Not a buy recommendation."
+    }
+  ],
+  "review_scope": {
+    "sources": [
+      "LINUX DO",
+      "V2EX",
+      "Reddit",
+      "GitHub",
+      "public vendor pages"
+    ],
+    "independent_long_running_paid_same_sku_found": 0,
+    "vendor_github_not_independent": true
+  },
+  "private_use": false,
+  "paid_tests": false
+}
