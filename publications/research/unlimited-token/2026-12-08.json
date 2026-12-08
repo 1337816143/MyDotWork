@@ -1,0 +1,133 @@
+{
+  "schema": "mydotwork.unlimited-token.observation.v1",
+  "observed_at": "2026-12-08",
+  "previous_public_release": "1.9.300",
+  "codingpass": {
+    "sources": {
+      "pricing": "https://codingpass.ai/zh/pricing",
+      "limits": "https://codingpass.ai/zh/usage-limits",
+      "team": "https://codingpass.ai/zh/team",
+      "codex": "https://codingpass.ai/tools/codex",
+      "privacy": "https://codingpass.ai/privacy",
+      "refund": "https://codingpass.ai/refund-policy"
+    },
+    "plans": [
+      {
+        "plan": "Plus",
+        "usd_per_month_before_tax": 30,
+        "usage_usd_equivalent_shared_month": 200,
+        "usage_usd_equivalent_shared_week": 100,
+        "usage_usd_equivalent_shared_5h": 33.33,
+        "concurrent_requests_claim": 4,
+        "paid_base_seats": null,
+        "models": [
+          "gpt-6.2-sol"
+        ],
+        "rpm": null,
+        "tpm": null
+      },
+      {
+        "plan": "Pro",
+        "usd_per_month_before_tax": 100,
+        "usage_usd_equivalent_shared_month": 500,
+        "usage_usd_equivalent_shared_week": 250,
+        "usage_usd_equivalent_shared_5h": 83.33,
+        "concurrent_requests_claim": 10,
+        "paid_base_seats": null,
+        "models": [
+          "gpt-6.2-sol",
+          "gpt-6.2-astra: pricing claim; missing from detailed limits and CLI matrix"
+        ],
+        "rpm": null,
+        "tpm": null
+      },
+      {
+        "plan": "Team",
+        "usd_per_month_before_tax": 200,
+        "usage_usd_equivalent_shared_month": 800,
+        "usage_usd_equivalent_shared_week": 400,
+        "usage_usd_equivalent_shared_5h": "none stated",
+        "concurrent_requests_claim": 10,
+        "paid_base_seats": 5,
+        "models": [
+          "gpt-6.2-sol: team page sample; Astra exact availability unverified"
+        ],
+        "rpm": null,
+        "tpm": null
+      },
+      {
+        "plan": "Business",
+        "usd_per_month_before_tax": 500,
+        "usage_usd_equivalent_shared_month": 2000,
+        "usage_usd_equivalent_shared_week": "none stated",
+        "usage_usd_equivalent_shared_5h": "none stated",
+        "concurrent_requests_claim": 30,
+        "paid_base_seats": 10,
+        "models": [
+          "gpt-6.2-sol: seller markets all models; Astra exact availability unverified"
+        ],
+        "rpm": null,
+        "tpm": null
+      }
+    ],
+    "plus_new_subscription_usd_from_2026_12_26": 40,
+    "seat_extra_usd_per_month": 5,
+    "team_extra_usage": "seller claims $1 paid = $3 metered allowance while subscription active; no weekly cap on extra usage; checkout minimum not verified",
+    "enterprise": "quote only; custom seats and allowance; no price or model-specific contract verified",
+    "refund": "seller terms say full payment refund at ≤5% used, excludes team top ups and redeemed reset cards under default terms; see policy",
+    "region": null,
+    "independent_concurrency_or_codex_test": false
+  },
+  "mytabulon": {
+    "sources": [
+      "https://platform.mytabulon.com/docs/coding-plan",
+      "https://platform.mytabulon.com/pricing"
+    ],
+    "pro_weekly_price_usd": 9,
+    "max_weekly_price_usd": 15,
+    "pro_weekly_price_ngn": 9000,
+    "max_weekly_price_ngn": 15000,
+    "advertised_parallel_requests": [
+      25,
+      50
+    ],
+    "sol": [
+      "Pro",
+      "Max"
+    ],
+    "astra": [
+      "Max"
+    ],
+    "quota_5h_value": null,
+    "quota_weekly_value": null,
+    "reset_windows": [
+      "5h after first request",
+      "weekly billing anchor"
+    ],
+    "qualification": "verified vendor documentation, not established as high-volume or unlimited"
+  },
+  "ohhmyagent": {
+    "sources": [
+      "https://ohhmyagent.com/",
+      "https://ohhmyagent.com/docs"
+    ],
+    "public_product_and_docs_http": 200,
+    "previous_public_http": 523,
+    "price_usd_30d": 64,
+    "models_target": [
+      "gpt-6.2-astra"
+    ],
+    "account_rpm": 50,
+    "ip_rpm": 200,
+    "tpm": null,
+    "concurrency": null,
+    "api_tested": false,
+    "availability_scope": "public web pages only"
+  },
+  "other_candidates": {
+    "byesu": "metered; no fixed subscription demonstrated",
+    "ppai": "metered request units; no large tier and parallel guarantee yet cross-checked",
+    "deemos": "metered aggregation, not established as flat unlimited",
+    "community": "Searches across public Reddit, GitHub, V2EX and LINUX DO did not turn up attributable recent paid concurrency records for these SKUs; older pooled subscriptions not imported as model-specific evidence."
+  }
+}
