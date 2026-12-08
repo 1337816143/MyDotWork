@@ -1,0 +1,65 @@
+{
+  "topic": "Google Antigravity for Science",
+  "observedOn": "2026-12-08",
+  "scope": "只读公开页面研究；不代表穷尽市场。未登录、联系、申请、交易或测试账户",
+  "official": {
+    "currency": "USD",
+    "priceForSelectedResearchers": 0,
+    "durationMonths": 6,
+    "initialSeats": 10000,
+    "initialSeatsAllocated": true,
+    "applicationsReportedOver": 42000,
+    "allocationUpdateDate": "2026-11-30",
+    "newApplicationsWaitlistedFrom": "2026-12-01",
+    "tier": "Google Antigravity highest usage tier",
+    "modelsAnnounced": ["Gemini 4 Argon", "Gemini 4 Carbon"],
+    "researcherQuotaNumericalLimit": null,
+    "concurrency": null,
+    "expiryRenewal": null,
+    "consumerSubscriptionBenefitsVerified": false,
+    "standaloneGeminiApiBalanceVerified": false,
+    "mainlandChinaPresentInOfficialSupportedRegionList": false,
+    "researchProgramRegionExceptionVerified": false,
+    "formUrl": "https://forms.gle/WvmBbPvRbpKG1BPn9",
+    "formBodyReadThisCheck": false,
+    "waitlistStatusSource": "Google AI Developers Forum 2026-12-01 reply referencing the 2026-11-30 official form notice"
+  },
+  "verifiedExactMerchantOffers": [],
+  "excluded": [
+    {
+      "name": "独立数字实验室",
+      "url": "https://jikexm.com/p/google_pro_argon",
+      "classification": "ordinary_pro_ultra_or_login_service",
+      "observations": [
+        {"type": "ordinary_pro", "currency": "CNY", "pagePrice": 59, "durationMonths": 3, "description": "Gemini Pro 老号开通码"},
+        {"type": "ordinary_pro_bundle", "currency": "CNY", "pagePrice": 99, "durationMonths": 3, "description": "Antigravity + Gemini Pro 成品号"}
+      ],
+      "notes": "当前直接商品页优先于较早搜索摘要的 6 个月口径；URL 字样不证明科研专项或 Argon 权限"
+    },
+    {
+      "name": "OpenMead",
+      "url": "https://openmead.com/antigravity/",
+      "classification": "ordinary_pro_ultra_or_login_service",
+      "notes": "Pro 成品号、Ultra 5×/20× 及代办服务，无专项 SKU"
+    },
+    {
+      "name": "YESLOOT",
+      "url": "https://yesloot.com/deal/google-antigravity-for-science-71082fa4",
+      "classification": "directory_only",
+      "notes": "转官方申请；状态标签不是库存"
+    },
+    {
+      "name": "Perq",
+      "url": "https://perq.sh/offers/antigravity-for-science",
+      "classification": "directory_only",
+      "notes": "转官方申请；状态标签不是库存"
+    }
+  ],
+  "sources": [
+    {"type": "official_product_page", "url": "https://antigravity.google/use-cases/science/", "observedOn": "2026-12-08"},
+    {"type": "official_model_release", "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/", "publishedOn": "2026-11-10", "observedOn": "2026-12-08"},
+    {"type": "official_research_announcement", "url": "https://research.google/blog/advancing-science-engineering-with-antigravitys-teamwork-feature/", "publishedOn": "2026-11-13", "observedOn": "2026-12-08"},
+    {"type": "vendor_forum_reply", "url": "https://discuss.ai.google.dev/t/antigravity-for-science-how-are-pre-december-1-applications-that-have-not-been-selected-handled/207702", "publishedOn": "2026-12-01", "observedOn": "2026-12-08"},
+    {"type": "official_use_terms_and_availability", "url": "https://antigravity.google/docs/faq/", "observedOn": "2026-12-08"}
+  ]
+}

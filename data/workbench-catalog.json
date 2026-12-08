@@ -3,6 +3,17 @@
   "scope": "仅明确公开或明确授权公开元数据的成果；不自动扫描对话、Library或本机目录。",
   "artifacts": [
     {
+      "id": "antigravity-science-20261208",
+      "title": "GPT 会员上下游 · Google Antigravity 科研专项",
+      "type": "report",
+      "task": "project-1",
+      "url": "../research/2026-12-08/antigravity-science.html",
+      "updatedAt": "2026-12-08",
+      "summary": "核对官方科研最高用量档、免费 6 个月与首批候补状态；第三方普通套餐和福利目录另列，不算专项报价。",
+      "access": "public",
+      "metadataApproved": true
+    },
+    {
       "id": "unlimited-token-20261205",
       "title": "GPT 会员上下游 · 无限 token",
       "type": "report",

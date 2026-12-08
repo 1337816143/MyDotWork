@@ -125,13 +125,23 @@ def validate_publications():
     catalog = json.loads((ROOT / 'dist/dashboard/catalog.json').read_bytes())
     by_id = {record['id']: record for record in catalog['records']}
     assert by_id['upstream-round3-7']['task'] == 'project-1'
+    science = 'research/2026-12-08/antigravity-science'
+    assert by_id['antigravity-science-20261208']['task'] == 'project-1'
+    assert by_id['antigravity-science-20261208']['url'] == '../' + science + '.html'
+    evidence = json.loads((ROOT / 'dist' / (science + '-evidence.json')).read_bytes())
+    assert evidence['verifiedExactMerchantOffers'] == []
+    assert evidence['official']['priceForSelectedResearchers'] == 0
+    assert evidence['official']['durationMonths'] == 6
+    assert evidence['official']['initialSeatsAllocated'] is True
+    assert evidence['official']['newApplicationsWaitlistedFrom'] == '2026-12-01'
+    assert by_id['antigravity-science-20261208']['access'] == 'public'
     assert by_id['side-income-report']['task'] == 'project-17'
     assert by_id['side-income-data']['task'] == 'project-17'
     assert by_id['side-income-sample-v01']['task'] == 'project-17'
     assert by_id['side-income-sample-v01']['url'] == '../research/ai-side-income/sample-v0.1.zip'
     assert by_id['side-income-sample-v02-candidate']['task'] == 'project-17'
     assert by_id['side-income-sample-v02-candidate']['url'] == '../research/ai-side-income/sample-v0.2-candidate.zip'
-    assert catalog['counts'] == {'artifacts': 607, 'websites': 6, 'tasks': 18}
+    assert catalog['counts'] == {'artifacts': 608, 'websites': 6, 'tasks': 18}
     manifest = json.loads((ROOT / 'dist/release-manifest.json').read_bytes())
     latest = manifest['latestResearchSupplement']
     assert latest['version'] == '1.285'
