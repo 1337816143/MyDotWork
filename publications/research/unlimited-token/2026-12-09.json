@@ -1,0 +1,71 @@
+{
+  "observed": "2026-12-09",
+  "base": "786e6202842260b82fdea201acf2f451c263bb59",
+  "primaryChange": {
+    "vendor": "CodingPass",
+    "limits": "https://codingpass.ai/zh/usage-limits",
+    "catalog": "https://codingpass.ai/models",
+    "codex": "https://codingpass.ai/tools/codex",
+    "old": "Prior page marked Astra absent from detailed allowance table; 6.1 Sol current entitlement unconfirmed.",
+    "current": "Personal Plus and Pro list GPT-6.1 Sol and GPT-6.2 Sol. Pro also explicitly lists GPT-6.2 Astra with shared $500/month, $250/week, $83.33/5h at $100/month and 10 concurrent requests per plan. Model catalog provides Astra Responses setup, but dedicated Codex setup still shows Sol as the Pro example. No own or independent confirmation of running either tier or model. Catalog contains inconsistent compact Plus figure for Astra; rely on detailed table and row marking Pro only, document discrepancy rather than asserting Plus support."
+  },
+  "watch": [
+    {
+      "name": "Lingxi",
+      "source": "https://www.v2ex.com/t/1263141",
+      "status": "Promotion with zero comments at check; no public exact model, price or parallelism retrieved. Same post across V2EX hosts; not independent."
+    },
+    {
+      "name": "MRXAPI",
+      "source": "https://mrxapi.com/pricing/",
+      "status": "GPT enterprise 2469 CNY/30 days, 20 seats, vendor 30+ concurrency and $3000 in-site pool no weekly cap, but public pricing lists older models and model gallery did not confirm exact targets."
+    },
+    {
+      "name": "Rate Cloud",
+      "source": "https://rate-cloud.com/en/codex.html",
+      "status": "Exclude from fixed-price target: Codex client supports aliases, but only DeepSeek/GLM/Qwen have unlimited tiers; GPT token metered."
+    },
+    {
+      "name": "MomoAI",
+      "source": "https://github.com/xianyu110/chatgpt",
+      "status": "Related promotional channel and reprints; exact current high-tier checkout and limits not verified."
+    },
+    {
+      "name": "UnlimitedAI review",
+      "source": "https://veridrop.app/leaderboard/api.unlimitedai.sh",
+      "status": "One Nov 8 test examined Claude Sonnet 5, not any target GPT, no applicability to concurrent tasks. Vendor's Reddit launch post is self-promotion."
+    },
+    {
+      "name": "CodexAPI.pro",
+      "source": "https://codexapi.pro/docs",
+      "status": "Same 7/14/30 day documentation $55/95/195; 5% crypto quote conditional; public pricing currently loads wallet/memberships dynamically; no checkout tested."
+    },
+    {
+      "name": "NEXORA",
+      "source": "https://nexora-app.su/docs",
+      "status": "Static limits unchanged. Dynamic asset not retrieved via search, don't refresh previous observation."
+    }
+  ],
+  "constraints": "Read-only research; no logins, purchases, or private data read.",
+  "qcodeTeam": {
+    "source": "https://qcode.cc/en/enterprise",
+    "previous": "Public table presented standard team price and concurrency as applicable to all target GPT models.",
+    "standard": {
+      "base_currency": "USD",
+      "price_from_per_unit_month": 257,
+      "setup_once": 29,
+      "allowance_metered_usd_month": 4000,
+      "daily_cap": null,
+      "general_concurrent_requests_per_unit": 35,
+      "rollover": false
+    },
+    "targetGpt": {
+      "vendor_lists_codex_responses": true,
+      "concurrency_scope": "shared; dedicated GPT number not disclosed",
+      "exact_model_entitlements": null,
+      "specific_price": null,
+      "specific_allowance": null
+    },
+    "scope": "Vendor explicitly says public standard pricing is primarily for Anthropic Claude. No checkout or activation test."
+  }
+}
