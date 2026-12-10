@@ -1,0 +1,184 @@
+{
+  "date": "2026-12-10",
+  "scope": "public research, no tests or purchases",
+  "fx": {
+    "date": "2026-12-09",
+    "source": "https://www.ecb.europa.eu/stats/shared/pdf/eurofxref.pdf?860ded916b3e23c234cb519709f356f7=",
+    "usdPerEur": 1.088,
+    "cnyPerEur": 7.2617,
+    "tryPerEur": 55.5669
+  },
+  "apimoor": {
+    "models": [
+      "gpt-6.1-sol",
+      "gpt-6.2-sol",
+      "gpt-6.2-astra"
+    ],
+    "prices": [
+      {
+        "sku": "Plus",
+        "term": "周卡",
+        "cny": 40,
+        "usdReference": 5.99,
+        "internalUsdPerPeriod": 100,
+        "periods": 1,
+        "totalInternalUsd": 100,
+        "rpm": null,
+        "tpm": null,
+        "concurrency": null,
+        "refund": null,
+        "retention": null
+      },
+      {
+        "sku": "Plus",
+        "term": "月卡",
+        "cny": 175,
+        "usdReference": 26.22,
+        "internalUsdPerPeriod": 125,
+        "periods": 4,
+        "totalInternalUsd": 500,
+        "rpm": null,
+        "tpm": null,
+        "concurrency": null,
+        "refund": null,
+        "retention": null
+      },
+      {
+        "sku": "Pro",
+        "term": "周卡",
+        "cny": 175,
+        "usdReference": 26.22,
+        "internalUsdPerPeriod": 500,
+        "periods": 1,
+        "totalInternalUsd": 500,
+        "rpm": null,
+        "tpm": null,
+        "concurrency": null,
+        "refund": null,
+        "retention": null
+      },
+      {
+        "sku": "Pro",
+        "term": "月卡",
+        "cny": 700,
+        "usdReference": 104.88,
+        "internalUsdPerPeriod": 625,
+        "periods": 4,
+        "totalInternalUsd": 2500,
+        "rpm": null,
+        "tpm": null,
+        "concurrency": null,
+        "refund": null,
+        "retention": null
+      },
+      {
+        "sku": "Ultra",
+        "term": "周卡",
+        "cny": 300,
+        "usdReference": 44.95,
+        "internalUsdPerPeriod": 1000,
+        "periods": 1,
+        "totalInternalUsd": 1000,
+        "rpm": null,
+        "tpm": null,
+        "concurrency": null,
+        "refund": null,
+        "retention": null
+      },
+      {
+        "sku": "Ultra",
+        "term": "月卡",
+        "cny": 1150,
+        "usdReference": 172.3,
+        "internalUsdPerPeriod": 1250,
+        "periods": 4,
+        "totalInternalUsd": 5000,
+        "rpm": null,
+        "tpm": null,
+        "concurrency": null,
+        "refund": null,
+        "retention": null
+      }
+    ],
+    "source": "https://linux.do/t/topic/3317332",
+    "catalog": "https://www.apimoor.com/",
+    "codexGuide": "https://www.apimoor.com/access/codex.html",
+    "evidence": "promotional source, not checkout verified; comments incentivized; roster is public catalog not SKU entitlement",
+    "rollover": null,
+    "exactPeriodHours": null,
+    "tested": false,
+    "promoPosted": "2026-12-07",
+    "separateRegionsOrPools": null,
+    "taxesAndSurcharges": null,
+    "codexIntegrationDocumented": true,
+    "checkoutVerified": false,
+    "region": null,
+    "unit": "merchant internal USD face value",
+    "independentUsageEvidence": null,
+    "policyPages": [
+      "https://www.apimoor.com/agreement.htm?id=48",
+      "https://www.apimoor.com/agreement.htm?id=50"
+    ],
+    "policyBodiesRetrieved": false
+  },
+  "codefast": {
+    "models": [
+      "gpt-6.1-sol",
+      "gpt-6.2-sol",
+      "gpt-6.2-astra"
+    ],
+    "source": "https://www.codefast.app/en/packages/codex-api",
+    "astra": "https://www.codefast.app/en/models/gpt-6.2-astra",
+    "priceRangeTry": [
+      27.78,
+      5000.01
+    ],
+    "priceRangeUsdReference": [
+      0.54,
+      97.9
+    ],
+    "dailyUnitsExample": 500,
+    "mode1UnitsPerRequest": [
+      0.75,
+      0.75,
+      3.75
+    ],
+    "mode1IllustrativeCalls": [
+      666,
+      666,
+      133
+    ],
+    "rpm": null,
+    "tpm": null,
+    "concurrency": null,
+    "refund": null,
+    "retention": null,
+    "tested": false,
+    "excludedUnlimited": {
+      "source": "https://www.codefast.app/en/packages/unlimited-plan",
+      "models": [
+        "kimi-k3.1-pro",
+        "deepseek-v4.1-flash-1017"
+      ],
+      "rpm": 35,
+      "tpm": 700000,
+      "concurrency": 5
+    },
+    "terms": "https://www.codefast.app/en/terms",
+    "privacy": "https://www.codefast.app/en/privacy",
+    "skuPriceFor500Units": null,
+    "rollover": false,
+    "paygOptional": true,
+    "region": null,
+    "promptRetentionDays": null
+  },
+  "checkedBaseline": [
+    "https://ohhmyagent.com/#pricing",
+    "https://nexora-app.su/",
+    "https://unlimitedai.sh/product/enterprise-unlimited-ai",
+    "https://codexapi.pro/pricing",
+    "https://qcode.cc/en/pricing",
+    "https://www.codeilab.com/business",
+    "https://developers.openai.com/api/docs/pricing"
+  ]
+}

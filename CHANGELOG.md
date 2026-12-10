@@ -1,3 +1,7 @@
+## 1.9.304 · 2026-12-10
+
+- 「无限 token」新增 ApiMoor 高量商家报价待核和 CodeFast 的 GPT 计量／非 GPT 不限档对照；保留旧证据和页面。
+
 ## 1.9.303 · 2026-12-09
 
 - 「无限 token」补核 CodingPass 个人档的 6.1 Sol 和 6.2 Astra 配额、Astra 的 Responses 示例与文档差异，并区分 QCode 标准团队价与 GPT 专项待核价；保留前版页面与套餐证据。
