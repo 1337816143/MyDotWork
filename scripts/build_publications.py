@@ -6,6 +6,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PUBLICATIONS = (
     ('research/2026-12-08/antigravity-science.html', '2b11f1e26bc3d898ce750099c9995d96185f417cb208ca66e432b9bca23b1eec'),
     ('research/2026-12-08/antigravity-science-evidence.json', '668c04272ed9215c329c6d5a9d74dfbe1bbef7263fe69f2655cd058c62fcc33b'),
+    ('research/unlimited-token/2026-12-11.json', 'f081cfb8410751747800c51af72b988cba60db547968a909c45c670d05865d35'),
+    ('research/unlimited-token/2026-12-10-archive.html', '4162676f928baa858c9f30e634df2d1ef964dc468642a5fc4bdfc47afeeb628b'),
     ('research/unlimited-token/2026-12-10.json', 'd5a3c973a89bafa8803228b57dd8e0e33cc4da734a4e50cb040d5be595345678'),
     ('research/unlimited-token/2026-12-09-archive.html', '2fec83922edca7a01d344baabf1830c5d8812ab7c9d4931c1be2ac259e468d60'),
     ('research/unlimited-token/2026-12-09.json', '36d7c946ca915238c19e1c82678abdda629164a8fdb4e6e5438a11cdb06412ab'),
@@ -20,7 +22,7 @@ PUBLICATIONS = (
     ('research/ai-models/platform-tiers-2026-12-05.json', '91db6afa364c33a77541494f3ddbd8a475c8bc953c3f43d25a32553cf672d4e2'),
     ('research/unlimited-token/2026-12-05-heavy.json', '05fed95a62341e6a96b65a2342d28454280f11bfb1e62b6520f1d7df4f613ed1'),
     ('research/unlimited-token/2026-12-05.json', '3fe8a459e6be9b3beeb992b89a85b560dbe29e40b60cd151a2bbea69599197a7'),
-    ('research/unlimited-token/index.html', '4162676f928baa858c9f30e634df2d1ef964dc468642a5fc4bdfc47afeeb628b'),
+    ('research/unlimited-token/index.html', '1348f8ee0c43434db8b754e7df1301cb3f9a65ebb693bc24bd2f447caec72743'),
     ('research/ai-models/index.html', '7fdb82d170b948070fff2c89e4c28ad847b467e46d64847dad290356b194b607'),
     ('research/ai-models/2026-12-05.json', 'f0ddf755a4a4076d366a0d7ce489ed7efbabe9da389df41ccb390918b706cc94'),
     ('research/ai-models/2026-12-04.html', 'f61cdba7cb6c8c279e042934969e1779f0de0260142e57ebc416b0bcff9971f5'),

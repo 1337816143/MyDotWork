@@ -19,8 +19,8 @@
       "type": "report",
       "task": "project-1",
       "url": "../research/unlimited-token/index.html",
-      "updatedAt": "2026-12-10",
-      "summary": "新增 ApiMoor 高量商家报价待核和 CodeFast GPT 计量对照，区分超高量与真正不限。",
+      "updatedAt": "2026-12-11",
+      "summary": "补入 Rate Cloud 大量预付按量对照和 MyTabulon 周付并发线索；并发为商家标称。",
       "access": "public",
       "metadataApproved": true
     },

@@ -1,0 +1,120 @@
+{
+  "checkedAt": "2026-12-11",
+  "scope": "Public vendor documentation and public issue reports; no checkout or API traffic.",
+  "rateCloud": {
+    "classification": "metered prepaid, no unlimited target GPT",
+    "models": [
+      {
+        "id": "gpt-6.2-sol",
+        "usdPerMillionCombined": 0.5,
+        "usdFor500MCombined": 250
+      },
+      {
+        "id": "gpt-6.2-astra",
+        "usdPerMillionCombined": 1.0,
+        "usdFor500MCombined": 500
+      }
+    ],
+    "cachedInputSeparatelyDiscounted": false,
+    "topupUsdBeforeFees": {
+      "minimum": 10,
+      "maximumPerPayment": 110
+    },
+    "bulkPriceBasis": "Illustrative usage cost, not a package; multiple top-ups and additional fees possible",
+    "accountRpm": {
+      "new": 20,
+      "afterFirstQualifyingUnlimitedOrFullModelPayment": 25
+    },
+    "tpm": null,
+    "concurrency": "Vendor says token balance has no slots; account RPM and upstream capacity still apply.",
+    "balanceExpires": null,
+    "regionalAvailability": null,
+    "refund": "Vendor's voluntary balance refund only if unused; mandatory rights preserved.",
+    "feeCashAtCheckout": null,
+    "dataRetention": "Vendor claims no text storage/training; upstream retention and actual implementation unverified.",
+    "silentModelSubstitution": null,
+    "codexResponses": "Public Codex setup guide, not independently tested",
+    "sources": [
+      "https://rate-cloud.com/en/tokens.html",
+      "https://rate-cloud.com/en/offer",
+      "https://rate-cloud.com/en/refund.html",
+      "https://rate-cloud.com/en/products-codex.html"
+    ],
+    "independentEvidence": {
+      "url": "https://github.com/anomalyco/opencode/issues/60815",
+      "scope": "Public OpenCode user issue mentions Rate Cloud. Not a test of these model/SKU combinations or proof of Codex compatibility or general failure."
+    }
+  },
+  "myTabulon": {
+    "classification": "metered weekly subscription with rolling limit; absolute volume unverified",
+    "plans": [
+      {
+        "name": "Coding Pro",
+        "usdWeekly": 9,
+        "ngnWeekly": 9000,
+        "vendorConcurrentRequests": 25,
+        "models": [
+          "openai/gpt-6.1-sol",
+          "openai/gpt-6.2-sol"
+        ]
+      },
+      {
+        "name": "Coding Max",
+        "usdWeekly": 15,
+        "ngnWeekly": 15000,
+        "vendorConcurrentRequests": 50,
+        "models": [
+          "openai/gpt-6.1-sol",
+          "openai/gpt-6.2-sol",
+          "openai/gpt-6.2-astra"
+        ]
+      }
+    ],
+    "fx": "USD and NGN are separate published vendor prices, not market currency conversions.",
+    "rollingWindowHours": 5,
+    "weeklyReset": "seven days from billing anchor",
+    "weeklyPoolShared": true,
+    "absoluteWindows": null,
+    "rpm": null,
+    "tpm": null,
+    "finalCheckout": null,
+    "region": null,
+    "refund": null,
+    "independentEvidence": null,
+    "silentModelSubstitution": null,
+    "retention": "Provider-dependent; public docs distinguish No ZDR models. Exact retention by target model unverified.",
+    "codexResponses": "Vendor documentation only",
+    "source": "https://platform.mytabulon.com/docs/coding-plan"
+  },
+  "screenedOut": [
+    {
+      "vendor": "PPAI",
+      "reason": "Weighted usage is public but exact checkout prices and model-level monthly entitlements are not verified; do not classify as unlimited.",
+      "site": "https://code.ppchat.vip/"
+    }
+  ],
+  "baselineChecks": {
+    "ohhMyAgent": {
+      "website": "https://ohhmyagent.com/#pricing",
+      "publicHttp": 200,
+      "advertisedUsd30Days": 64,
+      "targetModel": "GPT-6.2 Astra",
+      "apiAvailabilityTested": false
+    },
+    "unlimitedAI": {
+      "upgradedPublicPlanLabel": "Ultra Plan (32 listed models)",
+      "priorLabel": "All 29",
+      "usd": 300,
+      "days": 28,
+      "parallelSessionsClaimed": 16,
+      "source": "https://unlimitedai.sh/product/premium-unlimited-ai-subscription-28-days"
+    },
+    "others": {
+      "NEXORA": "https://nexora-app.su/docs",
+      "CodexAPI.pro": "https://codexapi.pro/docs",
+      "QCode": "https://qcode.cc/pricing",
+      "CodeI Lab": "https://www.codeilab.com/pricing",
+      "OpenAI": "https://developers.openai.com/api/docs/pricing"
+    }
+  }
+}
