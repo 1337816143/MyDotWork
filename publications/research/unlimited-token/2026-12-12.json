@@ -1,0 +1,109 @@
+{
+  "checkedAt": "2026-12-12",
+  "scope": "Public provider sources and original community reports. No account access, purchases, or endpoint traffic.",
+  "supersedesRecommendationOnly": "2026-12-11.json",
+  "rateCloud": {
+    "classification": "research comparison only; metered third-party GPT subscription-account relay",
+    "models": [
+      {
+        "id": "gpt-6.2-sol",
+        "usdPerMillionCombined": 0.5,
+        "usdFor500MCombined": 250
+      },
+      {
+        "id": "gpt-6.2-astra",
+        "usdPerMillionCombined": 1.0,
+        "usdFor500MCombined": 500
+      }
+    ],
+    "cachedInputSeparatelyDiscounted": false,
+    "topupUsdBeforeFees": {
+      "minimum": 10,
+      "maximumPerPayment": 110
+    },
+    "bulkPriceBasis": "Illustrative usage cost, not a package; multiple top-ups and additional fees possible",
+    "accountRpm": {
+      "new": 20,
+      "afterFirstQualifyingUnlimitedOrFullModelPayment": 25
+    },
+    "tpm": null,
+    "concurrency": "Vendor says token balance has no slots; account RPM and upstream capacity still apply.",
+    "balanceExpires": "Vendor advertises no fixed term; inactivity rules, service continuity and long-term availability are unverified.",
+    "regionalAvailability": null,
+    "refund": "Voluntary token-balance refund only before any paid use; not the separate one-hour Unlimited-subscription policy. Statutory rights not assessed.",
+    "feeCashAtCheckout": null,
+    "dataRetention": "Vendor claims no text storage/training; upstream retention and actual implementation unverified.",
+    "silentModelSubstitution": null,
+    "codexResponses": "Public Codex setup guide, not independently tested",
+    "sources": [
+      "https://rate-cloud.com/en/tokens.html",
+      "https://rate-cloud.com/en/offer",
+      "https://rate-cloud.com/en/refund.html",
+      "https://rate-cloud.com/en/products-codex.html",
+      "https://rate-cloud.com/en/how-it-works.html"
+    ],
+    "independentEvidence": {
+      "url": "https://github.com/anomalyco/opencode/issues/60815",
+      "scope": "Public OpenCode user issue mentions Rate Cloud. Not a test of these model/SKU combinations or proof of Codex compatibility or general failure."
+    },
+    "upstreamRouting": "Vendor says it purchases subscriptions and forwards through logged-in app integrations. An official direct upstream API is not documented.",
+    "productionRecommendation": "Not recommended as a high-parallelism Codex fallback; concurrency, route stability, exact model identity/effort and upstream retention lack independent verification.",
+    "vendorControlledLatency": {
+      "date": "2026-12-01",
+      "successfulShortSequentialRequestsOnly": true,
+      "firstTokenMedianSeconds": {
+        "gpt-6.2-sol": 15.4,
+        "gpt-6.2-astra": 15.7
+      },
+      "parallelOrCodexValidated": false
+    }
+  },
+  "officialComparison": {
+    "classification": "Official direct metered API; GPT‑6.3 Astra is a comparison, not a new target-SKU requirement. Official subscription usage is separate.",
+    "model": "gpt-6.3-astra",
+    "standardUsdPerMillion": {
+      "atMost272000Input": {
+        "input": 8,
+        "cachedInput": 0.4,
+        "output": 40,
+        "cacheWrite30m": 10,
+        "cacheWrite12h": 20
+      },
+      "above272000InputEntireRequest": {
+        "input": 16,
+        "cachedInput": 0.8,
+        "output": 60,
+        "cacheWrite30m": 20,
+        "cacheWrite12h": 40
+      }
+    },
+    "standardFastMultiplier": 2,
+    "officialApiTiers": {
+      "Build": {
+        "rpm": 5000,
+        "tpm": 1000000
+      },
+      "Launch": {
+        "rpm": 10000,
+        "tpm": 4000000
+      },
+      "Grow": {
+        "rpm": 15000,
+        "tpm": 40000000
+      }
+    },
+    "guaranteedConcurrentSessions": null,
+    "includedSubscriptionUsageVs62AstraSamePlanStandardAbout": 3,
+    "includedUsageNotApplicableToThirdPartyApi": true,
+    "sources": [
+      "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex"
+    ]
+  },
+  "communityEvidence": [
+    {
+      "url": "https://github.com/openai/codex/issues/63861",
+      "scope": "Self-reported stalled concurrent GPT-6.2 Astra Codex Cloud/ChatGPT threads; not a slot limit, a third-party test or a measurement of current 6.3 Astra."
+    }
+  ]
+}
