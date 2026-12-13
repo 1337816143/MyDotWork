@@ -1,0 +1,100 @@
+{
+  "checkedDate": "2026-12-13",
+  "provider": "Piramyd Protocol Inc.",
+  "classification": "vendor-claimed flat-price unlimited for included models; billing and Codex parity not verified",
+  "purchaseOrAuthenticatedTest": false,
+  "independentPaidOrParallelEvidence": null,
+  "offers": [
+    {
+      "tier": "Apex",
+      "firstPaymentUsdListed": 499,
+      "monthlyUsdLaunch": 499,
+      "listPriceUsdAnchor": 980,
+      "launchEnd": null,
+      "targetModels": [
+        "gpt-6.2-astra"
+      ],
+      "rpm": 100,
+      "rpmScope": "per API key per public docs; account/IP and hard in-flight cap unconfirmed",
+      "parallelSessionsVerified": null,
+      "agentsIllustrative": 20,
+      "assumedRequestsPerAgentPerMinute": 5,
+      "currency": "USD",
+      "period": "monthly",
+      "additionalChargesTaxesOrEligibility": null,
+      "maximumTokenVolume": null,
+      "rpd": null,
+      "tpm": null,
+      "termsCanApplyFairUse": true
+    },
+    {
+      "tier": "Scale",
+      "monthlyUsd": 90,
+      "firstPaymentUsdListed": 90,
+      "rpm": 15,
+      "qualifyingTargetPublished": false
+    },
+    {
+      "tier": "Growth",
+      "monthlyUsd": 49,
+      "firstPaymentUsdListed": 30,
+      "rpm": 5,
+      "qualifyingTargetPublished": false
+    }
+  ],
+  "model": {
+    "id": "gpt-6.2-astra",
+    "tier": "apex",
+    "advertisedEndpoints": [
+      "/v1/chat/completions"
+    ],
+    "responsesGeneralDocs": true,
+    "nativeResponsesForModelConfirmed": false,
+    "contextTokensCatalog": 1050000,
+    "outputMaxTokensCatalog": 128000,
+    "effortLabelsCatalog": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+    ],
+    "effortUpstreamHonored": null,
+    "silentSubstitution": null,
+    "catalogBillingLabel": "usage",
+    "catalogReferencePriceField": "Moonshot list price, November 2026 (inconsistent with model identity metadata)",
+    "planNoOverageClaim": true,
+    "actualInvoiceKnown": false
+  },
+  "refund": {
+    "termsFirstPaymentHours": 48,
+    "pricingFaqPromotesGrowthOnly": true,
+    "apexCheckoutTerms": null,
+    "standardExceptionDays": 7,
+    "minimumUseDaysForStandardException": 3,
+    "seriousDegradationAndUsageValueWithinPrice": true,
+    "automatic": false
+  },
+  "otherUnknowns": [
+    "minimum seats or enterprise contract",
+    "country and Mainland checkout",
+    "official upstream account/routing",
+    "actual data retention at upstream",
+    "queue behavior under load",
+    "cache billing and continuation fidelity"
+  ],
+  "sources": {
+    "pricing": "https://piramyd.cloud/pricing",
+    "publicPlans": "https://api.piramyd.cloud/v1/plans",
+    "model": "https://piramyd.cloud/models/gpt-6.2-astra",
+    "publicModels": "https://api.piramyd.cloud/v1/models",
+    "docs": "https://piramyd.cloud/llms.txt",
+    "terms": "https://piramyd.cloud/terms",
+    "privacy": "https://piramyd.cloud/privacy"
+  },
+  "conflicts": [
+    "Model record only declares Chat Completions despite gateway-wide Responses support",
+    "API plan docs say +1 RPM $10/mo while rendered price page says 49/mo; add-on not considered verified checkout price",
+    "Old search snapshots advertised $30/$50/$90 and 10/25/50 RPM; direct pages and live public API supersede, no claim offer dates",
+    "Apex model is labeled usage in catalog while plan advertises no per-token charge; this does not establish extra billing or actual unlimited service"
+  ]
+}

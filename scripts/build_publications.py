@@ -4,6 +4,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLICATIONS = (
+    ('research/unlimited-token/2026-12-13.json', 'e2397107f0122d5b57aa05de6ffa9225720dd8b9b27b6e8e122684c77b924435'),
+    ('research/unlimited-token/2026-12-12-archive.html', '317cacba0cd499a5a64bad894ca082a7a7bd534633f408abd22a91e5648eb7e2'),
     ('research/2026-12-08/antigravity-science.html', '2b11f1e26bc3d898ce750099c9995d96185f417cb208ca66e432b9bca23b1eec'),
     ('research/2026-12-08/antigravity-science-evidence.json', '668c04272ed9215c329c6d5a9d74dfbe1bbef7263fe69f2655cd058c62fcc33b'),
     ('research/unlimited-token/2026-12-12.json', '82ed7376be965262c4b92e3d0c567ff7f951878b6209bcc8c39619824c9fc4bc'),
@@ -24,7 +26,7 @@ PUBLICATIONS = (
     ('research/ai-models/platform-tiers-2026-12-05.json', '91db6afa364c33a77541494f3ddbd8a475c8bc953c3f43d25a32553cf672d4e2'),
     ('research/unlimited-token/2026-12-05-heavy.json', '05fed95a62341e6a96b65a2342d28454280f11bfb1e62b6520f1d7df4f613ed1'),
     ('research/unlimited-token/2026-12-05.json', '3fe8a459e6be9b3beeb992b89a85b560dbe29e40b60cd151a2bbea69599197a7'),
-    ('research/unlimited-token/index.html', '317cacba0cd499a5a64bad894ca082a7a7bd534633f408abd22a91e5648eb7e2'),
+    ('research/unlimited-token/index.html', 'b50db02ac014988c3691ca8894ab5dba433257111be9e9faf4f1f1d88f205d5c'),
     ('research/ai-models/index.html', '7fdb82d170b948070fff2c89e4c28ad847b467e46d64847dad290356b194b607'),
     ('research/ai-models/2026-12-05.json', 'f0ddf755a4a4076d366a0d7ce489ed7efbabe9da389df41ccb390918b706cc94'),
     ('research/ai-models/2026-12-04.html', 'f61cdba7cb6c8c279e042934969e1779f0de0260142e57ebc416b0bcff9971f5'),
