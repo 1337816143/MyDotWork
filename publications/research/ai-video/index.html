@@ -1,0 +1,1378 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+<title>AI 视频提示词库 · MyDotWork</title>
+<script>/* Restore appearance before body content or styles can paint; no requests. */
+(() => {
+  const preference={layout:'B',color:'dark',effects:'auto'};
+  try {
+    const saved=JSON.parse(localStorage.getItem('mydotwork-appearance')||'null');
+    if(saved && ['A','B'].includes(saved.layout) && ['dark','light'].includes(saved.color)){
+      preference.layout=saved.layout;preference.color=saved.color;
+      if(['auto','full','solid'].includes(saved.effects))preference.effects=saved.effects;
+    }
+  } catch {}
+  const blurSupported=typeof CSS!=='undefined'&&(CSS.supports('backdrop-filter','blur(1px)')||CSS.supports('-webkit-backdrop-filter','blur(1px)'));
+  const constrained=!blurSupported||Boolean(navigator.connection?.saveData || (navigator.deviceMemory && navigator.deviceMemory<4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency<4));
+  const reduced=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const glass=reduced||preference.effects==='solid'||(preference.effects==='auto'&&constrained)?'solid':'full';
+  const root=document.documentElement;
+  root.dataset.layout=preference.layout;
+  root.dataset.color=preference.layout==='A'?'light':preference.color;
+  root.dataset.glass=glass;
+  window.WorkbenchAppearance=preference;
+  window.WorkbenchBoot={beforeBody:document.body===null,layout:root.dataset.layout,color:root.dataset.color,glass,constrained};
+})();</script>
+<style>
+:root{color-scheme:dark;--bg:#101315;--paper:#191e21;--soft:#22292d;--ink:#f7f7f3;--muted:#acb7bd;--line:#343d42;--gold:#fbd37e;--pick:#322d22;--focus:#a6d2ff;--cta:#221c11;--cta-bg:#fbd37e;--mono:ui-monospace,Consolas,monospace}
+:root[data-color=light]{color-scheme:light;--bg:#f5f5f1;--paper:#fff;--soft:#f1f3f4;--ink:#1c252d;--muted:#4f5e68;--line:#d6dbdc;--gold:#814704;--pick:#fff3d8;--focus:#156098;--cta:#fff;--cta-bg:#734006}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif;background:var(--bg)}
+button,input,select{font:inherit;color:inherit;min-width:0}
+input,select,button,.actions a,.data-link{min-height:42px;border-radius:7px;padding:8px 13px;border:1px solid var(--line);background:var(--paper);font-size:14px}
+input{width:100%;font-size:16px;min-height:46px}
+input::placeholder{color:var(--muted);opacity:1}
+button,select{cursor:pointer}
+a{color:inherit;text-underline-offset:4px}
+button:hover,a:hover,select:hover{color:var(--gold);border-color:var(--gold)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+::selection{color:var(--cta);background:var(--cta-bg)}
+a,button,summary{touch-action:manipulation}
+a,span,b,h1,h2,h3,p,blockquote,dd,dt,strong{overflow-wrap:anywhere}
+h1,h2,h3,p,blockquote,dl,dd{margin:0}
+.shell{max-width:1290px;padding:0 clamp(16px,4.4vw,64px);margin:auto}
+.bar,.mast,.brand,.tools,.library-head,.scene-top,.descriptor,.chips,.prompt-top,.actions,summary,.step,.footer{display:flex;align-items:center}
+.bar,.mast,.library-head,.prompt-top,summary,.footer{justify-content:space-between}
+.bar{min-height:70px;gap:10px;border-bottom:1px solid var(--line)}
+.brand{font-weight:690;text-decoration:none;gap:11px;letter-spacing:-.02em}
+.brand svg{width:28px;flex:none;color:var(--gold)}
+.brand span{font-size:14px;font-weight:450;color:var(--muted);border-left:1px solid var(--line);padding-left:12px}
+.tools,.actions,.step{gap:8px}
+.tools a,.tools button,.copy,.step button,#reset,.back{background:none;color:var(--muted);text-decoration:none}
+.tools a:hover,.tools button:hover,.copy:hover,.step button:hover,#reset:hover,.back:hover{color:var(--gold)}
+.mast{position:relative;gap:22px;padding:30px 0 26px}
+.mast h1{font-size:clamp(30px,3.45vw,48px);letter-spacing:-.035em;line-height:1.3;font-weight:710}
+.mast p{font-size:14px;color:var(--muted);margin-top:10px}
+.mast b{color:var(--ink);font-family:var(--mono);font-size:15px;font-weight:600}
+.mark{height:100px;max-width:38%;color:var(--gold)}
+#filters{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;padding-bottom:22px}
+#filters label{flex:1 1 240px;position:relative}
+#filters svg{width:18px;height:18px;color:var(--muted);position:absolute;left:14px;top:14px;pointer-events:none}
+#filters input{padding-left:41px}
+#filters select{flex:0 1 auto;max-width:215px}
+.desk{display:grid;grid-template-columns:minmax(260px,34%) 1fr;align-items:start;border-top:1px solid var(--line);gap:26px;padding:22px 0}
+.library-head{padding:0 4px 13px;font-size:14px;color:var(--muted)}
+.library-head h2{font-size:15px;color:var(--ink)}
+.list{position:sticky;top:16px;min-width:0}
+.entries{max-height:calc(100vh - 78px);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.item{display:grid;grid-template-columns:26px minmax(0,1fr) 15px;align-items:center;padding:15px 12px;gap:8px;text-decoration:none;border-bottom:1px solid var(--line)}
+.item:hover{background:var(--paper);border-color:var(--line)}
+.item:focus-visible{outline-offset:-3px}
+.item[aria-current=true]{color:var(--gold);background:var(--pick);border-color:transparent;box-shadow:inset 3px 0 var(--gold);border-radius:6px}
+.number,.scene-id{font:13px/1.4 var(--mono);color:var(--gold)}
+.number{align-self:start;padding-top:3px;color:var(--muted)}
+.item[aria-current=true] .number{color:var(--gold)}
+.entry b{font-size:15px;line-height:1.5;display:block;font-weight:630}
+.meta{display:block;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.5}
+.arrow{font:24px/1 sans-serif;text-align:right;color:var(--muted)}
+.item[aria-current=true] .arrow{color:inherit}
+.stage{min-width:0}
+article{position:relative;padding:clamp(20px,2.6vw,34px);background:var(--paper);border:1px solid var(--line);border-radius:13px;scroll-margin:18px;outline:none}
+article+article{margin-top:20px}
+article[hidden]+article{margin-top:0}
+.scene-top{font-size:13px;color:var(--muted);gap:12px;flex-wrap:wrap}
+.scene-id{border-right:1px solid var(--line);padding-right:13px;letter-spacing:.08em}
+.permalink{font:18px var(--mono);margin-left:auto;text-decoration:none}
+article h2{font-size:clamp(24px,2.35vw,32px);line-height:1.36;margin:14px 0 11px;letter-spacing:-.02em}
+.descriptor{gap:10px 16px;flex-wrap:wrap}
+.descriptor strong{font:600 15px/1.5 var(--mono)}
+.chips{gap:5px;flex-wrap:wrap}
+.chips span{padding:2px 8px;border-radius:4px;font-size:13px;background:var(--soft);color:var(--muted)}
+.actions{margin:21px 0 24px;flex-wrap:wrap}
+.actions a{font-weight:600;display:flex;align-items:center;gap:9px;text-decoration:none}
+.actions .play{background:var(--cta-bg);color:var(--cta);border-color:transparent}
+.actions .play:hover{filter:brightness(1.08)}
+.prompt{padding:18px 20px;background:var(--bg);border-radius:7px;border-left:3px solid var(--gold)}
+article h3{font-size:14px;font-weight:650}
+.prompt h3{color:var(--gold)}
+.copy{font-size:13px;min-height:32px;padding:4px 9px}
+blockquote{font:16px/1.72 "Segoe UI","Microsoft YaHei",sans-serif;white-space:pre-wrap;margin-top:12px;user-select:text}
+.locator{margin-top:9px;color:var(--muted);font-size:14px;line-height:1.75}
+.locator b{font-weight:500}
+.technique{margin:21px 0}
+.technique p{font-size:15px;margin-top:6px;line-height:1.85}
+.settings{display:flex;gap:9px 24px;flex-wrap:wrap;padding-bottom:18px}
+dl{font-size:14px}
+dl div{display:flex;gap:10px}
+dt{flex:none;color:var(--muted)}
+dd{min-width:0}
+details{border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+details dl{display:grid;gap:8px;padding:11px 0 4px}
+details dd{color:var(--ink)}
+details dt{width:5em}
+summary{cursor:pointer;padding-top:16px;gap:7px;list-style:none}
+summary span{margin-left:auto;font:13px var(--mono)}
+summary:after{content:"+";font:18px var(--mono);padding:0 2px}
+.notice{padding-bottom:15px;scroll-margin-top:10px}
+.notice pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);font:13px/1.65 var(--mono)}
+.related{display:flex;gap:7px 14px;align-items:baseline;flex-wrap:wrap;font-size:14px;padding-bottom:15px}
+.related a{color:var(--gold)}
+details[open] summary:after{content:"−"}
+summary::-webkit-details-marker{display:none}
+.step{margin-top:14px;justify-content:flex-end;flex-wrap:wrap}
+.step button:disabled{opacity:.6;pointer-events:none}
+.step .back{display:none}
+.empty{text-align:center;min-height:220px;padding:40px 5px}
+.empty p{margin-bottom:15px}
+.footer{color:var(--muted);gap:12px;flex-wrap:wrap;font-size:13px;border-top:1px solid var(--line);padding:19px 0 32px}
+.footer p{max-width:72ch}
+@media(min-width:821px) and (max-width:1210px){
+  #filters label{flex-basis:100%}
+  #filters select{flex:1 1 0;padding:7px 6px}
+  #filters select[data-filter=model]{flex-grow:1.45}
+  #filters select[data-filter=type]{flex-grow:1.18}
+  #filters select[data-filter=mode]{flex-grow:1.12}
+  #filters button{padding:7px 8px}
+  .desk{gap:17px}
+}
+@media(max-width:820px){
+  .shell{padding:0 17px}
+  .bar{min-height:61px}
+  .brand span,.mark{display:none}
+  .mast{padding:22px 0 19px}
+  #filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding-bottom:17px}
+  #filters label{grid-column:1/-1}
+  #filters select,#filters button{width:100%;max-width:none;padding:6px 7px;min-height:43px}
+  #filters button:last-child:nth-child(even){grid-column:1/-1}
+  .desk{display:block;padding-top:16px}
+  .list{position:static}
+  .entries{max-height:none}
+  .stage{margin-top:16px}
+  .ready .desk[data-inspecting] .list,.ready .desk:not([data-inspecting]) .stage{display:none}
+  .ready .stage{display:flex;flex-direction:column;gap:10px;margin-top:0}
+  .ready .step{margin:0;order:-1;justify-content:space-between}
+  .step .back{display:block;margin-right:auto}
+  .step button{padding:7px 10px}
+  article{padding:18px}
+  .prompt{padding:14px}
+  .actions a{padding:8px 11px;gap:5px}
+  .tools button,.tools a{font-size:13px;padding:6px 9px;min-height:37px;display:flex;align-items:center}
+  .brand{gap:6px}
+  .item{padding-left:9px;padding-right:10px}
+  .stage{scroll-margin-top:13px}
+  .meta{font-size:14px}
+  .entry b{font-size:16px}
+  .ready .desk[data-inspecting]{scroll-margin-top:12px}
+  .library-head{padding-bottom:7px}
+}
+@media(max-width:360px){
+  .shell{padding:0 11px}
+  .brand{font-size:15px}
+  .brand svg{width:22px}
+  .tools a,.tools button{padding:6px}
+  .tools{gap:5px}
+  .step{gap:5px}
+  .step button{padding:6px 8px}
+  .actions a{padding:8px 7px}
+  .scene-top{gap:7px}
+  article{padding:14px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="bar">
+  <a class="brand" href="../../dashboard/index.html" aria-label="返回 MyDotWork 工作台">
+    <svg viewBox="0 0 30 26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <rect x="1" y="2" width="28" height="22" rx="4"/><path d="M2 8h26M7 2l4 6M15 2l4 6M23 2l4 6M13 13l5 3-5 3z"/>
+    </svg>MyDotWork <span>工作台</span>
+  </a>
+  <div class="tools"><button id="theme" type="button" hidden>浅色</button><a class="data-link" href="catalog.json" download>下载 JSON</a></div>
+</header>
+<main>
+  <div class="mast">
+    <div><h1>AI 视频提示词库</h1>
+      <p><b>29</b> 条作品 · <b>7</b> 个模型 · 2026-12-14 更新</p>
+    </div>
+    <svg class="mark" viewBox="0 0 344 104" fill="none" stroke="currentColor" aria-hidden="true">
+      <defs>
+        <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="currentColor" stroke="none"/></pattern>
+      </defs>
+      <path d="M0 0h344v104H0z" fill="url(#grid)" opacity=".26" stroke="none"/>
+      <path d="M4 20V4h18M322 4h18v16M340 84v16h-18M22 100H4V84M1 52h10M333 52h10" opacity=".75"/>
+      <g stroke-width="1.5"><path d="M28 54q19-39 44 0t44 0t44 0t44 0t44 0t44 0q9 14 23-3" opacity=".42"/>
+      <path d="M28 54q22 34 53-4t60 0t60 0t60 0q23 30 54 2" opacity=".7"/>
+      <path d="M28 54q25-11 63-8t66 10t57-2t45-9t56 7"/></g>
+      <path d="M185 35l-12 17 12 17M159 35l12 17-12 17" opacity=".9"/>
+      <circle cx="172" cy="52" r="28"/><circle cx="172" cy="52" r="33" stroke-dasharray="1 4"/>
+    </svg>
+  </div>
+  <div role="search" id="filters" hidden>
+    <label><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+      <input type="search" id="q" aria-label="搜索作品、镜头、模型或提示词" placeholder="搜索作品、镜头、模型或提示词" autocomplete="off"></label>
+    <select aria-label="模型" data-filter="model"><option value="">全部模型</option><option value="Gemini Omni Flash Preview">Gemini Omni Flash Preview</option><option value="HunyuanVideo">HunyuanVideo</option><option value="Seedance 2.0 Fast">Seedance 2.0 Fast</option><option value="Sora (2024)">Sora (2024)</option><option value="Sora 2">Sora 2</option><option value="Veo 2">Veo 2</option><option value="Wan 2.1 (14B)">Wan 2.1 (14B)</option></select>
+<select aria-label="输入方式" data-filter="type"><option value="">全部输入方式</option><option value="image-to-video">图生视频</option><option value="reference-to-video">参考素材</option><option value="text-to-video">文生视频</option><option value="video-edit">视频编辑</option></select>
+<select aria-label="来源" data-filter="origin"><option value="">全部来源</option><option value="benchmark">研究评测</option><option value="community">社区作品</option><option value="official">官方示例</option></select>
+<select aria-label="提示词可见范围" data-filter="mode"><option value="">全部提示词</option><option value="licensed">原词全文</option><option value="source-only">原词见来源</option></select>
+<select aria-label="媒介" data-filter="medium"><option value="">全部媒介</option><option value="animation">动图</option><option value="video">视频</option></select>
+    <button id="reset" type="button">清空筛选</button>
+  </div>
+  <div class="desk" id="desk">
+    <section class="list" aria-label="作品目录">
+      <div class="library-head"><h2>作品目录</h2><span id="count" role="status">29 条</span></div>
+      <nav class="entries" aria-label="选择作品"><a href="#clip-omni-yellow-umbrella" class="item"><span class="number">01</span><span class="entry"><b>雪地里的黄伞：先停，再撑开</b>
+    <span class="meta">Gemini Omni Flash Preview · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-rapidata-0006-sora-0" class="item"><span class="number">02</span><span class="entry"><b>霓虹舞台上的火焰绸带</b>
+    <span class="meta">Sora (2024) · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-omni-neon-street" class="item"><span class="number">03</span><span class="entry"><b>霓虹雨夜的竖屏街景</b>
+    <span class="meta">Gemini Omni Flash Preview · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-rapidata-0006-hunyuan-1724" class="item"><span class="number">04</span><span class="entry"><b>舞者与火绸的剪影</b>
+    <span class="meta">HunyuanVideo · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-omni-lantern" class="item"><span class="number">05</span><span class="entry"><b>像素机器人举起提灯</b>
+    <span class="meta">Gemini Omni Flash Preview · 图生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-rapidata-0010-hunyuan-421" class="item"><span class="number">06</span><span class="entry"><b>暮色中的凤凰穿过天际线</b>
+    <span class="meta">HunyuanVideo · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-omni-cavern" class="item"><span class="number">07</span><span class="entry"><b>洞穴坍塌，巨龙醒来</b>
+    <span class="meta">Gemini Omni Flash Preview · 图生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-rapidata-0014-sora-1" class="item"><span class="number">08</span><span class="entry"><b>夜幕下的火山喷发</b>
+    <span class="meta">Sora (2024) · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-omni-framed-cavern" class="item"><span class="number">09</span><span class="entry"><b>把像素洞穴挂进维多利亚式书房</b>
+    <span class="meta">Gemini Omni Flash Preview · 参考素材 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-rapidata-0016-sora-0" class="item"><span class="number">10</span><span class="entry"><b>云海上的发光浮岛</b>
+    <span class="meta">Sora (2024) · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-omni-dragon-first-frame" class="item"><span class="number">11</span><span class="entry"><b>龙穴脚步声：从机器人原图起镜</b>
+    <span class="meta">Gemini Omni Flash Preview · 图生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-rapidata-0017-sora-0" class="item"><span class="number">12</span><span class="entry"><b>沿溪进入荧光森林</b>
+    <span class="meta">Sora (2024) · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-omni-dragon-reference" class="item"><span class="number">13</span><span class="entry"><b>龙穴脚步声：先拍龙，再揭示来客</b>
+    <span class="meta">Gemini Omni Flash Preview · 参考素材 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-physvid-veo2-b1" class="item"><span class="number">14</span><span class="entry"><b>把手机放进床头玻璃杯</b>
+    <span class="meta">Veo 2 · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-omni-mountain" class="item"><span class="number">15</span><span class="entry"><b>日出时一镜飞越雪峰</b>
+    <span class="meta">Gemini Omni Flash Preview · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-physvid-wan14-b1" class="item"><span class="number">16</span><span class="entry"><b>手指松开，手机竖立在杯中</b>
+    <span class="meta">Wan 2.1 (14B) · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-omni-watch" class="item"><span class="number">17</span><span class="entry"><b>摊开的皮面笔记本与金怀表</b>
+    <span class="meta">Gemini Omni Flash Preview · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-physvid-veo2-u1" class="item"><span class="number">18</span><span class="entry"><b>透过杯壁看手机落到底部</b>
+    <span class="meta">Veo 2 · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-omni-campfire" class="item"><span class="number">19</span><span class="entry"><b>林间薄雾中的营火</b>
+    <span class="meta">Gemini Omni Flash Preview · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-omni-mirror-base" class="item"><span class="number">20</span><span class="entry"><b>镜面触碰：先安排四个动作节拍</b>
+    <span class="meta">Gemini Omni Flash Preview · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-omni-mirror-edit" class="item"><span class="number">21</span><span class="entry"><b>镜面触碰：每碰一次就换画风</b>
+    <span class="meta">Gemini Omni Flash Preview · 视频编辑 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-omni-retriever" class="item"><span class="number">22</span><span class="entry"><b>金毛犬跑过夕阳下的野花丛</b>
+    <span class="meta">Gemini Omni Flash Preview · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-omni-clay" class="item"><span class="number">23</span><span class="entry"><b>用黏土定格表现蛋白质折叠</b>
+    <span class="meta">Gemini Omni Flash Preview · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-sora2-fridge" class="item"><span class="number">24</span><span class="entry"><b>荒漠冰箱里走出紫色小怪兽</b>
+    <span class="meta">Sora 2 · 图生视频 · GIF</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-sora2-orange" class="item"><span class="number">25</span><span class="entry"><b>同一段冰箱视频：只要求换颜色</b>
+    <span class="meta">Sora 2 · 视频编辑 · GIF</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-sora2-second" class="item"><span class="number">26</span><span class="entry"><b>同一段冰箱视频：让第二只怪兽跟上</b>
+    <span class="meta">Sora 2 · 视频编辑 · GIF</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-sora2-skyline" class="item"><span class="number">27</span><span class="entry"><b>天际线前转身、微笑、走出画面</b>
+    <span class="meta">Sora 2 · 图生视频 · GIF</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-zeufield-porcelain-pit-crew" class="item"><span class="number">28</span><span class="entry"><b>瓷偶给黄铜蜗牛上发条</b>
+    <span class="meta">Seedance 2.0 Fast · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-zeufield-ribbon-town" class="item"><span class="number">29</span><span class="entry"><b>丝带小镇的单车快递</b>
+    <span class="meta">Seedance 2.0 Fast · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a></nav>
+    </section>
+    <div class="stage" id="stage">
+      <article id="clip-omni-yellow-umbrella" data-origin="official" data-type="text-to-video" data-model="Gemini Omni Flash Preview"
+    data-mode="licensed" data-medium="video" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 01</span><span>官方示例</span><span>文生视频</span>
+    <a class="permalink" href="#clip-omni-yellow-umbrella" aria-label="定位到本条">#</a></header>
+  <h2>雪地里的黄伞：先停，再撑开</h2>
+  <div class="descriptor"><strong>Gemini Omni Flash Preview</strong><div class="chips"><span>时间轴</span><span>人物</span><span>手持</span></div></div>
+  <div class="actions"><a class="play" href="https://storage.googleapis.com/generativeai-downloads/videos/omni_woman_walking_timing.mp4" target="_blank" rel="noopener noreferrer">看视频 MP4<span aria-hidden="true"> ↗</span></a><a class="source" href="https://colab.research.google.com/github/google-gemini/cookbook/blob/63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3/quickstarts/Get_started_Omni.ipynb#scrollTo=d685d081e35e" target="_blank" rel="noopener noreferrer">查看原提示词<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词全文</h3><button class="copy" type="button" hidden>复制原词</button></div><blockquote>[0-3s] A continuous handheld shot of a woman in a red coat standing still on a snowy city sidewalk looking forward. [3-6s] She slowly opens a bright yellow umbrella as soft snowflakes fall around her.</blockquote>
+    <p class="locator"><b>原文位置：</b>Get started with Gemini Omni · timing_prompt · d685d081e35e</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>把动作放在后半段，前半段只让人物站定。红衣、黄伞和雪景让动作起点一眼可见。</p></section>
+  <dl class="settings"><div><dt>生成与输出</dt><dd>成片 1280×720，6 秒</dd></div><div><dt>模型 ID</dt><dd>gemini-omni-flash-preview</dd></div></dl>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>Google Gemini Cookbook · Google LLC</dd></div>
+    <div><dt>对应依据</dt><dd>原始笔记本的输入与输出可对应，公开 MP4 的 SHA-256 与该版内嵌视频一致。模型按原版配置标注。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/google-gemini/cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-google-cookbook-apache">阅读完整许可</a></dd></div></dl>
+  </details>
+</article>
+<article id="clip-rapidata-0006-sora-0" data-origin="benchmark" data-type="text-to-video" data-model="Sora (2024)"
+    data-mode="licensed" data-medium="video" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 02</span><span>研究评测</span><span>文生视频</span>
+    <a class="permalink" href="#clip-rapidata-0006-sora-0" aria-label="定位到本条">#</a></header>
+  <h2>霓虹舞台上的火焰绸带</h2>
+  <div class="descriptor"><strong>Sora (2024)</strong><div class="chips"><span>二维动画</span><span>轨迹残影</span><span>舞台灯光</span></div></div>
+  <div class="actions"><a class="play" href="https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences/resolve/main/Videos/0006_sora_0.mp4" target="_blank" rel="noopener noreferrer">看视频 MP4<span aria-hidden="true"> ↗</span></a><a class="source" href="https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences/viewer/default/train" target="_blank" rel="noopener noreferrer">查看原提示词<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词全文</h3><button class="copy" type="button" hidden>复制原词</button></div><blockquote>A 2D animated fire dancer twirls blazing ribbons under neon lights in a dynamic, colorful style, the sharp motions and vivid hues mesmerizing onlookers who cheer enthusiastically.</blockquote>
+    <p class="locator"><b>原文位置：</b>train · 行索引 4 · 0006_sora_0.mp4</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>用火焰绸带画出手臂的运动轨迹。舞者转动时，彩色圆弧在暗背景前交叠，观众围成一圈，舞台的位置始终清楚。</p></section>
+  <dl class="settings"><div><dt>成片时长</dt><dd>5 秒</dd></div><div><dt>画面尺寸</dt><dd>854 × 480</dd></div></dl><div class="related"><h3>同一提示词的其他结果</h3><a href="#clip-rapidata-0006-hunyuan-1724">HunyuanVideo · 04</a></div>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>Rapidata · Text-to-Video Human Preferences · Rapidata</dd></div>
+    <div><dt>对应依据</dt><dd>原始记录将同一行的 prompt、model2（sora）及 file_name2 配对。链接指向数据集的原始 MP4。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://huggingface.co/datasets/Rapidata/text-to-video-human-preferences-823k" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>版权声明</dt><dd><a href="#notice-rapidata-apache">阅读完整许可</a></dd></div></dl>
+  </details>
+</article>
+<article id="clip-omni-neon-street" data-origin="official" data-type="text-to-video" data-model="Gemini Omni Flash Preview"
+    data-mode="licensed" data-medium="video" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 03</span><span>官方示例</span><span>文生视频</span>
+    <a class="permalink" href="#clip-omni-neon-street" aria-label="定位到本条">#</a></header>
+  <h2>霓虹雨夜的竖屏街景</h2>
+  <div class="descriptor"><strong>Gemini Omni Flash Preview</strong><div class="chips"><span>竖屏</span><span>城市</span><span>建立镜头</span></div></div>
+  <div class="actions"><a class="play" href="https://storage.googleapis.com/generativeai-downloads/videos/omni_cyberpunk_street_portrait.mp4" target="_blank" rel="noopener noreferrer">看视频 MP4<span aria-hidden="true"> ↗</span></a><a class="source" href="https://colab.research.google.com/github/google-gemini/cookbook/blob/63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3/quickstarts/Get_started_Omni.ipynb#scrollTo=bb300f19f34f" target="_blank" rel="noopener noreferrer">查看原提示词<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词全文</h3><button class="copy" type="button" hidden>复制原词</button></div><blockquote>
+    A futuristic cyberpunk street corner at night with glowing neon rain, reflections on
+    wet pavement, and flying vehicles passing overhead. Cinematic vertical establishing shot.
+</blockquote>
+    <p class="locator"><b>原文位置：</b>Get started with Gemini Omni · portrait_prompt · bb300f19f34f</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>用地面的倒影和头顶的飞行器分别占据画面下、上两端，竖屏里也能看出街道的纵深。</p></section>
+  <dl class="settings"><div><dt>生成与输出</dt><dd>aspect_ratio = 9:16；成片 720×1280，10 秒</dd></div><div><dt>模型 ID</dt><dd>gemini-omni-flash-preview</dd></div></dl>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>Google Gemini Cookbook · Google LLC</dd></div>
+    <div><dt>对应依据</dt><dd>原始笔记本的输入与输出可对应，公开 MP4 的 SHA-256 与该版内嵌视频一致。模型按原版配置标注。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/google-gemini/cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-google-cookbook-apache">阅读完整许可</a></dd></div></dl>
+  </details>
+</article>
+<article id="clip-rapidata-0006-hunyuan-1724" data-origin="benchmark" data-type="text-to-video" data-model="HunyuanVideo"
+    data-mode="licensed" data-medium="video" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 04</span><span>研究评测</span><span>文生视频</span>
+    <a class="permalink" href="#clip-rapidata-0006-hunyuan-1724" aria-label="定位到本条">#</a></header>
+  <h2>舞者与火绸的剪影</h2>
+  <div class="descriptor"><strong>HunyuanVideo</strong><div class="chips"><span>舞蹈</span><span>逆光</span><span>轨迹残影</span></div></div>
+  <div class="actions"><a class="play" href="https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences/resolve/main/Videos/0006_hunyuan_1724.mp4" target="_blank" rel="noopener noreferrer">看视频 MP4<span aria-hidden="true"> ↗</span></a><a class="source" href="https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences/viewer/default/train" target="_blank" rel="noopener noreferrer">查看原提示词<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词全文</h3><button class="copy" type="button" hidden>复制原词</button></div><blockquote>A 2D animated fire dancer twirls blazing ribbons under neon lights in a dynamic, colorful style, the sharp motions and vivid hues mesmerizing onlookers who cheer enthusiastically.</blockquote>
+    <p class="locator"><b>原文位置：</b>train · 行索引 4 · 0006_hunyuan_1724.mp4</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>把舞者放在两侧观众之间，以霓虹灯描出人体轮廓。橙黄色火绸从腰侧绕到头顶，和紫色背景形成冷暖对比。</p></section>
+  <dl class="settings"><div><dt>成片时长</dt><dd>5.375 秒</dd></div><div><dt>画面尺寸</dt><dd>864 × 480</dd></div></dl><div class="related"><h3>同一提示词的其他结果</h3><a href="#clip-rapidata-0006-sora-0">Sora (2024) · 02</a></div>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>Rapidata · Text-to-Video Human Preferences · Rapidata</dd></div>
+    <div><dt>对应依据</dt><dd>原始记录将同一行的 prompt、model1（hunyuan）及 file_name1 配对。链接指向数据集的原始 MP4。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://huggingface.co/datasets/Rapidata/text-to-video-human-preferences-823k" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>版权声明</dt><dd><a href="#notice-rapidata-apache">阅读完整许可</a></dd></div></dl>
+  </details>
+</article>
+<article id="clip-omni-lantern" data-origin="official" data-type="image-to-video" data-model="Gemini Omni Flash Preview"
+    data-mode="licensed" data-medium="video" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 05</span><span>官方示例</span><span>图生视频</span>
+    <a class="permalink" href="#clip-omni-lantern" aria-label="定位到本条">#</a></header>
+  <h2>像素机器人举起提灯</h2>
+  <div class="descriptor"><strong>Gemini Omni Flash Preview</strong><div class="chips"><span>像素风</span><span>首帧</span><span>动作</span></div></div>
+  <div class="actions"><a class="play" href="https://storage.googleapis.com/generativeai-downloads/videos/omni_robot_raising_lantern.mp4" target="_blank" rel="noopener noreferrer">看视频 MP4<span aria-hidden="true"> ↗</span></a><a class="source" href="https://colab.research.google.com/github/google-gemini/cookbook/blob/63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3/quickstarts/Get_started_Omni.ipynb#scrollTo=4d9d1b5e853e" target="_blank" rel="noopener noreferrer">查看原提示词<span aria-hidden="true"> ↗</span></a><a class="source" href="https://colab.research.google.com/github/google-gemini/cookbook/blob/63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3/quickstarts/Get_started_Omni.ipynb#scrollTo=75fc8315ee58" target="_blank" rel="noopener noreferrer">参考素材<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词全文</h3><button class="copy" type="button" hidden>复制原词</button></div><blockquote>Animate the robot raising its lantern high as shimmering crystal dust swirls gently around the cavern.</blockquote>
+    <p class="locator"><b>原文位置：</b>Get started with Gemini Omni · animate_prompt · 4d9d1b5e853e</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>用原图固定角色和场景，文字只安排机器人举灯和晶尘起旋这两种运动。</p></section>
+  <dl class="settings"><div><dt>生成与输出</dt><dd>输入为图片和动作描述；原图由 gemini-3.1-flash-lite-image 生成，16:9；成片 1280×720，10 秒</dd></div><div><dt>模型 ID</dt><dd>gemini-omni-flash-preview</dd></div><div><dt>输入图原词</dt><dd>Create a vibrant, detailed pixel art illustration of a cheerful robot adventurer holding a glowing amber lantern in an ancient crystal cavern.</dd></div></dl>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>Google Gemini Cookbook · Google LLC</dd></div>
+    <div><dt>对应依据</dt><dd>原始笔记本的输入与输出可对应，公开 MP4 的 SHA-256 与该版内嵌视频一致。模型按原版配置标注。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/google-gemini/cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-google-cookbook-apache">阅读完整许可</a></dd></div></dl>
+  </details>
+</article>
+<article id="clip-rapidata-0010-hunyuan-421" data-origin="benchmark" data-type="text-to-video" data-model="HunyuanVideo"
+    data-mode="licensed" data-medium="video" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 06</span><span>研究评测</span><span>文生视频</span>
+    <a class="permalink" href="#clip-rapidata-0010-hunyuan-421" aria-label="定位到本条">#</a></header>
+  <h2>暮色中的凤凰穿过天际线</h2>
+  <div class="descriptor"><strong>HunyuanVideo</strong><div class="chips"><span>奇幻</span><span>城市</span><span>自发光</span></div></div>
+  <div class="actions"><a class="play" href="https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences/resolve/main/Videos/0010_hunyuan_421.mp4" target="_blank" rel="noopener noreferrer">看视频 MP4<span aria-hidden="true"> ↗</span></a><a class="source" href="https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences/viewer/default/train" target="_blank" rel="noopener noreferrer">查看原提示词<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词全文</h3><button class="copy" type="button" hidden>复制原词</button></div><blockquote>A 3D animated scene of a luminous phoenix soaring above a twilight cityscape, its vibrant wings illuminating the skyline. Fire trails behind as it navigates between towering buildings, symbolizing rebirth and energy.</blockquote>
+    <p class="locator"><b>原文位置：</b>train · 行索引 30 · 0010_hunyuan_421.mp4</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>让凤凰自身发光，并指定经过的建筑。金色尾迹和深蓝色楼群相互衬托，凤凰飞向远处时，轮廓缩小，楼群仍清晰可见。</p></section>
+  <dl class="settings"><div><dt>成片时长</dt><dd>5.375 秒</dd></div><div><dt>画面尺寸</dt><dd>864 × 480</dd></div></dl>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>Rapidata · Text-to-Video Human Preferences · Rapidata</dd></div>
+    <div><dt>对应依据</dt><dd>原始记录将同一行的 prompt、model1（hunyuan）及 file_name1 配对。链接指向数据集的原始 MP4。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://huggingface.co/datasets/Rapidata/text-to-video-human-preferences-823k" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>版权声明</dt><dd><a href="#notice-rapidata-apache">阅读完整许可</a></dd></div></dl>
+  </details>
+</article>
+<article id="clip-omni-cavern" data-origin="official" data-type="image-to-video" data-model="Gemini Omni Flash Preview"
+    data-mode="licensed" data-medium="video" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 07</span><span>官方示例</span><span>图生视频</span>
+    <a class="permalink" href="#clip-omni-cavern" aria-label="定位到本条">#</a></header>
+  <h2>洞穴坍塌，巨龙醒来</h2>
+  <div class="descriptor"><strong>Gemini Omni Flash Preview</strong><div class="chips"><span>像素风</span><span>多轮生成</span><span>场景变化</span></div></div>
+  <div class="actions"><a class="play" href="https://storage.googleapis.com/generativeai-downloads/videos/omni_robot_cavern_crumbling.mp4" target="_blank" rel="noopener noreferrer">看视频 MP4<span aria-hidden="true"> ↗</span></a><a class="source" href="https://colab.research.google.com/github/google-gemini/cookbook/blob/63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3/quickstarts/Get_started_Omni.ipynb#scrollTo=ef9e2d608e76" target="_blank" rel="noopener noreferrer">查看原提示词<span aria-hidden="true"> ↗</span></a><a class="source" href="https://colab.research.google.com/github/google-gemini/cookbook/blob/63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3/quickstarts/Get_started_Omni.ipynb#scrollTo=75fc8315ee58" target="_blank" rel="noopener noreferrer">参考素材<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词全文</h3><button class="copy" type="button" hidden>复制原词</button></div><blockquote>Everything shakes as the cavern crumbles and and a dragon wakes up.</blockquote>
+    <p class="locator"><b>原文位置：</b>Get started with Gemini Omni · animate_prompt · ef9e2d608e76</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>延续上一轮的洞穴画面，让震动、坍塌和巨龙苏醒形成动作链。</p></section>
+  <dl class="settings"><div><dt>生成与输出</dt><dd>沿用上一轮生图会话；原图由 gemini-3.1-flash-lite-image 生成，16:9；成片 1280×720，10 秒</dd></div><div><dt>模型 ID</dt><dd>gemini-omni-flash-preview</dd></div><div><dt>输入图原词</dt><dd>Create a vibrant, detailed pixel art illustration of a cheerful robot adventurer holding a glowing amber lantern in an ancient crystal cavern.</dd></div></dl>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>Google Gemini Cookbook · Google LLC</dd></div>
+    <div><dt>对应依据</dt><dd>原始笔记本的输入与输出可对应，公开 MP4 的 SHA-256 与该版内嵌视频一致。模型按原版配置标注。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/google-gemini/cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-google-cookbook-apache">阅读完整许可</a></dd></div></dl>
+  </details>
+</article>
+<article id="clip-rapidata-0014-sora-1" data-origin="benchmark" data-type="text-to-video" data-model="Sora (2024)"
+    data-mode="licensed" data-medium="video" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 08</span><span>研究评测</span><span>文生视频</span>
+    <a class="permalink" href="#clip-rapidata-0014-sora-1" aria-label="定位到本条">#</a></header>
+  <h2>夜幕下的火山喷发</h2>
+  <div class="descriptor"><strong>Sora (2024)</strong><div class="chips"><span>三维动画</span><span>自然现象</span><span>体积烟雾</span></div></div>
+  <div class="actions"><a class="play" href="https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences/resolve/main/Videos/0014_sora_1.mp4" target="_blank" rel="noopener noreferrer">看视频 MP4<span aria-hidden="true"> ↗</span></a><a class="source" href="https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences/viewer/default/train" target="_blank" rel="noopener noreferrer">查看原提示词<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词全文</h3><button class="copy" type="button" hidden>复制原词</button></div><blockquote>A 3D animated scene of a volcanic eruption at night, molten lava flowing down the mountainside, illuminating the dark sky with fiery reds and oranges while ash clouds billow into the atmosphere.</blockquote>
+    <p class="locator"><b>原文位置：</b>train · 行索引 33 · 0014_sora_1.mp4</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>把熔岩的红橙色、山体的暗轮廓和向上翻滚的灰云分开写。夜色压低背景亮度，火山口的亮光便能照出烟柱的体积。</p></section>
+  <dl class="settings"><div><dt>成片时长</dt><dd>5 秒</dd></div><div><dt>画面尺寸</dt><dd>854 × 480</dd></div></dl>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>Rapidata · Text-to-Video Human Preferences · Rapidata</dd></div>
+    <div><dt>对应依据</dt><dd>原始记录将同一行的 prompt、model2（sora）及 file_name2 配对。链接指向数据集的原始 MP4。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://huggingface.co/datasets/Rapidata/text-to-video-human-preferences-823k" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>版权声明</dt><dd><a href="#notice-rapidata-apache">阅读完整许可</a></dd></div></dl>
+  </details>
+</article>
+<article id="clip-omni-framed-cavern" data-origin="official" data-type="reference-to-video" data-model="Gemini Omni Flash Preview"
+    data-mode="licensed" data-medium="video" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 09</span><span>官方示例</span><span>参考素材</span>
+    <a class="permalink" href="#clip-omni-framed-cavern" aria-label="定位到本条">#</a></header>
+  <h2>把像素洞穴挂进维多利亚式书房</h2>
+  <div class="descriptor"><strong>Gemini Omni Flash Preview</strong><div class="chips"><span>参考图</span><span>手持</span><span>画中画</span></div></div>
+  <div class="actions"><a class="play" href="https://storage.googleapis.com/generativeai-downloads/videos/omni_robot_cavern_handheld.mp4" target="_blank" rel="noopener noreferrer">看视频 MP4<span aria-hidden="true"> ↗</span></a><a class="source" href="https://colab.research.google.com/github/google-gemini/cookbook/blob/63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3/quickstarts/Get_started_Omni.ipynb#scrollTo=d3da7492a711" target="_blank" rel="noopener noreferrer">查看原提示词<span aria-hidden="true"> ↗</span></a><a class="source" href="https://colab.research.google.com/github/google-gemini/cookbook/blob/63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3/quickstarts/Get_started_Omni.ipynb#scrollTo=75fc8315ee58" target="_blank" rel="noopener noreferrer">参考素材<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词全文</h3><button class="copy" type="button" hidden>复制原词</button></div><blockquote>A continuous handheld shot moving slowly through a cozy Victorian study with warm fireplace lighting. Hanging framed on the wooden wall is a painting depicting the exact scene from the reference image.</blockquote>
+    <p class="locator"><b>原文位置：</b>Get started with Gemini Omni · ref_prompt · d3da7492a711</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>说明参考图要出现在哪件物品上，再写手持镜头怎样穿过房间。这里的洞穴是墙上的画。</p></section>
+  <dl class="settings"><div><dt>生成与输出</dt><dd>task = reference_to_video；原图由 gemini-3.1-flash-lite-image 生成，16:9；成片 1280×720，10 秒</dd></div><div><dt>模型 ID</dt><dd>gemini-omni-flash-preview</dd></div><div><dt>输入图原词</dt><dd>Create a vibrant, detailed pixel art illustration of a cheerful robot adventurer holding a glowing amber lantern in an ancient crystal cavern.</dd></div></dl>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>Google Gemini Cookbook · Google LLC</dd></div>
+    <div><dt>对应依据</dt><dd>原始笔记本的输入与输出可对应，公开 MP4 的 SHA-256 与该版内嵌视频一致。模型按原版配置标注。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/google-gemini/cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-google-cookbook-apache">阅读完整许可</a></dd></div></dl>
+  </details>
+</article>
+<article id="clip-rapidata-0016-sora-0" data-origin="benchmark" data-type="text-to-video" data-model="Sora (2024)"
+    data-mode="licensed" data-medium="video" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 10</span><span>研究评测</span><span>文生视频</span>
+    <a class="permalink" href="#clip-rapidata-0016-sora-0" aria-label="定位到本条">#</a></header>
+  <h2>云海上的发光浮岛</h2>
+  <div class="descriptor"><strong>Sora (2024)</strong><div class="chips"><span>奇幻</span><span>悬浮场景</span><span>景深层次</span></div></div>
+  <div class="actions"><a class="play" href="https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences/resolve/main/Videos/0016_sora_0.mp4" target="_blank" rel="noopener noreferrer">看视频 MP4<span aria-hidden="true"> ↗</span></a><a class="source" href="https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences/viewer/default/train" target="_blank" rel="noopener noreferrer">查看原提示词<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词全文</h3><button class="copy" type="button" hidden>复制原词</button></div><blockquote>A 3D animated view of a floating island with bioluminescent flora, crystalline waterfalls cascading into the abyss below, and ethereal creatures gliding through the mist under a dual-moon sky.</blockquote>
+    <p class="locator"><b>原文位置：</b>train · 行索引 36 · 0016_sora_0.mp4</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>用瀑布向下的流向交代浮岛高度，再让发光生物横向滑过。亮蓝色植物、云雾和天体分别构成前、中、远景。</p></section>
+  <dl class="settings"><div><dt>成片时长</dt><dd>5 秒</dd></div><div><dt>画面尺寸</dt><dd>854 × 480</dd></div></dl>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>Rapidata · Text-to-Video Human Preferences · Rapidata</dd></div>
+    <div><dt>对应依据</dt><dd>原始记录将同一行的 prompt、model2（sora）及 file_name2 配对。链接指向数据集的原始 MP4。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://huggingface.co/datasets/Rapidata/text-to-video-human-preferences-823k" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>版权声明</dt><dd><a href="#notice-rapidata-apache">阅读完整许可</a></dd></div></dl>
+  </details>
+</article>
+<article id="clip-omni-dragon-first-frame" data-origin="official" data-type="image-to-video" data-model="Gemini Omni Flash Preview"
+    data-mode="licensed" data-medium="video" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 11</span><span>官方示例</span><span>图生视频</span>
+    <a class="permalink" href="#clip-omni-dragon-first-frame" aria-label="定位到本条">#</a></header>
+  <h2>龙穴脚步声：从机器人原图起镜</h2>
+  <div class="descriptor"><strong>Gemini Omni Flash Preview</strong><div class="chips"><span>对照组</span><span>首帧</span><span>像素风</span></div></div>
+  <div class="actions"><a class="play" href="https://storage.googleapis.com/generativeai-downloads/videos/omni_dragon_first_frame.mp4" target="_blank" rel="noopener noreferrer">看视频 MP4<span aria-hidden="true"> ↗</span></a><a class="source" href="https://colab.research.google.com/github/google-gemini/cookbook/blob/63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3/quickstarts/Get_started_Omni.ipynb#scrollTo=3db13284fe7f" target="_blank" rel="noopener noreferrer">查看原提示词<span aria-hidden="true"> ↗</span></a><a class="source" href="https://colab.research.google.com/github/google-gemini/cookbook/blob/63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3/quickstarts/Get_started_Omni.ipynb#scrollTo=75fc8315ee58" target="_blank" rel="noopener noreferrer">参考素材<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词全文</h3><button class="copy" type="button" hidden>复制原词</button></div><blockquote>A dragon&#x27;s lair, but who&#x27;s footsteps do we hear?</blockquote>
+    <p class="locator"><b>原文位置：</b>Get started with Gemini Omni · task_prompt · 3db13284fe7f</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>用原图作首帧，机器人一开始就在洞穴里。与参考图版对看，比较相同文字下的出场顺序。</p></section>
+  <dl class="settings"><div><dt>生成与输出</dt><dd>task = image_to_video；原图由 gemini-3.1-flash-lite-image 生成，16:9；成片 1280×720，10 秒</dd></div><div><dt>模型 ID</dt><dd>gemini-omni-flash-preview</dd></div><div><dt>输入图原词</dt><dd>Create a vibrant, detailed pixel art illustration of a cheerful robot adventurer holding a glowing amber lantern in an ancient crystal cavern.</dd></div></dl><div class="related"><h3>同一提示词的其他结果</h3><a href="#clip-omni-dragon-reference">Gemini Omni Flash Preview · 13</a></div>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>Google Gemini Cookbook · Google LLC</dd></div>
+    <div><dt>对应依据</dt><dd>原始笔记本的输入与输出可对应，公开 MP4 的 SHA-256 与该版内嵌视频一致。模型按原版配置标注。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/google-gemini/cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-google-cookbook-apache">阅读完整许可</a></dd></div></dl>
+  </details>
+</article>
+<article id="clip-rapidata-0017-sora-0" data-origin="benchmark" data-type="text-to-video" data-model="Sora (2024)"
+    data-mode="licensed" data-medium="video" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 12</span><span>研究评测</span><span>文生视频</span>
+    <a class="permalink" href="#clip-rapidata-0017-sora-0" aria-label="定位到本条">#</a></header>
+  <h2>沿溪进入荧光森林</h2>
+  <div class="descriptor"><strong>Sora (2024)</strong><div class="chips"><span>奇幻</span><span>森林</span><span>水面倒影</span></div></div>
+  <div class="actions"><a class="play" href="https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences/resolve/main/Videos/0017_sora_0.mp4" target="_blank" rel="noopener noreferrer">看视频 MP4<span aria-hidden="true"> ↗</span></a><a class="source" href="https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences/viewer/default/train" target="_blank" rel="noopener noreferrer">查看原提示词<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词全文</h3><button class="copy" type="button" hidden>复制原词</button></div><blockquote>A 3D animated journey through a magical forest where trees glow with neon colors and mythical creatures roam. The camera weaves between luminescent flora and sparkling streams under a twilight sky.</blockquote>
+    <p class="locator"><b>原文位置：</b>train · 行索引 20 · 0017_sora_0.mp4</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>用溪流规定镜头前进的方向，树木和水面为同一束光提供两种质感。青色树冠与紫色远景把林间通道勾勒出来。</p></section>
+  <dl class="settings"><div><dt>成片时长</dt><dd>5 秒</dd></div><div><dt>画面尺寸</dt><dd>854 × 480</dd></div></dl>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>Rapidata · Text-to-Video Human Preferences · Rapidata</dd></div>
+    <div><dt>对应依据</dt><dd>原始记录将同一行的 prompt、model2（sora）及 file_name2 配对。链接指向数据集的原始 MP4。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://huggingface.co/datasets/Rapidata/text-to-video-human-preferences-823k" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>版权声明</dt><dd><a href="#notice-rapidata-apache">阅读完整许可</a></dd></div></dl>
+  </details>
+</article>
+<article id="clip-omni-dragon-reference" data-origin="official" data-type="reference-to-video" data-model="Gemini Omni Flash Preview"
+    data-mode="licensed" data-medium="video" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 13</span><span>官方示例</span><span>参考素材</span>
+    <a class="permalink" href="#clip-omni-dragon-reference" aria-label="定位到本条">#</a></header>
+  <h2>龙穴脚步声：先拍龙，再揭示来客</h2>
+  <div class="descriptor"><strong>Gemini Omni Flash Preview</strong><div class="chips"><span>对照组</span><span>参考图</span><span>像素风</span></div></div>
+  <div class="actions"><a class="play" href="https://storage.googleapis.com/generativeai-downloads/videos/omni_dragon_reference.mp4" target="_blank" rel="noopener noreferrer">看视频 MP4<span aria-hidden="true"> ↗</span></a><a class="source" href="https://colab.research.google.com/github/google-gemini/cookbook/blob/63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3/quickstarts/Get_started_Omni.ipynb#scrollTo=wJ7c4EJYt1yp" target="_blank" rel="noopener noreferrer">查看原提示词<span aria-hidden="true"> ↗</span></a><a class="source" href="https://colab.research.google.com/github/google-gemini/cookbook/blob/63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3/quickstarts/Get_started_Omni.ipynb#scrollTo=75fc8315ee58" target="_blank" rel="noopener noreferrer">参考素材<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词全文</h3><button class="copy" type="button" hidden>复制原词</button></div><blockquote>A dragon&#x27;s lair, but who&#x27;s footsteps do we hear?</blockquote>
+    <p class="locator"><b>原文位置：</b>Get started with Gemini Omni · task_prompt · wJ7c4EJYt1yp</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>沿用首帧版的图片和文字，把图片改作参考。镜头先交代龙，再给出脚步的来源。</p></section>
+  <dl class="settings"><div><dt>生成与输出</dt><dd>task = reference_to_video；原图由 gemini-3.1-flash-lite-image 生成，16:9；成片 1280×720，10 秒</dd></div><div><dt>模型 ID</dt><dd>gemini-omni-flash-preview</dd></div><div><dt>输入图原词</dt><dd>Create a vibrant, detailed pixel art illustration of a cheerful robot adventurer holding a glowing amber lantern in an ancient crystal cavern.</dd></div></dl><div class="related"><h3>同一提示词的其他结果</h3><a href="#clip-omni-dragon-first-frame">Gemini Omni Flash Preview · 11</a></div>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>Google Gemini Cookbook · Google LLC</dd></div>
+    <div><dt>对应依据</dt><dd>原始笔记本的输入与输出可对应，公开 MP4 的 SHA-256 与该版内嵌视频一致。模型按原版配置标注。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/google-gemini/cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-google-cookbook-apache">阅读完整许可</a></dd></div></dl>
+  </details>
+</article>
+<article id="clip-physvid-veo2-b1" data-origin="benchmark" data-type="text-to-video" data-model="Veo 2"
+    data-mode="licensed" data-medium="video" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 14</span><span>研究评测</span><span>文生视频</span>
+    <a class="permalink" href="#clip-physvid-veo2-b1" aria-label="定位到本条">#</a></header>
+  <h2>把手机放进床头玻璃杯</h2>
+  <div class="descriptor"><strong>Veo 2</strong><div class="chips"><span>动作测试</span><span>物体接触</span><span>透明材质</span></div></div>
+  <div class="actions"><a class="play" href="https://cyberiada.github.io/PhysVidBench/assets/PhysVidBench/images/videos/veo2/1short.mp4" target="_blank" rel="noopener noreferrer">看视频 MP4<span aria-hidden="true"> ↗</span></a><a class="source" href="https://cyberiada.github.io/PhysVidBench/#compareBtn" target="_blank" rel="noopener noreferrer">查看原提示词<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词全文</h3><button class="copy" type="button" hidden>复制原词</button></div><blockquote>A hand places a smartphone inside an empty drinking glass on a nightstand.</blockquote>
+    <p class="locator"><b>原文位置：</b>Compare Visually → Example Base Prompt 1 → Veo-2</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>用一个动词串起手、手机和杯子。透过杯壁能看到手机触底，手松开后，手机斜靠在杯沿。</p></section>
+  <dl class="settings"><div><dt>成片时长</dt><dd>5 秒</dd></div><div><dt>画面尺寸</dt><dd>1280 × 720</dd></div><div><dt>输入版本</dt><dd>基础提示</dd></div></dl><div class="related"><h3>同一提示词的其他结果</h3><a href="#clip-physvid-wan14-b1">Wan 2.1 (14B) · 16</a></div>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>PhysVidBench · Enes Sanli, Baris Sarper Tezcan, Erkut Erdem &amp; Aykut Erdem</dd></div>
+    <div><dt>对应依据</dt><dd>原站将 Example Base Prompt 1 与 Veo-2 的 1short.mp4 配对。提示词与作者公开数据集 prompts.txt 第 2 行一致。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 · PhysVidBench 提示词数据集<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://huggingface.co/datasets/ensanli/PhysVidBench/blob/main/prompts.txt#L2" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div></dl>
+  </details>
+</article>
+<article id="clip-omni-mountain" data-origin="official" data-type="text-to-video" data-model="Gemini Omni Flash Preview"
+    data-mode="licensed" data-medium="video" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 15</span><span>官方示例</span><span>文生视频</span>
+    <a class="permalink" href="#clip-omni-mountain" aria-label="定位到本条">#</a></header>
+  <h2>日出时一镜飞越雪峰</h2>
+  <div class="descriptor"><strong>Gemini Omni Flash Preview</strong><div class="chips"><span>航拍</span><span>一镜到底</span><span>风光</span></div></div>
+  <div class="actions"><a class="play" href="https://storage.googleapis.com/generativeai-downloads/videos/omni_mountain_sunrise_drone.mp4" target="_blank" rel="noopener noreferrer">看视频 MP4<span aria-hidden="true"> ↗</span></a><a class="source" href="https://colab.research.google.com/github/google-gemini/cookbook/blob/63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3/quickstarts/Get_started_Omni.ipynb#scrollTo=5406be14d5be" target="_blank" rel="noopener noreferrer">查看原提示词<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词全文</h3><button class="copy" type="button" hidden>复制原词</button></div><blockquote>A sweeping aerial drone shot of snowy mountain peaks at sunrise in a single unbroken scene.</blockquote>
+    <p class="locator"><b>原文位置：</b>Get started with Gemini Omni · interaction_uri · 5406be14d5be</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>同时指定航拍视角、移动方向和不中断的镜头，让山脊成为贯穿画面的线索。</p></section>
+  <dl class="settings"><div><dt>生成与输出</dt><dd>成片 1280×720，10 秒</dd></div><div><dt>模型 ID</dt><dd>gemini-omni-flash-preview</dd></div></dl>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>Google Gemini Cookbook · Google LLC</dd></div>
+    <div><dt>对应依据</dt><dd>原始笔记本的输入与输出可对应，公开 MP4 的 SHA-256 与该版内嵌视频一致。模型按原版配置标注。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/google-gemini/cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-google-cookbook-apache">阅读完整许可</a></dd></div></dl>
+  </details>
+</article>
+<article id="clip-physvid-wan14-b1" data-origin="benchmark" data-type="text-to-video" data-model="Wan 2.1 (14B)"
+    data-mode="licensed" data-medium="video" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 16</span><span>研究评测</span><span>文生视频</span>
+    <a class="permalink" href="#clip-physvid-wan14-b1" aria-label="定位到本条">#</a></header>
+  <h2>手指松开，手机竖立在杯中</h2>
+  <div class="descriptor"><strong>Wan 2.1 (14B)</strong><div class="chips"><span>动作测试</span><span>物体接触</span><span>透明材质</span></div></div>
+  <div class="actions"><a class="play" href="https://cyberiada.github.io/PhysVidBench/assets/PhysVidBench/images/videos/wan14/1short.mp4" target="_blank" rel="noopener noreferrer">看视频 MP4<span aria-hidden="true"> ↗</span></a><a class="source" href="https://cyberiada.github.io/PhysVidBench/#compareBtn" target="_blank" rel="noopener noreferrer">查看原提示词<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词全文</h3><button class="copy" type="button" hidden>复制原词</button></div><blockquote>A hand places a smartphone inside an empty drinking glass on a nightstand.</blockquote>
+    <p class="locator"><b>原文位置：</b>Compare Visually → Example Base Prompt 1 → Wan2.1 (14B)</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>用同一条短提示观察物体的落点。手机竖直下落，手离开后，玻璃杯仍在原位，手机保持直立。</p></section>
+  <dl class="settings"><div><dt>成片时长</dt><dd>5.5 秒</dd></div><div><dt>画面尺寸</dt><dd>832 × 480</dd></div><div><dt>输入版本</dt><dd>基础提示</dd></div></dl><div class="related"><h3>同一提示词的其他结果</h3><a href="#clip-physvid-veo2-b1">Veo 2 · 14</a></div>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>PhysVidBench · Enes Sanli, Baris Sarper Tezcan, Erkut Erdem &amp; Aykut Erdem</dd></div>
+    <div><dt>对应依据</dt><dd>原站将 Example Base Prompt 1 与 Wan2.1 (14B) 的 1short.mp4 配对。提示词与作者公开数据集 prompts.txt 第 2 行一致。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 · PhysVidBench 提示词数据集<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://huggingface.co/datasets/ensanli/PhysVidBench/blob/main/prompts.txt#L2" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div></dl>
+  </details>
+</article>
+<article id="clip-omni-watch" data-origin="official" data-type="text-to-video" data-model="Gemini Omni Flash Preview"
+    data-mode="licensed" data-medium="video" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 17</span><span>官方示例</span><span>文生视频</span>
+    <a class="permalink" href="#clip-omni-watch" aria-label="定位到本条">#</a></header>
+  <h2>摊开的皮面笔记本与金怀表</h2>
+  <div class="descriptor"><strong>Gemini Omni Flash Preview</strong><div class="chips"><span>产品</span><span>手持</span><span>特写</span></div></div>
+  <div class="actions"><a class="play" href="https://storage.googleapis.com/generativeai-downloads/videos/omni_ornate_wooden_clock.mp4" target="_blank" rel="noopener noreferrer">看视频 MP4<span aria-hidden="true"> ↗</span></a><a class="source" href="https://colab.research.google.com/github/google-gemini/cookbook/blob/63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3/quickstarts/Get_started_Omni.ipynb#scrollTo=86de41db4248" target="_blank" rel="noopener noreferrer">查看原提示词<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词全文</h3><button class="copy" type="button" hidden>复制原词</button></div><blockquote>Continuous unbroken handheld shot of an ornate antique golden pocket watch resting on an open leather notebook, its second hand ticking smoothly forward.</blockquote>
+    <p class="locator"><b>原文位置：</b>Get started with Gemini Omni · tip1_prompt · 86de41db4248</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>用皮革和金属交代质感，只给秒针一个持续动作，让手持镜头保持在同一件物品上。</p></section>
+  <dl class="settings"><div><dt>生成与输出</dt><dd>成片 1280×720，10 秒</dd></div><div><dt>模型 ID</dt><dd>gemini-omni-flash-preview</dd></div></dl>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>Google Gemini Cookbook · Google LLC</dd></div>
+    <div><dt>对应依据</dt><dd>原始笔记本的输入与输出可对应，公开 MP4 的 SHA-256 与该版内嵌视频一致。模型按原版配置标注。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/google-gemini/cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-google-cookbook-apache">阅读完整许可</a></dd></div></dl>
+  </details>
+</article>
+<article id="clip-physvid-veo2-u1" data-origin="benchmark" data-type="text-to-video" data-model="Veo 2"
+    data-mode="licensed" data-medium="video" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 18</span><span>研究评测</span><span>文生视频</span>
+    <a class="permalink" href="#clip-physvid-veo2-u1" aria-label="定位到本条">#</a></header>
+  <h2>透过杯壁看手机落到底部</h2>
+  <div class="descriptor"><strong>Veo 2</strong><div class="chips"><span>动作测试</span><span>扩写提示</span><span>接触位置</span></div></div>
+  <div class="actions"><a class="play" href="https://cyberiada.github.io/PhysVidBench/assets/PhysVidBench/images/videos/veo2/1.mp4" target="_blank" rel="noopener noreferrer">看视频 MP4<span aria-hidden="true"> ↗</span></a><a class="source" href="https://cyberiada.github.io/PhysVidBench/#compareBtn" target="_blank" rel="noopener noreferrer">查看原提示词<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词全文</h3><button class="copy" type="button" hidden>复制原词</button></div><blockquote>A human hand grips the sides of a rigid, rectangular smartphone with smooth glass and metal surfaces. The hand carefully maneuvers the relatively thin but dense phone over the circular opening of an empty, transparent drinking glass made of rigid glass, which sits stably on the flat surface of a nightstand. The hand then lowers the smartphone vertically into the hollow space within the glass until the bottom edge of the phone makes contact with the inner bottom surface of the glass.</blockquote>
+    <p class="locator"><b>原文位置：</b>Compare Visually → Example Upsampled Prompt 1 → Veo-2</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>扩写时把动作拆成握住两侧、移到杯口、垂直下放，最后指定手机底边与杯底接触。透明杯壁保留了观看落点的视线。</p></section>
+  <dl class="settings"><div><dt>成片时长</dt><dd>5 秒</dd></div><div><dt>画面尺寸</dt><dd>1280 × 720</dd></div><div><dt>输入版本</dt><dd>扩写提示</dd></div></dl>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>PhysVidBench · Enes Sanli, Baris Sarper Tezcan, Erkut Erdem &amp; Aykut Erdem</dd></div>
+    <div><dt>对应依据</dt><dd>原站将 Example Upsampled Prompt 1 与 Veo-2 的 1.mp4 配对。提示词与作者公开数据集 upsampled_prompts.txt 第 2 行一致。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 · PhysVidBench 提示词数据集<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://huggingface.co/datasets/ensanli/PhysVidBench/blob/main/upsampled_prompts.txt#L2" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div></dl>
+  </details>
+</article>
+<article id="clip-omni-campfire" data-origin="official" data-type="text-to-video" data-model="Gemini Omni Flash Preview"
+    data-mode="licensed" data-medium="video" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 19</span><span>官方示例</span><span>文生视频</span>
+    <a class="permalink" href="#clip-omni-campfire" aria-label="定位到本条">#</a></header>
+  <h2>林间薄雾中的营火</h2>
+  <div class="descriptor"><strong>Gemini Omni Flash Preview</strong><div class="chips"><span>环境声</span><span>森林</span><span>氛围</span></div></div>
+  <div class="actions"><a class="play" href="https://storage.googleapis.com/generativeai-downloads/videos/omni_campfire_misty_forest.mp4" target="_blank" rel="noopener noreferrer">看视频 MP4<span aria-hidden="true"> ↗</span></a><a class="source" href="https://colab.research.google.com/github/google-gemini/cookbook/blob/63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3/quickstarts/Get_started_Omni.ipynb#scrollTo=681022dbd8e8" target="_blank" rel="noopener noreferrer">查看原提示词<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词全文</h3><button class="copy" type="button" hidden>复制原词</button></div><blockquote>A peaceful campfire glowing softly in a misty forest at dusk. No dialogue or voiceover. No text overlay on screen.</blockquote>
+    <p class="locator"><b>原文位置：</b>Get started with Gemini Omni · tip2_prompt · 681022dbd8e8</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>把对白、旁白和屏幕文字分开排除，保留营火与雾林的环境氛围。</p></section>
+  <dl class="settings"><div><dt>生成与输出</dt><dd>成片 1280×720，10 秒</dd></div><div><dt>模型 ID</dt><dd>gemini-omni-flash-preview</dd></div></dl>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>Google Gemini Cookbook · Google LLC</dd></div>
+    <div><dt>对应依据</dt><dd>原始笔记本的输入与输出可对应，公开 MP4 的 SHA-256 与该版内嵌视频一致。模型按原版配置标注。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/google-gemini/cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-google-cookbook-apache">阅读完整许可</a></dd></div></dl>
+  </details>
+</article>
+<article id="clip-omni-mirror-base" data-origin="official" data-type="text-to-video" data-model="Gemini Omni Flash Preview"
+    data-mode="licensed" data-medium="video" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 20</span><span>官方示例</span><span>文生视频</span>
+    <a class="permalink" href="#clip-omni-mirror-base" aria-label="定位到本条">#</a></header>
+  <h2>镜面触碰：先安排四个动作节拍</h2>
+  <div class="descriptor"><strong>Gemini Omni Flash Preview</strong><div class="chips"><span>时间轴</span><span>人物</span><span>多轮生成</span></div></div>
+  <div class="actions"><a class="play" href="https://storage.googleapis.com/generativeai-downloads/videos/omni_mirror_reflection_turn1.mp4" target="_blank" rel="noopener noreferrer">看视频 MP4<span aria-hidden="true"> ↗</span></a><a class="source" href="https://colab.research.google.com/github/google-gemini/cookbook/blob/63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3/quickstarts/Get_started_Omni.ipynb#scrollTo=_A4fNX85zcnx" target="_blank" rel="noopener noreferrer">查看原提示词<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词全文</h3><button class="copy" type="button" hidden>复制原词</button></div><blockquote>A person stands in front of a mirror. At 0:05, she touches the mirror then she does it again at 0:07, 0:08 and 0:09</blockquote>
+    <p class="locator"><b>原文位置：</b>Get started with Gemini Omni · tip5_turn1_prompt · _A4fNX85zcnx</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>把四次触碰写在明确的秒点上，先生成动作底片，下一轮再用触碰触发风格变化。</p></section>
+  <dl class="settings"><div><dt>生成与输出</dt><dd>成片 1280×720，10 秒</dd></div><div><dt>模型 ID</dt><dd>gemini-omni-flash-preview</dd></div></dl>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>Google Gemini Cookbook · Google LLC</dd></div>
+    <div><dt>对应依据</dt><dd>原始笔记本的输入与输出可对应，公开 MP4 的 SHA-256 与该版内嵌视频一致。模型按原版配置标注。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/google-gemini/cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-google-cookbook-apache">阅读完整许可</a></dd></div></dl>
+  </details>
+</article>
+<article id="clip-omni-mirror-edit" data-origin="official" data-type="video-edit" data-model="Gemini Omni Flash Preview"
+    data-mode="licensed" data-medium="video" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 21</span><span>官方示例</span><span>视频编辑</span>
+    <a class="permalink" href="#clip-omni-mirror-edit" aria-label="定位到本条">#</a></header>
+  <h2>镜面触碰：每碰一次就换画风</h2>
+  <div class="descriptor"><strong>Gemini Omni Flash Preview</strong><div class="chips"><span>视频编辑</span><span>风格转换</span><span>多轮生成</span></div></div>
+  <div class="actions"><a class="play" href="https://storage.googleapis.com/generativeai-downloads/videos/omni_mirror_reflection_turn2.mp4" target="_blank" rel="noopener noreferrer">看视频 MP4<span aria-hidden="true"> ↗</span></a><a class="source" href="https://colab.research.google.com/github/google-gemini/cookbook/blob/63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3/quickstarts/Get_started_Omni.ipynb#scrollTo=6w4IHNc50BCx" target="_blank" rel="noopener noreferrer">查看原提示词<span aria-hidden="true"> ↗</span></a><a class="source" href="https://storage.googleapis.com/generativeai-downloads/videos/omni_mirror_reflection_turn1.mp4" target="_blank" rel="noopener noreferrer">参考素材<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词全文</h3><button class="copy" type="button" hidden>复制原词</button></div><blockquote>The style of the video changes every time the person touches the mirror</blockquote>
+    <p class="locator"><b>原文位置：</b>Get started with Gemini Omni · tip5_turn2_prompt · 6w4IHNc50BCx</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>沿用上一段镜前动作，让触碰触发画风变化。单独提交这句编辑指令不会提供原动作。</p></section>
+  <dl class="settings"><div><dt>生成与输出</dt><dd>沿用上一轮镜前视频会话；成片 1280×720，10 秒</dd></div><div><dt>模型 ID</dt><dd>gemini-omni-flash-preview</dd></div></dl>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>Google Gemini Cookbook · Google LLC</dd></div>
+    <div><dt>对应依据</dt><dd>原始笔记本的输入与输出可对应，公开 MP4 的 SHA-256 与该版内嵌视频一致。模型按原版配置标注。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/google-gemini/cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-google-cookbook-apache">阅读完整许可</a></dd></div></dl>
+  </details>
+</article>
+<article id="clip-omni-retriever" data-origin="official" data-type="text-to-video" data-model="Gemini Omni Flash Preview"
+    data-mode="licensed" data-medium="video" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 22</span><span>官方示例</span><span>文生视频</span>
+    <a class="permalink" href="#clip-omni-retriever" aria-label="定位到本条">#</a></header>
+  <h2>金毛犬跑过夕阳下的野花丛</h2>
+  <div class="descriptor"><strong>Gemini Omni Flash Preview</strong><div class="chips"><span>动物</span><span>逆光</span><span>运动</span></div></div>
+  <div class="actions"><a class="play" href="https://storage.googleapis.com/generativeai-downloads/videos/omni_golden_retriever.mp4" target="_blank" rel="noopener noreferrer">看视频 MP4<span aria-hidden="true"> ↗</span></a><a class="source" href="https://colab.research.google.com/github/google-gemini/cookbook/blob/63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3/quickstarts/Get_started_Omni.ipynb#scrollTo=7t5VS6VV-JvF" target="_blank" rel="noopener noreferrer">查看原提示词<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词全文</h3><button class="copy" type="button" hidden>复制原词</button></div><blockquote>A golden retriever running joyfully through a field of wildflowers at sunset.</blockquote>
+    <p class="locator"><b>原文位置：</b>Get started with Gemini Omni · interaction · 7t5VS6VV-JvF</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>只给一个奔跑动作，用夕阳和野花确定光线与场景，适合练习运动主体的短提示词。</p></section>
+  <dl class="settings"><div><dt>生成与输出</dt><dd>成片 1280×720，10 秒</dd></div><div><dt>模型 ID</dt><dd>gemini-omni-flash-preview</dd></div></dl>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>Google Gemini Cookbook · Google LLC</dd></div>
+    <div><dt>对应依据</dt><dd>原始笔记本的输入与输出可对应，公开 MP4 的 SHA-256 与该版内嵌视频一致。模型按原版配置标注。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/google-gemini/cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-google-cookbook-apache">阅读完整许可</a></dd></div></dl>
+  </details>
+</article>
+<article id="clip-omni-clay" data-origin="official" data-type="text-to-video" data-model="Gemini Omni Flash Preview"
+    data-mode="licensed" data-medium="video" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 23</span><span>官方示例</span><span>文生视频</span>
+    <a class="permalink" href="#clip-omni-clay" aria-label="定位到本条">#</a></header>
+  <h2>用黏土定格表现蛋白质折叠</h2>
+  <div class="descriptor"><strong>Gemini Omni Flash Preview</strong><div class="chips"><span>定格动画</span><span>材质</span><span>科普</span></div></div>
+  <div class="actions"><a class="play" href="https://storage.googleapis.com/generativeai-downloads/videos/omni_claymation_protein.mp4" target="_blank" rel="noopener noreferrer">看视频 MP4<span aria-hidden="true"> ↗</span></a><a class="source" href="https://colab.research.google.com/github/google-gemini/cookbook/blob/63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3/quickstarts/Get_started_Omni.ipynb#scrollTo=7837e8a8cbd4" target="_blank" rel="noopener noreferrer">查看原提示词<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词全文</h3><button class="copy" type="button" hidden>复制原词</button></div><blockquote>
+    claymation explainer of protein folding, everything is made out of clay,
+    no hands, stop motion, accurate
+</blockquote>
+    <p class="locator"><b>原文位置：</b>Get started with Gemini Omni · thinking_prompt · 7837e8a8cbd4</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>将全部物体限定为黏土，明确不出现制作人员的手。适合借鉴定格质感，科学细节需另行核实。</p></section>
+  <dl class="settings"><div><dt>生成与输出</dt><dd>thinking_level = high；成片 1280×720，10 秒</dd></div><div><dt>模型 ID</dt><dd>gemini-omni-flash-preview</dd></div></dl>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>Google Gemini Cookbook · Google LLC</dd></div>
+    <div><dt>对应依据</dt><dd>原始笔记本的输入与输出可对应，公开 MP4 的 SHA-256 与该版内嵌视频一致。模型按原版配置标注。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/google-gemini/cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-google-cookbook-apache">阅读完整许可</a></dd></div></dl>
+  </details>
+</article>
+<article id="clip-sora2-fridge" data-origin="official" data-type="image-to-video" data-model="Sora 2"
+    data-mode="licensed" data-medium="animation" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 24</span><span>官方示例</span><span>图生视频</span>
+    <a class="permalink" href="#clip-sora2-fridge" aria-label="定位到本条">#</a></header>
+  <h2>荒漠冰箱里走出紫色小怪兽</h2>
+  <div class="descriptor"><strong>Sora 2</strong><div class="chips"><span>角色</span><span>出场</span><span>首帧</span></div></div>
+  <div class="actions"><a class="play" href="https://cdn.openai.com/API/docs/images/sora/sora_monster_original.gif" target="_blank" rel="noopener noreferrer">看动图 GIF<span aria-hidden="true"> ↗</span></a><a class="source" href="https://developers.openai.com/cookbook/examples/sora/sora2_prompting_guide#use-image-input-for-more-control" target="_blank" rel="noopener noreferrer">查看原提示词<span aria-hidden="true"> ↗</span></a><a class="source" href="https://cdn.openai.com/API/docs/images/sora/monster_original_720p.jpeg" target="_blank" rel="noopener noreferrer">参考素材<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词全文</h3><button class="copy" type="button" hidden>复制原词</button></div><blockquote>The fridge door opens. A cute, chubby purple monster comes out of it.</blockquote>
+    <p class="locator"><b>原文位置：</b>Use image input for more control · monster_original</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>先交代门打开，再让角色走出来。首图已经给出荒漠和冰箱，不必重写背景。</p></section>
+  <dl class="settings"><div><dt>生成与输出</dt><dd>GPT Image 首图；官方 GIF 演示，未披露具体模型子版本</dd></div><div><dt>动图时长</dt><dd>8 秒</dd></div></dl>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>OpenAI Cookbook · OpenAI</dd></div>
+    <div><dt>对应依据</dt><dd>官方指南在同一表格行列出输入图、提示词和生成动图。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/openai/openai-cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>34c5048a2a5bdcb7e169254b7e23ec7f12e134ec</dd></div><div><dt>版权声明</dt><dd><a href="#notice-openai-cookbook-mit">阅读完整许可</a></dd></div></dl>
+  </details>
+</article>
+<article id="clip-sora2-orange" data-origin="official" data-type="video-edit" data-model="Sora 2"
+    data-mode="licensed" data-medium="animation" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 25</span><span>官方示例</span><span>视频编辑</span>
+    <a class="permalink" href="#clip-sora2-orange" aria-label="定位到本条">#</a></header>
+  <h2>同一段冰箱视频：只要求换颜色</h2>
+  <div class="descriptor"><strong>Sora 2</strong><div class="chips"><span>角色</span><span>改色</span><span>视频编辑</span></div></div>
+  <div class="actions"><a class="play" href="https://cdn.openai.com/API/docs/images/sora/sora_monster_orange.gif" target="_blank" rel="noopener noreferrer">看动图 GIF<span aria-hidden="true"> ↗</span></a><a class="source" href="https://developers.openai.com/cookbook/examples/sora/sora2_prompting_guide#iterate-with-video-edits" target="_blank" rel="noopener noreferrer">查看原提示词<span aria-hidden="true"> ↗</span></a><a class="source" href="https://cdn.openai.com/API/docs/images/sora/sora_monster_original.gif" target="_blank" rel="noopener noreferrer">参考素材<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词全文</h3><button class="copy" type="button" hidden>复制原词</button></div><blockquote>Change the color of the monster to orange</blockquote>
+    <p class="locator"><b>原文位置：</b>Iterate with video edits · monster_orange</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>以紫色怪兽原片为输入，只提出改色要求；对看两段还能发现门和角色的位置也有变化。</p></section>
+  <dl class="settings"><div><dt>生成与输出</dt><dd>原片编辑；官方 GIF 演示，未披露具体模型子版本</dd></div><div><dt>动图时长</dt><dd>8 秒</dd></div></dl>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>OpenAI Cookbook · OpenAI</dd></div>
+    <div><dt>对应依据</dt><dd>官方指南在同一表格行列出原片、编辑指令和修改后动图。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/openai/openai-cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>34c5048a2a5bdcb7e169254b7e23ec7f12e134ec</dd></div><div><dt>版权声明</dt><dd><a href="#notice-openai-cookbook-mit">阅读完整许可</a></dd></div></dl>
+  </details>
+</article>
+<article id="clip-sora2-second" data-origin="official" data-type="video-edit" data-model="Sora 2"
+    data-mode="licensed" data-medium="animation" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 26</span><span>官方示例</span><span>视频编辑</span>
+    <a class="permalink" href="#clip-sora2-second" aria-label="定位到本条">#</a></header>
+  <h2>同一段冰箱视频：让第二只怪兽跟上</h2>
+  <div class="descriptor"><strong>Sora 2</strong><div class="chips"><span>角色</span><span>出场</span><span>视频编辑</span></div></div>
+  <div class="actions"><a class="play" href="https://cdn.openai.com/API/docs/images/sora/sora_monster_2monsters.gif" target="_blank" rel="noopener noreferrer">看动图 GIF<span aria-hidden="true"> ↗</span></a><a class="source" href="https://developers.openai.com/cookbook/examples/sora/sora2_prompting_guide#iterate-with-video-edits" target="_blank" rel="noopener noreferrer">查看原提示词<span aria-hidden="true"> ↗</span></a><a class="source" href="https://cdn.openai.com/API/docs/images/sora/sora_monster_original.gif" target="_blank" rel="noopener noreferrer">参考素材<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词全文</h3><button class="copy" type="button" hidden>复制原词</button></div><blockquote>A second monster comes out right after</blockquote>
+    <p class="locator"><b>原文位置：</b>Iterate with video edits · monster_2monsters</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>从原始紫色怪兽片段另开一条编辑分支，用紧随其后的时间关系控制第二次出场。</p></section>
+  <dl class="settings"><div><dt>生成与输出</dt><dd>原片编辑；官方 GIF 演示，未披露具体模型子版本</dd></div><div><dt>动图时长</dt><dd>8 秒</dd></div></dl>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>OpenAI Cookbook · OpenAI</dd></div>
+    <div><dt>对应依据</dt><dd>官方指南在同一表格行列出原片、编辑指令和修改后动图。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/openai/openai-cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>34c5048a2a5bdcb7e169254b7e23ec7f12e134ec</dd></div><div><dt>版权声明</dt><dd><a href="#notice-openai-cookbook-mit">阅读完整许可</a></dd></div></dl>
+  </details>
+</article>
+<article id="clip-sora2-skyline" data-origin="official" data-type="image-to-video" data-model="Sora 2"
+    data-mode="licensed" data-medium="animation" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 27</span><span>官方示例</span><span>图生视频</span>
+    <a class="permalink" href="#clip-sora2-skyline" aria-label="定位到本条">#</a></header>
+  <h2>天际线前转身、微笑、走出画面</h2>
+  <div class="descriptor"><strong>Sora 2</strong><div class="chips"><span>人物</span><span>首帧</span><span>退场</span></div></div>
+  <div class="actions"><a class="play" href="https://cdn.openai.com/API/docs/images/sora/sora_woman_skyline_video.gif" target="_blank" rel="noopener noreferrer">看动图 GIF<span aria-hidden="true"> ↗</span></a><a class="source" href="https://developers.openai.com/cookbook/examples/sora/sora2_prompting_guide#use-image-input-for-more-control" target="_blank" rel="noopener noreferrer">查看原提示词<span aria-hidden="true"> ↗</span></a><a class="source" href="https://cdn.openai.com/API/docs/images/sora/woman_skyline_original_720p.jpeg" target="_blank" rel="noopener noreferrer">参考素材<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词全文</h3><button class="copy" type="button" hidden>复制原词</button></div><blockquote>She turns around and smiles, then slowly walks out of the frame.</blockquote>
+    <p class="locator"><b>原文位置：</b>Use image input for more control · woman_skyline_video</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>将转身、表情和退场排成一条动作线，只在退场时指明速度。</p></section>
+  <dl class="settings"><div><dt>生成与输出</dt><dd>GPT Image 首图；官方 GIF 演示，未披露具体模型子版本</dd></div><div><dt>动图时长</dt><dd>8 秒</dd></div></dl>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>OpenAI Cookbook · OpenAI</dd></div>
+    <div><dt>对应依据</dt><dd>官方指南在同一表格行列出输入图、提示词和生成动图。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/openai/openai-cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>34c5048a2a5bdcb7e169254b7e23ec7f12e134ec</dd></div><div><dt>版权声明</dt><dd><a href="#notice-openai-cookbook-mit">阅读完整许可</a></dd></div></dl>
+  </details>
+</article>
+<article id="clip-zeufield-porcelain-pit-crew" data-origin="community" data-type="text-to-video" data-model="Seedance 2.0 Fast"
+    data-mode="source-only" data-medium="video" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 28</span><span>社区作品</span><span>文生视频</span>
+    <a class="permalink" href="#clip-zeufield-porcelain-pit-crew" aria-label="定位到本条">#</a></header>
+  <h2>瓷偶给黄铜蜗牛上发条</h2>
+  <div class="descriptor"><strong>Seedance 2.0 Fast</strong><div class="chips"><span>定格风格</span><span>微缩景观</span><span>横移镜头</span><span>原生音频</span></div></div>
+  <div class="actions"><a class="play" href="https://previews.zeufield.com/v1/cb0af67b015cad5ca3ad/previews/collection-porcelain-pit-crew.mp4" target="_blank" rel="noopener noreferrer">看视频 MP4<span aria-hidden="true"> ↗</span></a><a class="source" href="https://zeufield.com/showcase/collection-porcelain-pit-crew" target="_blank" rel="noopener noreferrer">查看原提示词<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词见来源</h3></div>
+    <p class="locator"><b>原文位置：</b>播放器下方 → The prompt behind the scene</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>镜头贴着工作台横移，把拧钥匙的动作和蜗牛触角的反应放进同一个镜头。近处的棘轮声和远处的窗外雨声分开写，给微缩场景添一层纵深。</p></section>
+  <dl class="settings"><div><dt>生成设定</dt><dd>5 秒 · 16:9 · 720p</dd></div><div><dt>成片时长</dt><dd>5.09 秒（含音轨）</dd></div><div><dt>画面尺寸</dt><dd>1280 × 720</dd></div><div><dt>音频</dt><dd>原生音频（来源标注），AAC 双声道</dd></div><div><dt>公开输入</dt><dd>文字提示，未另列参考素材</dd></div></dl>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>Zeufield · The midnight pit crew · Zeufield</dd></div>
+    <div><dt>对应依据</dt><dd>Zeufield 原创作品页给出完整提示词和生成参数。播放器标注的模型与同名提示词模板的模型一致，视频取自该播放器。</dd></div></dl>
+  </details>
+</article>
+<article id="clip-zeufield-ribbon-town" data-origin="community" data-type="text-to-video" data-model="Seedance 2.0 Fast"
+    data-mode="source-only" data-medium="video" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 29</span><span>社区作品</span><span>文生视频</span>
+    <a class="permalink" href="#clip-zeufield-ribbon-town" aria-label="定位到本条">#</a></header>
+  <h2>丝带小镇的单车快递</h2>
+  <div class="descriptor"><strong>Seedance 2.0 Fast</strong><div class="chips"><span>三维动画</span><span>跟拍</span><span>一镜到底</span><span>原生音频</span></div></div>
+  <div class="actions"><a class="play" href="https://previews.zeufield.com/v1/a446d0a3b4848b2d58de/previews/collection-ribbon-town.mp4" target="_blank" rel="noopener noreferrer">看视频 MP4<span aria-hidden="true"> ↗</span></a><a class="source" href="https://zeufield.com/showcase/collection-ribbon-town" target="_blank" rel="noopener noreferrer">查看原提示词<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词见来源</h3></div>
+    <p class="locator"><b>原文位置：</b>播放器下方 → The prompt behind the scene</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>让缎带既铺成道路又围成门框。低机位跟着单车转弯，把镜头终点定在拱门前，五秒内就能看清送件人的路线和目的地。</p></section>
+  <dl class="settings"><div><dt>生成设定</dt><dd>5 秒 · 16:9 · 720p</dd></div><div><dt>成片时长</dt><dd>5.09 秒（含音轨）</dd></div><div><dt>画面尺寸</dt><dd>1280 × 720</dd></div><div><dt>音频</dt><dd>原生音频（来源标注），AAC 双声道</dd></div><div><dt>公开输入</dt><dd>文字提示，未另列参考素材</dd></div></dl>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>Zeufield · Ribbon town delivery · Zeufield</dd></div>
+    <div><dt>对应依据</dt><dd>Zeufield 原创作品页给出完整提示词和生成参数。播放器标注的模型与同名提示词模板的模型一致，视频取自该播放器。</dd></div></dl>
+  </details>
+</article>
+      <nav class="step" aria-label="切换作品" hidden><button class="back" id="back" type="button">返回目录</button><button id="prev" type="button">← 上一条</button><button id="next" type="button">下一条 →</button></nav>
+    </div>
+  </div>
+  <section class="empty" hidden><p>没有符合条件的作品。</p><button id="show-all" type="button">查看全部</button></section>
+</main>
+<section aria-label="来源许可"><details class="notice" id="notice-google-cookbook-apache"><summary>Google Gemini Cookbook · Apache 2.0</summary><pre>Copyright 2026 Google LLC.
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      &quot;License&quot; shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      &quot;Licensor&quot; shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      &quot;Legal Entity&quot; shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      &quot;control&quot; means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      &quot;You&quot; (or &quot;Your&quot;) shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      &quot;Source&quot; form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      &quot;Object&quot; form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      &quot;Work&quot; shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      &quot;Derivative Works&quot; shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      &quot;Contribution&quot; shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, &quot;submitted&quot;
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as &quot;Not a Contribution.&quot;
+
+      &quot;Contributor&quot; shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a &quot;NOTICE&quot; text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an &quot;AS IS&quot; BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets &quot;[]&quot;
+      replaced with your own identifying information. (Don&#x27;t include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same &quot;printed page&quot; as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an &quot;AS IS&quot; BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.</pre></details><details class="notice" id="notice-openai-cookbook-mit"><summary>OpenAI Cookbook · MIT</summary><pre>MIT License
+
+Copyright (c) 2025 OpenAI
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details><details class="notice" id="notice-rapidata-apache"><summary>Rapidata · Text-to-Video Human Preferences · Apache-2.0</summary><pre>Source: Rapidata, Text-to-Video Human Preferences. Prompts reproduced without modification. Video files are linked at the source, not redistributed.
+
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      &quot;License&quot; shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      &quot;Licensor&quot; shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      &quot;Legal Entity&quot; shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      &quot;control&quot; means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      &quot;You&quot; (or &quot;Your&quot;) shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      &quot;Source&quot; form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      &quot;Object&quot; form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      &quot;Work&quot; shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      &quot;Derivative Works&quot; shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      &quot;Contribution&quot; shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, &quot;submitted&quot;
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as &quot;Not a Contribution.&quot;
+
+      &quot;Contributor&quot; shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a &quot;NOTICE&quot; text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an &quot;AS IS&quot; BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets &quot;[]&quot;
+      replaced with your own identifying information. (Don&#x27;t include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same &quot;printed page&quot; as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an &quot;AS IS&quot; BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+</pre></details></section>
+<footer class="footer"><p>视频在原站打开。完整提示词以来源页为准，写法拆解为本站整理。</p><a href="../../dashboard/index.html">返回工作台</a></footer>
+</div>
+<script>
+(() => {
+  'use strict';
+  const one = s => document.querySelector(s);
+  const many = s => Array.from(document.querySelectorAll(s));
+  const norm = s => s.normalize('NFKC').toLowerCase();
+  const desk = one('#desk'), q = one('#q'), filters = many('[data-filter]');
+  const mobile = matchMedia('(max-width:820px)');
+  const rows = many('.item').map(a => {
+    const article = document.getElementById(a.hash.slice(1));
+    return {a, article, search:norm(article.textContent), hash:a.hash};
+  });
+  let active, results = rows;
+  const labelTheme = () => {
+    const light = document.documentElement.dataset.color === 'light';
+    one('#theme').textContent = light ? '深色' : '浅色';
+    one('#theme').setAttribute('aria-label', light ? '切换为深色' : '切换为浅色');
+  };
+  one('#theme').onclick = () => {
+    const root = document.documentElement;
+    root.dataset.color = root.dataset.color === 'light' ? 'dark' : 'light';
+    labelTheme();
+  };
+  labelTheme();
+  const move = (row, inspect, scroll = false) => {
+    active = row;
+    rows.forEach(r => {
+      r.article.hidden = r !== row;
+      if (r === row) r.a.setAttribute('aria-current','true'); else r.a.removeAttribute('aria-current');
+    });
+    const pos = results.indexOf(row);
+    one('#prev').disabled = pos <= 0;
+    one('#next').disabled = pos < 0 || pos >= results.length - 1;
+    desk.toggleAttribute('data-inspecting', inspect);
+    if (!row || !scroll) return;
+    if (mobile.matches) {
+      const node = inspect ? row.article : row.a;
+      node.focus({preventScroll:true});
+      (inspect ? one('#stage') : row.a).scrollIntoView({block: inspect ? 'start' : 'nearest'});
+    } else {
+      const box = row.article.getBoundingClientRect();
+      if (box.top < 0) row.article.scrollIntoView({block:'start'});
+      const list = one('.entries'), offset = row.a.getBoundingClientRect().top - list.getBoundingClientRect().top;
+      if (offset < 0 || offset + row.a.offsetHeight > list.clientHeight) list.scrollTop += offset;
+    }
+  };
+  const update = (row, inspect) => {
+    const hash = row && inspect ? row.hash : '';
+    if (location.hash !== hash) {
+      try { history.pushState(null, '', hash || location.href.split('#')[0]); }
+      catch { location.hash = hash; }
+    }
+    move(row, inspect, true);
+  };
+  function apply() {
+    const terms = norm(q.value).trim().split(/\s+/).filter(Boolean);
+    results = rows.filter(r => {
+      const ok = filters.every(f => !f.value || f.value === r.article.dataset[f.dataset.filter])
+        && terms.every(t => r.search.includes(t));
+      r.a.hidden = !ok;
+      return ok;
+    });
+    desk.hidden = !results.length;
+    one('.empty').hidden = !!results.length;
+    one('#count').textContent = results.length + ' / ' + rows.length + ' 条';
+    if (location.hash) {
+      try {history.replaceState(null,'',location.href.split('#')[0]);} catch {location.hash='';}
+    }
+    move(results[0], false);
+  }
+  function clear() {
+    filters.forEach(f => {f.value='';});
+    q.value='';
+    apply();
+  }
+  function restore() {
+    const notice = many('.notice').find(el => '#' + el.id === location.hash);
+    if (notice) {notice.open = true; notice.scrollIntoView({block:'start'}); return;}
+    const row = rows.find(r => r.hash === location.hash);
+    if (row && !results.includes(row)) {
+      filters.forEach(f => {f.value='';});
+      q.value='';
+      rows.forEach(r => {r.a.hidden=false;});
+      results = rows;
+      one('#count').textContent = results.length + ' / ' + rows.length + ' 条';
+      desk.hidden = false;
+      one('.empty').hidden = true;
+    }
+    move(row || results[0], !!row, !!row);
+  }
+  rows.forEach(row => {
+    row.a.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      update(row,true);
+    });
+    const copy = row.article.querySelector('.copy');
+    if (copy) {
+      copy.hidden = false;
+      copy.onclick = async () => {
+        const block = row.article.querySelector('blockquote');
+        try {
+          await navigator.clipboard.writeText(block.textContent);
+          copy.textContent = '已复制';
+        } catch {
+          const range = document.createRange(), selection = getSelection();
+          range.selectNodeContents(block);
+          selection.removeAllRanges(); selection.addRange(range);
+          copy.textContent = '已选中，请手动复制';
+        }
+        setTimeout(() => {copy.textContent='复制原词';}, 2600);
+      };
+    }
+  });
+  one('#reset').onclick = one('#show-all').onclick = () => {clear(); q.focus();};
+  one('#prev').onclick = () => update(results[results.indexOf(active)-1],true);
+  one('#next').onclick = () => update(results[results.indexOf(active)+1],true);
+  one('#back').onclick = () => update(active,false);
+  q.oninput = apply;
+  filters.forEach(f => f.onchange = apply);
+  window.addEventListener('hashchange', restore);
+  window.addEventListener('pageshow', e => {if (!e.persisted && !location.hash) apply();});
+  document.documentElement.classList.add('ready');
+  one('#filters').hidden = one('#theme').hidden = one('.step').hidden = false;
+  restore();
+})();
+</script>
+</body>
+</html>

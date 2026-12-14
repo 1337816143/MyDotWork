@@ -3,6 +3,28 @@
   "scope": "仅明确公开或明确授权公开元数据的成果；不自动扫描对话、Library或本机目录。",
   "artifacts": [
     {
+      "id": "ai-video-library",
+      "title": "AI 视频提示词库",
+      "type": "report",
+      "task": "project-4",
+      "url": "../research/ai-video/index.html",
+      "updatedAt": "2026-12-14",
+      "summary": "按模型、输入方式和来源筛选作品。查看对应视频、原提示词和镜头写法。",
+      "access": "public",
+      "metadataApproved": true
+    },
+    {
+      "id": "ai-video-catalog",
+      "title": "AI 视频提示词库 · 作品与来源数据",
+      "type": "dataset",
+      "task": "project-4",
+      "url": "../research/ai-video/catalog.json",
+      "updatedAt": "2026-12-14",
+      "summary": "逐条列出模型、提示词位置、媒体链接、输入条件、核查日期及转载许可。",
+      "access": "public",
+      "metadataApproved": true
+    },
+    {
       "id": "antigravity-science-20261208",
       "title": "GPT 会员上下游 · Google Antigravity 科研专项",
       "type": "report",

@@ -4,6 +4,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLICATIONS = (
+    ('research/ai-video/index.html', 'e7f359d1cc73c540f10be8d107378c3b44b0f1e27dea393824b009ea23a03dd6'),
+    ('research/ai-video/catalog.json', 'd297f453cbbf33affce98dbe402086a26eb81fb004e506a87ab2fbf6ae60aa4d'),
     ('research/unlimited-token/2026-12-13.json', 'e2397107f0122d5b57aa05de6ffa9225720dd8b9b27b6e8e122684c77b924435'),
     ('research/unlimited-token/2026-12-12-archive.html', '317cacba0cd499a5a64bad894ca082a7a7bd534633f408abd22a91e5648eb7e2'),
     ('research/2026-12-08/antigravity-science.html', '2b11f1e26bc3d898ce750099c9995d96185f417cb208ca66e432b9bca23b1eec'),

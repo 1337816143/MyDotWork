@@ -52,3 +52,6 @@ validate_creator()
 
 from validate_vpn import validate_vpn
 validate_vpn()
+
+from validate_video_library import validate_video_library
+validate_video_library()
