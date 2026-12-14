@@ -9,7 +9,7 @@
       "task": "project-4",
       "url": "../research/ai-video/index.html",
       "updatedAt": "2026-12-15",
-      "summary": "按模型、输入方式和来源筛选作品。查看对应视频、原提示词和镜头写法。",
+      "summary": "按 GPT、Claude、制作方式、视频模型和来源筛选。查看对应成片、原词位置和镜头写法。",
       "access": "public",
       "metadataApproved": true
     },
@@ -20,7 +20,7 @@
       "task": "project-4",
       "url": "../research/ai-video/catalog.json",
       "updatedAt": "2026-12-15",
-      "summary": "逐条列出模型、提示词位置、媒体链接、输入条件、核查日期及转载许可。",
+      "summary": "逐条记录助手与实际生成或渲染工具、原词位置、媒体链接、输入条件、核查日期及许可。",
       "access": "public",
       "metadataApproved": true
     },

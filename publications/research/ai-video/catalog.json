@@ -3505,6 +3505,139 @@
       "technique": "分别指定人物和产品参考图。先拍受噪声干扰的表情，再安排手指轻触耳罩、灯环亮起和表情放松。",
       "verification": "GPT-6 Astra 的镜头词与 H3 实际调用逐字一致。逐秒抽帧可见手指触及耳罩、灯环亮起，随后人物闭眼。第 3 镜接在两段 8 秒镜头后。成片另行混音；两张参考图的生成词已公开，该次运行目录未单列图片文件。",
       "mediaSha256": "be6bb0a146e33ab955ba54e8de44eb20822cee9744e0fafba34ff2d211f7445b"
+    },
+    {
+      "id": "chatgpt-astra-two-taps",
+      "title": "Two Taps：农场机器人的两下轻敲",
+      "type": "code-render",
+      "origin": "official",
+      "sourceName": "OpenAI Showcase",
+      "author": "Chad Nelson / OpenAI",
+      "sourceUrl": "https://developers.openai.com/showcase/two-taps",
+      "videoUrl": "https://cdn.openai.com/devhub/showcase/two-taps/film-16b75469e414.webm",
+      "mediaKind": "video",
+      "mediaSha256": "16b75469e414234c8baf8e7aaa459dc73217f45b87d80c0a7840de185aa42e26",
+      "locator": "How it was built：第 2 步看角色设计词，第 3 步看故事与分镜词，第 5 步看动画制作词。第 1 步播放正片，00:44 左右看远景停留，01:17 起看重逢。",
+      "checkedAt": "2026-12-15",
+      "tags": [
+        "无对白叙事",
+        "角色设计",
+        "分镜",
+        "镜头停留"
+      ],
+      "settings": {
+        "成片": "90 秒，1232 × 560，24 fps，含音轨",
+        "参考素材": "角色草图与分镜稿",
+        "公开原词": "角色设计、故事与动画制作 3 条",
+        "视频文件更新": "2026-12-10（UTC）"
+      },
+      "technique": "先让两个机器人用同一个动作打招呼，再拍其中一个等不到回应时的停顿。重逢时重复这个动作，不用对白交代两人的关系。",
+      "promptMode": "source-only",
+      "verification": "官网署名 Chad Nelson，列出 GPT-6.3 Astra、ChatGPT 和 Blender。片中两台机器人一起在田里工作，分别后又在谷仓重逢。页面顶部的起始词用于设计角色，制作动画用的是第 5 步的提示词。 Blender 的公开说明只涉及镜头和动作预演，未注明最终渲染器。",
+      "assistant": "ChatGPT",
+      "assistantModel": "GPT-6.3 Astra",
+      "renderer": "Blender（镜头和动作预演）"
+    },
+    {
+      "id": "gpt4motion-basketball-blender",
+      "title": "GPT4Motion：篮球落地后的连续反弹",
+      "type": "code-render",
+      "origin": "benchmark",
+      "sourceName": "GPT4Motion · GitHub",
+      "author": "Jiaxi Lv 等",
+      "sourceRevision": "cc1cb455b952075a5b5c38a32bcb3b756bc2ffbf",
+      "sourceUrl": "https://github.com/jiaxilv/GPT4Motion/blob/cc1cb455b952075a5b5c38a32bcb3b756bc2ffbf/PhysicsGeneration/prompt_for_GPT4.txt#L229",
+      "datasetUrl": "https://github.com/jiaxilv/GPT4Motion/blob/cc1cb455b952075a5b5c38a32bcb3b756bc2ffbf/VideoGeneration/config/basketball.yaml",
+      "videoUrl": "https://github.com/jiaxilv/GPT4Motion/assets/67190845/cb0b2b9d-b2ec-44b1-a6cd-4076bfaede8d",
+      "mediaKind": "video",
+      "mediaSha256": "4f7685d8f29bf0320281e29ffcea4f0c2bcf58470530d3d2e94a283400d467f7",
+      "locator": "第 229 行是场景要求，前文给出可调用的物理函数及约束。仓库 README 的 Video Generation 末尾是对应成片。 公开位置是给 GPT-4 的场景要求，不是逐帧图像模型的输入词。",
+      "checkedAt": "2026-12-15",
+      "tags": [
+        "物理模拟",
+        "刚体碰撞",
+        "运动轨迹",
+        "代码渲染"
+      ],
+      "settings": {
+        "成片": "4.21 秒，1920 × 1088，24 fps，无音轨",
+        "示例配置": "种子 2023，SDXL Base 1.0，深度与边缘双重约束",
+        "仓库版本日期": "2024-06-21（UTC）",
+        "场景引导系数": "8.5，深度和边缘控制系数均为 1.0"
+      },
+      "technique": "先规定物体、初始动作和场景，让 Blender 模拟篮球落地反弹。把每一帧的深度图和边缘图交给 ControlNet，约束扩散模型画出篮球的位置和轮廓。",
+      "promptMode": "source-only",
+      "verification": "作者的提示模板与篮球示例配置都指定了篮球场；README 的 Video Generation 结尾给出对应成片。篮球先后在约 1.0、2.5、3.8 秒触地，两次完整反弹的高度逐次降低。",
+      "assistant": "GPT-4",
+      "assistantModel": "GPT-4",
+      "renderer": "Python + Blender 物理模拟，ControlNet + Stable Diffusion XL 逐帧生成"
+    },
+    {
+      "id": "claude-fable52-dan-kieft-taxi-app",
+      "title": "雪山出租车广告：把手机和订车界面加进原镜头",
+      "type": "video-to-video",
+      "origin": "community",
+      "sourceName": "Dan Kieft 原始制作记录",
+      "author": "Dan Kieft · DK Media BV",
+      "sourceUrl": "https://realism-site.vercel.app/index.html#scene-4-phone-animation",
+      "inputUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gp2FcPmxJHf1Z3azzdt5HQNNZs/hf_20261023_154406_d6884ff7-59bf-44d3-acd0-aa17665e823e.mp4",
+      "videoUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gp2FcPmxJHf1Z3azzdt5HQNNZs/hf_20261023_182344_e9430b81-c046-47c8-a1b5-9ed9373da9e5.mp4",
+      "mediaKind": "video",
+      "mediaSha256": "efa6286f76a4a9e5e807bba2493411b8ed144193e446a8df90db11fc40cb25cc",
+      "model": "Seedance 2.5",
+      "assistant": "Claude",
+      "assistantModel": "Claude Fable 5.2",
+      "assistantRole": "prompt-author",
+      "locator": "Scene 4: packshot + phone → Phone animation → The prompt I got back → Result（非 Batch 1–3）",
+      "publishedAt": "2026-11-12",
+      "checkedAt": "2026-12-15",
+      "settings": {
+        "生成平台": "Higgsfield · Cinema Studio",
+        "输入": "4 秒出租车底片作为视频参考，出租车标志作为图像参考",
+        "原片规格": "1920×1080，24 fps，97 帧；媒体时长 4.05 秒；HEVC，有些浏览器可能只播放音频"
+      },
+      "tags": [
+        "产品广告",
+        "视频编辑",
+        "参考素材",
+        "时间轴"
+      ],
+      "technique": "先用固定机位把车和人物放在画面左侧，预留右侧；再用视频到视频把手机、路线和文案按顺序加入，给观众留出阅读时间。",
+      "promptMode": "source-only",
+      "verification": "原作者分别公开了给 Claude 的要求、Claude 返回并用于 Seedance 的生成词，以及选中的成片。解码原片可见起始右侧留空，1.25 秒手机已入画，2.33 秒标题开始出现，3.58 秒手机、路线与完整标题同屏。实片标题分两行，手机阴影向画面右侧，与原词所要求的一行及左向有出入。发布日期按作者教程公开日期。"
+    },
+    {
+      "id": "claude-opus55-apimodels-key-motion",
+      "title": "API 产品动效：多把密钥合成一把",
+      "type": "code-render",
+      "origin": "community",
+      "sourceName": "APIMODELS 原始运行记录",
+      "author": "apimodels.app",
+      "sourceUrl": "https://github.com/apimodels/claude-opus-5-5-video-prompts/blob/a2c97fa7a0e12c48094c2ed584052f97a4548b9b/our-run/prompt.md",
+      "sourceRevision": "a2c97fa7a0e12c48094c2ed584052f97a4548b9b",
+      "videoUrl": "https://apimodels.app/models/claude-opus-5-5/motion-promo.mp4",
+      "mediaKind": "video",
+      "mediaSha256": "7944ed7eedaa40ade3f00b62384fa2f62b5562ce2b8acbdaf5a3b3f447406fca",
+      "assistant": "Claude",
+      "assistantModel": "Claude Opus 5.5",
+      "renderer": "HTML Canvas · 无头 Chrome · FFmpeg",
+      "locator": "原仓库 our-run/prompt.md；制作者模型页 Files from this run → The 12-second MP4",
+      "publishedAt": "2026-10-07",
+      "checkedAt": "2026-12-15",
+      "settings": {
+        "原始运行": "2026-09-30；模型 ID claude-opus-5-5",
+        "成片": "H.264 · 1280×720 · 30 fps · 360 帧 · 12 秒 · 无音轨",
+        "动画时序": "按 120 BPM 划分动作节拍；由绝对时间独立计算每帧"
+      },
+      "tags": [
+        "产品讲解",
+        "代码动效",
+        "节拍",
+        "可复现"
+      ],
+      "technique": "用四段画面表现问题、合并密钥、连接产品与收尾；指定单文件画布按时间计算画面，便于逐帧导出和复核。",
+      "promptMode": "source-only",
+      "verification": "制作者明确公开了发出的原始任务、模型返回的 HTML 与渲染脚本。核对同一制作页的 MP4：2.30 秒散落标签，3.50 秒合成一把发光钥匙，7.20 秒连接模型卡片，11.30 秒显示结束标题。120 BPM 用来排画面，没有实际配乐。日期为原词和代码首次 GitHub 提交。"
     }
   ],
   "notices": {
