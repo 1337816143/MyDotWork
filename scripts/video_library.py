@@ -145,7 +145,10 @@ def render_pair(row, number, related):
     if settings:
         settings = '<dl class="settings">' + settings + '</dl>'
     source = link(row['sourceUrl'], '查看原提示词', 'source')
-    play_label = '打开视频页' if row['mediaKind'] == 'page' else '看' + MEDIA[row['mediaKind']] + ' ' + media_label(row)
+    medium, format_label = MEDIA[row['mediaKind']], media_label(row)
+    play_label = '打开视频页' if row['mediaKind'] == 'page' else '看' + medium
+    if medium != format_label:
+        play_label += ' ' + format_label
     play = link(row['videoUrl'], play_label, 'play')
     reference = link(row['inputUrl'], '参考素材', 'source') if 'inputUrl' in row else ''
     copy = '<button class="copy" type="button" hidden>复制原词</button>' if row['promptMode'] == 'licensed' else ''

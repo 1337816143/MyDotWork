@@ -2695,6 +2695,370 @@
       "mediaKind": "video",
       "mediaSha256": "65210db1ada883f5a50eee5f808acb93963b4648df6f403475782cb3ee910466",
       "author": "Google LLC"
+    },
+    {
+      "id": "runway-gen45-lakeside-pan",
+      "title": "湖湾横摇",
+      "model": "Runway Gen-4.5",
+      "type": "text-to-video",
+      "origin": "official",
+      "sourceName": "Runway Help Center · Camera Terms, Prompts, & Examples",
+      "author": "Runway AI, Inc.",
+      "sourceUrl": "https://help.runwayml.com/hc/en-us/articles/47313504791059-Camera-Terms-Prompts-Examples#toc-heading-3",
+      "videoUrl": "https://help.runwayml.com/hc/article_attachments/47313504738835",
+      "mediaKind": "animation",
+      "locator": "Camera movements → Pan 行 → Prompt example 和 Output",
+      "checkedAt": "2026-12-14",
+      "tags": [
+        "横摇",
+        "风景",
+        "定点机位"
+      ],
+      "settings": {
+        "输入": "文字；本例无参考图",
+        "原站展示": "GIF 动图"
+      },
+      "technique": "镜头固定在同一位置，先交代从哪边转向哪边，再把岸边小船设成横摇的落点。",
+      "promptMode": "source-only",
+      "verification": "官网将原词与成片列在 Pan 同一行，并明确这组为 Gen-4.5 文生视频。独立打开了原站动图链接，看到画面扫过湖面和划艇。",
+      "mediaSha256": "1b5952cbe5d87c90f0cce7a17cd453b5a917e75caedb077ac1dcd6f114680c0f"
+    },
+    {
+      "id": "runway-gen45-field-truck",
+      "title": "花田侧移跟拍",
+      "model": "Runway Gen-4.5",
+      "type": "text-to-video",
+      "origin": "official",
+      "sourceName": "Runway Help Center · Camera Terms, Prompts, & Examples",
+      "author": "Runway AI, Inc.",
+      "sourceUrl": "https://help.runwayml.com/hc/en-us/articles/47313504791059-Camera-Terms-Prompts-Examples#toc-heading-3",
+      "videoUrl": "https://help.runwayml.com/hc/article_attachments/47313515618323",
+      "mediaKind": "animation",
+      "locator": "Camera movements → Truck 行 → Prompt example 和 Output",
+      "checkedAt": "2026-12-14",
+      "tags": [
+        "侧移",
+        "跟拍",
+        "场景变化"
+      ],
+      "settings": {
+        "输入": "文字；本例无参考图",
+        "原站展示": "GIF 动图"
+      },
+      "technique": "写清镜头和人物一同向右移动，再指定背景从花田连续过渡到山顶。",
+      "promptMode": "source-only",
+      "verification": "官网将原词与成片列在 Truck 同一行，并明确这组为 Gen-4.5 文生视频。输出标签注明 Gen-4_5，浏览器在原页解码并看到花田人物画面。",
+      "mediaSha256": "f35723925fa35944f689d3bb3fcf26b30e419698afe2bc663747e011f3d5dfe8"
+    },
+    {
+      "id": "runway-gen45-lunar-tracking",
+      "title": "月面滑板跟拍",
+      "model": "Runway Gen-4.5",
+      "type": "text-to-video",
+      "origin": "official",
+      "sourceName": "Runway Help Center · Camera Terms, Prompts, & Examples",
+      "author": "Runway AI, Inc.",
+      "sourceUrl": "https://help.runwayml.com/hc/en-us/articles/47313504791059-Camera-Terms-Prompts-Examples#toc-heading-3",
+      "videoUrl": "https://help.runwayml.com/hc/article_attachments/47313504752019",
+      "mediaKind": "animation",
+      "locator": "Camera movements → Tracking 行 → Prompt example 和 Output",
+      "checkedAt": "2026-12-14",
+      "tags": [
+        "跟拍",
+        "低机位",
+        "黑白"
+      ],
+      "settings": {
+        "输入": "文字；本例无参考图",
+        "原站展示": "GIF 动图"
+      },
+      "technique": "低机位保持跟拍，利用滑板、扬尘和人物影子表现速度；黑白风格在镜头说明后单独指定。",
+      "promptMode": "source-only",
+      "verification": "官网将原词与月面滑板动图列在 Tracking 同一行。输出标签注明 Gen-4_5，浏览器在原页看到滑板者运动。Runway 文生视频指南重复展示同一输出，仅收录一次。",
+      "mediaSha256": "ef9cda9a64b071e8e4f743634d889314e51c2e35c083374cd6edda99163ce4c8"
+    },
+    {
+      "id": "runway-gen45-office-crane",
+      "title": "降臂进入昏暗办公室",
+      "model": "Runway Gen-4.5",
+      "type": "text-to-video",
+      "origin": "official",
+      "sourceName": "Runway Help Center · Camera Terms, Prompts, & Examples",
+      "author": "Runway AI, Inc.",
+      "sourceUrl": "https://help.runwayml.com/hc/en-us/articles/47313504791059-Camera-Terms-Prompts-Examples#toc-heading-3",
+      "videoUrl": "https://help.runwayml.com/hc/article_attachments/47313504755859",
+      "mediaKind": "animation",
+      "locator": "Camera movements → Crane/Jib (boom up/down) 行 → Prompt example 和 Output",
+      "checkedAt": "2026-12-14",
+      "tags": [
+        "升降镜头",
+        "揭示",
+        "室内"
+      ],
+      "settings": {
+        "输入": "文字；本例无参考图",
+        "原站展示": "GIF 动图"
+      },
+      "technique": "把镜头下降的路线、下降时看见的人物、停住时的人物构图分别写清楚。",
+      "promptMode": "source-only",
+      "verification": "官网将原词与办公室动图列在 Crane/Jib 同一行。输出标签注明 Gen-4_5，浏览器在原页解码并看到工位画面。",
+      "mediaSha256": "a8445a5bcf412cf4f5592cce7622199749965621279a41a2c4a06614bf085dec"
+    },
+    {
+      "id": "runway-gen45-snake-orbit",
+      "title": "蛇与水果静物环绕",
+      "model": "Runway Gen-4.5",
+      "type": "text-to-video",
+      "origin": "official",
+      "sourceName": "Runway Help Center · Camera Terms, Prompts, & Examples",
+      "author": "Runway AI, Inc.",
+      "sourceUrl": "https://help.runwayml.com/hc/en-us/articles/47313504791059-Camera-Terms-Prompts-Examples#toc-heading-3",
+      "videoUrl": "https://help.runwayml.com/hc/article_attachments/47313515624083",
+      "mediaKind": "animation",
+      "locator": "Camera movements → Orbit 行 → Prompt example 和 Output",
+      "checkedAt": "2026-12-14",
+      "tags": [
+        "环绕",
+        "静物",
+        "产品镜头"
+      ],
+      "settings": {
+        "输入": "文字；本例无参考图",
+        "原站展示": "GIF 动图"
+      },
+      "technique": "围绕静物改变视角，让固定的水果和花给镜头提供参照；先指定主体，再写环绕速度。",
+      "promptMode": "source-only",
+      "verification": "官网将原词与静物动图列在 Orbit 同一行。输出标签注明 Gen-4_5，浏览器在原页解码并看到蛇与水果。未测量成片的旋转角度。",
+      "mediaSha256": "9f27c090d86ff5416907363617f83c12c0b85b5c310c2f68aacb9878513a4a84"
+    },
+    {
+      "id": "runway-gen45-chameleon-crashzoom",
+      "title": "变色龙眼睛的急变焦特写",
+      "model": "Runway Gen-4.5",
+      "type": "text-to-video",
+      "origin": "official",
+      "sourceName": "Runway Help Center · Camera Terms, Prompts, & Examples",
+      "author": "Runway AI, Inc.",
+      "sourceUrl": "https://help.runwayml.com/hc/en-us/articles/47313504791059-Camera-Terms-Prompts-Examples#toc-heading-3",
+      "videoUrl": "https://help.runwayml.com/hc/article_attachments/47313515627795",
+      "mediaKind": "animation",
+      "locator": "Camera movements → Crash zoom 行 → Prompt example 和 Output",
+      "checkedAt": "2026-12-14",
+      "tags": [
+        "急变焦",
+        "特写",
+        "动物"
+      ],
+      "settings": {
+        "输入": "文字；本例无参考图",
+        "原站展示": "GIF 动图"
+      },
+      "technique": "先交代变色龙沿树枝移动，在指定动作后骤然收紧构图，把视线落在眼睛。",
+      "promptMode": "source-only",
+      "verification": "官网将原词与变色龙动图列在 Crash zoom 同一行。输出标签注明 Gen-4_5，浏览器在原页解码并看到枝上的变色龙。",
+      "mediaSha256": "60ccc99306b4341ab285b3a1d8410f1460ce398e0750c2f4bdbb2d0507c21718"
+    },
+    {
+      "id": "runway-gen45-soda-push",
+      "title": "巨型汽水罐前推",
+      "model": "Runway Gen-4.5",
+      "type": "image-to-video",
+      "origin": "official",
+      "sourceName": "Runway Help Center · Image to Video Prompting Guide",
+      "author": "Runway AI, Inc.",
+      "sourceUrl": "https://help.runwayml.com/hc/en-us/articles/48324313115155-Image-to-Video-Prompting-Guide#toc-heading-1",
+      "videoUrl": "https://help.runwayml.com/hc/article_attachments/48389644368403",
+      "mediaKind": "animation",
+      "locator": "Prompt structure & organization → 展开示例表 → 第 1 个示例（不计表头），同一行查看提示词、参考图和结果",
+      "checkedAt": "2026-12-14",
+      "tags": [
+        "推进",
+        "微缩景观",
+        "参考首帧"
+      ],
+      "settings": {
+        "输入": "原站参考图与文字",
+        "原站展示": "GIF 动图"
+      },
+      "technique": "让参考图确定人物和汽水罐的比例；文字只给出攀爬动作与缓慢推进，不重写场景。",
+      "promptMode": "source-only",
+      "verification": "官网将原词、参考图和动图列在同一行，输出标签明确写 Gen-4_5。浏览器在原页分别解码输入图（1376 × 768）和 GIF（640 × 360），核对人物与汽水罐。",
+      "inputUrl": "https://help.runwayml.com/hc/article_attachments/48389644368275",
+      "mediaSha256": "dc7d82d3e7b1fcec9b590a82f29d8c5db373bcabed21eee05221a57d2bd71031"
+    },
+    {
+      "id": "runway-gen45-fox-whippan",
+      "title": "女人与狐狸画的连续甩镜",
+      "model": "Runway Gen-4.5",
+      "type": "image-to-video",
+      "origin": "official",
+      "sourceName": "Runway Help Center · Image to Video Prompting Guide",
+      "author": "Runway AI, Inc.",
+      "sourceUrl": "https://help.runwayml.com/hc/en-us/articles/48324313115155-Image-to-Video-Prompting-Guide#toc-heading-1",
+      "videoUrl": "https://help.runwayml.com/hc/article_attachments/48389644370579",
+      "mediaKind": "animation",
+      "locator": "Prompt structure & organization → 展开示例表 → 第 3 个示例（不计表头），同一行查看提示词、参考图和结果",
+      "checkedAt": "2026-12-14",
+      "tags": [
+        "甩镜",
+        "动作顺序",
+        "参考首帧"
+      ],
+      "settings": {
+        "输入": "原站参考图与文字",
+        "原站展示": "GIF 动图"
+      },
+      "technique": "三次甩镜按画作、人物、画作排序。最后一次回到画上时再让狐狸动起来。",
+      "promptMode": "source-only",
+      "verification": "官网将原词、参考图和动图列在同一行，输出标签明确写 Gen-4_5，标明三个动作的同一顺序。浏览器解码输入图（3168 × 1344），并单独打开 GIF（792 × 336）核对画面。",
+      "inputUrl": "https://help.runwayml.com/hc/article_attachments/48389644370067",
+      "mediaSha256": "136a4babcfd9ae900dfcbb9c83a31e16de0e94c7da245cba4892fa61162a75a4"
+    },
+    {
+      "id": "kling30-audio-jp-station",
+      "title": "雾中车站递便当：日语对白",
+      "model": "Kling VIDEO 3.0",
+      "type": "image-to-video",
+      "origin": "official",
+      "sourceName": "Kling VIDEO 3.0 Model User Guide",
+      "author": "Kling AI",
+      "sourceUrl": "https://kling.ai/quickstart/klingai-video-3-model-user-guide",
+      "videoUrl": "https://kling.ai/quickstart/klingai-video-3-model-user-guide#:~:text=On%20a%20small%20station%20shrouded%20in%20morning%20mist",
+      "mediaKind": "page",
+      "locator": "3. Native Audio Output → Multilingual Content Generation，第 1 个样例；提示词、参考图与成片在同一行，窄屏可横向滚动至 Outputs",
+      "checkedAt": "2026-12-14",
+      "publishedAt": "2026-02-06",
+      "tags": [
+        "原生对白",
+        "日语",
+        "双人对话"
+      ],
+      "settings": {
+        "公开输入": "同一行的文字与参考图",
+        "提示词指定语言": "日语",
+        "官网成片时长": "约 10.04 秒",
+        "官网成片画面": "1924 × 1076"
+      },
+      "technique": "用递便当和接便当把两句台词分给两个人。说话人、动作、语言写在同一处。",
+      "promptMode": "source-only",
+      "verification": "官方 VIDEO 3.0 指南明确配对本行原词、参考图及成片。浏览器打开同一行的成片并见到车站、列车、人物和便当。未逐字核听，也未量化口型同步。"
+    },
+    {
+      "id": "kling30-audio-ko-rooftop",
+      "title": "天台开汽水：韩语三轮对白",
+      "model": "Kling VIDEO 3.0",
+      "type": "image-to-video",
+      "origin": "official",
+      "sourceName": "Kling VIDEO 3.0 Model User Guide",
+      "author": "Kling AI",
+      "sourceUrl": "https://kling.ai/quickstart/klingai-video-3-model-user-guide",
+      "videoUrl": "https://kling.ai/quickstart/klingai-video-3-model-user-guide#:~:text=On%20the%20rooftop%20of%20a%20Korean%20high%20school",
+      "mediaKind": "page",
+      "locator": "3. Native Audio Output → Multilingual Content Generation，第 2 个样例；提示词、参考图与成片在同一行，窄屏可横向滚动至 Outputs",
+      "checkedAt": "2026-12-14",
+      "publishedAt": "2026-02-06",
+      "tags": [
+        "原生对白",
+        "韩语",
+        "多轮对话"
+      ],
+      "settings": {
+        "公开输入": "同一行的文字与参考图",
+        "提示词指定语言": "韩语",
+        "官网成片时长": "约 10.04 秒",
+        "官网成片画面": "1924 × 1076"
+      },
+      "technique": "按男、女、男的顺序写每句台词和语气，把汽水开罐声与远处风声放到各自的动作里。",
+      "promptMode": "source-only",
+      "verification": "官方 VIDEO 3.0 指南明确配对本行原词、参考图及成片。浏览器播放同一行的屋顶成片。另一篇 3.0／Omni 博客复用天台场景并改写提示词，不作为另一条或 Omni 版本。未逐字核听，也未量化口型同步。"
+    },
+    {
+      "id": "kling30-audio-es-madrid",
+      "title": "在马德里面包店问路：西班牙语",
+      "model": "Kling VIDEO 3.0",
+      "type": "image-to-video",
+      "origin": "official",
+      "sourceName": "Kling VIDEO 3.0 Model User Guide",
+      "author": "Kling AI",
+      "sourceUrl": "https://kling.ai/quickstart/klingai-video-3-model-user-guide",
+      "videoUrl": "https://kling.ai/quickstart/klingai-video-3-model-user-guide#:~:text=Sunlight%20fills%20the%20old%20streets%20of%20Madrid",
+      "mediaKind": "page",
+      "locator": "3. Native Audio Output → Multilingual Content Generation，第 4 个样例；提示词、参考图与成片在同一行，窄屏可横向滚动至 Outputs",
+      "checkedAt": "2026-12-14",
+      "publishedAt": "2026-02-06",
+      "tags": [
+        "原生对白",
+        "西班牙语",
+        "三人对话"
+      ],
+      "settings": {
+        "公开输入": "同一行的文字与参考图",
+        "提示词指定语言": "西班牙语",
+        "官网成片时长": "约 10.04 秒",
+        "官网成片画面": "1920 × 1080"
+      },
+      "technique": "游客问路、店员指向街口、同行者道谢，分别给三个人分配台词和语速。",
+      "promptMode": "source-only",
+      "verification": "官方 VIDEO 3.0 指南明确配对本行原词、参考图及成片。浏览器播放同一行的马德里成片。未逐字核听，也未量化口型同步。"
+    },
+    {
+      "id": "kling30-audio-cantonese-office",
+      "title": "办公室粤语台词夹英文术语",
+      "model": "Kling VIDEO 3.0",
+      "type": "image-to-video",
+      "origin": "official",
+      "sourceName": "Kling VIDEO 3.0 Model User Guide",
+      "author": "Kling AI",
+      "sourceUrl": "https://kling.ai/quickstart/klingai-video-3-model-user-guide",
+      "videoUrl": "https://kling.ai/quickstart/klingai-video-3-model-user-guide#:~:text=In%20a%20high%2Drise%20office%20building",
+      "mediaKind": "page",
+      "locator": "3. Native Audio Output → Dialects and Accents Generation，粤语办公室样例；提示词、参考图与成片在同一行，窄屏可横向滚动至 Outputs",
+      "checkedAt": "2026-12-14",
+      "publishedAt": "2026-02-06",
+      "tags": [
+        "原生对白",
+        "粤语",
+        "夹用英文"
+      ],
+      "settings": {
+        "公开输入": "同一行的文字与参考图",
+        "提示词指定语言": "粤语（原稿含英文词）",
+        "官网成片时长": "约 9.92 秒",
+        "官网成片画面": "1920 × 1080"
+      },
+      "technique": "指定一个说话人和粤语，直接在台词中保留工作场景惯用的英文词，不将这些词隐藏在语气说明里。",
+      "promptMode": "source-only",
+      "verification": "官方 VIDEO 3.0 指南明确配对本行原词、参考图及成片。浏览器播放同一行的粤语案例。只注明提示词夹用英文，未把整段台词复现视为已核。未逐字核听，也未量化口型同步。"
+    },
+    {
+      "id": "sora2-audio-snow-explorers",
+      "title": "风雪中两位登山者轮流喊话",
+      "model": "Sora 2",
+      "type": "text-to-video",
+      "origin": "official",
+      "sourceName": "OpenAI · Sora 2 is here",
+      "author": "OpenAI",
+      "sourceUrl": "https://openai.com/index/sora-2/#:~:text=Two%20mountain%20explorers",
+      "videoUrl": "https://openaiassets.blob.core.windows.net/$web/nf2/blog-final2/audio/20250917_1550_Two%20mountain%20explorers%20in%20bright%20technical%20shells,%20ice%20crusted%20faces,%20eyes%20narrowed%20with%20urgency%20sho_simple_compose_01k5cxxqm3f3as63704h22e6vp%20(1).mp4",
+      "mediaKind": "video",
+      "locator": "发布页原生音频示例 → 两位登山者的缩略图和 Prompt 说明",
+      "checkedAt": "2026-12-14",
+      "publishedAt": "2025-09-30",
+      "tags": [
+        "原生音频",
+        "双人轮流说话",
+        "现场声"
+      ],
+      "settings": {
+        "公开输入": "文字；来源未列参考图",
+        "官网成片时长": "5.10 秒",
+        "官网成片画面": "1280 × 720",
+        "使用状态": "历史发布样片；不可从本条推断现在可生成"
+      },
+      "technique": "用雪和近景表现天气与紧张感，只规定两个人轮流喊话，不指定逐字台词。",
+      "promptMode": "source-only",
+      "verification": "Sora 2 发布页原生音频组的缩略图提示词与原站视频文件对应。浏览器直接播放到末尾并看到两位登山者画面和音量控件。未逐字核听。",
+      "mediaSha256": "1b3b6a182847497c81185b33f33076774640eb599235f649f4461b2f07680343"
     }
   ],
   "notices": {
