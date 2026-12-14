@@ -197,7 +197,8 @@ summary::-webkit-details-marker{display:none}
 <main>
   <div class="mast">
     <div><h1>AI 视频提示词库</h1>
-      <p><b>93</b> 条作品 · <b>26</b> 个模型标签 · 2026-12-14 更新</p>
+      <p><b>102</b> 条作品 · <b>27</b> 个视频模型标签 · 2026-12-14 更新</p>
+      <p>区分编程助手代码渲染、助手撰写生成词，以及助手调度视频模型。</p>
     </div>
     <svg class="mark" viewBox="0 0 344 104" fill="none" stroke="currentColor" aria-hidden="true">
       <defs>
@@ -214,9 +215,11 @@ summary::-webkit-details-marker{display:none}
   </div>
   <div role="search" id="filters" hidden>
     <label><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
-      <input type="search" id="q" aria-label="搜索作品、镜头、模型或提示词" placeholder="搜索作品、镜头、模型或提示词" autocomplete="off"></label>
-    <select aria-label="模型" data-filter="model"><option value="">全部模型</option><option value="Cosmos 1.0 Diffusion 7B Text2World">Cosmos 1.0 Diffusion 7B Text2World</option><option value="Gemini Omni Flash Preview">Gemini Omni Flash Preview</option><option value="HunyuanVideo">HunyuanVideo</option><option value="HunyuanVideo T2V 720p BF16">HunyuanVideo T2V 720p BF16</option><option value="Kling 3.0 Omni">Kling 3.0 Omni</option><option value="Kling 4">Kling 4</option><option value="Kling VIDEO 3.0">Kling VIDEO 3.0</option><option value="LTX-Video 2B 0.9">LTX-Video 2B 0.9</option><option value="LTX-Video 2B 0.9.5">LTX-Video 2B 0.9.5</option><option value="Mochi Preview BF16">Mochi Preview BF16</option><option value="Pika 2.2">Pika 2.2</option><option value="Runway Gen-4.5">Runway Gen-4.5</option><option value="Seedance 1 Pro">Seedance 1 Pro</option><option value="Seedance 2.0">Seedance 2.0</option><option value="Seedance 2.0 Fast">Seedance 2.0 Fast</option><option value="Seedance 2.5">Seedance 2.5</option><option value="Sora (2024)">Sora (2024)</option><option value="Sora 2">Sora 2</option><option value="Veo 2">Veo 2</option><option value="Veo 3">Veo 3</option><option value="Veo 3.0 Preview">Veo 3.0 Preview</option><option value="Veo 3.1">Veo 3.1</option><option value="Wan 2.1 (14B)">Wan 2.1 (14B)</option><option value="Wan 2.1 T2V 1.3B">Wan 2.1 T2V 1.3B</option><option value="Wan 2.2 T2V 14B">Wan 2.2 T2V 14B</option><option value="Wan 2.2 TI2V 5B">Wan 2.2 TI2V 5B</option></select>
-<select aria-label="输入方式" data-filter="type"><option value="">全部输入方式</option><option value="image-to-video">图生视频</option><option value="reference-to-video">参考素材</option><option value="text-to-video">文生视频</option><option value="video-edit">视频编辑</option></select>
+      <input type="search" id="q" aria-label="搜索作品、镜头、模型、助手或提示词" placeholder="搜索作品、镜头、模型、助手或提示词" autocomplete="off"></label>
+    <select aria-label="助手系列" data-filter="family"><option value="">全部助手系列</option><option value="claude">Claude / Claude Code</option><option value="gpt">GPT / Codex / ChatGPT</option></select>
+<select aria-label="制作方式" data-filter="workflow"><option value="">全部制作方式</option><option value="assistant-directed">助手调度视频模型</option><option value="assistant-prompt">助手撰写视频提示词</option><option value="code-render">编程助手代码渲染</option><option value="video-model">视频模型作品</option></select>
+<select aria-label="视频模型" data-filter="model"><option value="">全部视频模型</option><option value="Cosmos 1.0 Diffusion 7B Text2World">Cosmos 1.0 Diffusion 7B Text2World</option><option value="Gemini Omni Flash Preview">Gemini Omni Flash Preview</option><option value="HunyuanVideo">HunyuanVideo</option><option value="HunyuanVideo T2V 720p BF16">HunyuanVideo T2V 720p BF16</option><option value="Kling 3.0 Omni">Kling 3.0 Omni</option><option value="Kling 4">Kling 4</option><option value="Kling VIDEO 3.0">Kling VIDEO 3.0</option><option value="LTX-Video 2B 0.9">LTX-Video 2B 0.9</option><option value="LTX-Video 2B 0.9.5">LTX-Video 2B 0.9.5</option><option value="MiniMax H3">MiniMax H3</option><option value="Mochi Preview BF16">Mochi Preview BF16</option><option value="Pika 2.2">Pika 2.2</option><option value="Runway Gen-4.5">Runway Gen-4.5</option><option value="Seedance 1 Pro">Seedance 1 Pro</option><option value="Seedance 2.0">Seedance 2.0</option><option value="Seedance 2.0 Fast">Seedance 2.0 Fast</option><option value="Seedance 2.5">Seedance 2.5</option><option value="Sora (2024)">Sora (2024)</option><option value="Sora 2">Sora 2</option><option value="Veo 2">Veo 2</option><option value="Veo 3">Veo 3</option><option value="Veo 3.0 Preview">Veo 3.0 Preview</option><option value="Veo 3.1">Veo 3.1</option><option value="Wan 2.1 (14B)">Wan 2.1 (14B)</option><option value="Wan 2.1 T2V 1.3B">Wan 2.1 T2V 1.3B</option><option value="Wan 2.2 T2V 14B">Wan 2.2 T2V 14B</option><option value="Wan 2.2 TI2V 5B">Wan 2.2 TI2V 5B</option></select>
+<select aria-label="输入方式" data-filter="type"><option value="">全部输入方式</option><option value="code-render">代码渲染</option><option value="image-to-video">图生视频</option><option value="mixed">多模态输入</option><option value="reference-to-video">参考素材</option><option value="text-to-video">文生视频</option><option value="video-edit">视频编辑</option></select>
 <select aria-label="来源" data-filter="origin"><option value="">全部来源</option><option value="benchmark">研究评测</option><option value="community">社区作品</option><option value="official">官方示例</option></select>
 <select aria-label="提示词可见范围" data-filter="mode"><option value="">全部提示词</option><option value="licensed">原词全文</option><option value="source-only">原词见来源</option></select>
 <select aria-label="媒介" data-filter="medium"><option value="">全部媒介</option><option value="animation">动图</option><option value="page">视频页</option><option value="video">视频</option></select>
@@ -224,7 +227,7 @@ summary::-webkit-details-marker{display:none}
   </div>
   <div class="desk" id="desk">
     <section class="list" aria-label="作品目录">
-      <div class="library-head"><h2>作品目录</h2><span id="count" role="status">93 条</span></div>
+      <div class="library-head"><h2>作品目录</h2><span id="count" role="status">102 条</span></div>
       <nav class="entries" aria-label="选择作品"><a href="#clip-omni-yellow-umbrella" class="item"><span class="number">01</span><span class="entry"><b>雪地里的黄伞：先停，再撑开</b>
     <span class="meta">Gemini Omni Flash Preview · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
 <a href="#clip-rapidata-0006-sora-0" class="item"><span class="number">02</span><span class="entry"><b>霓虹舞台上的火焰绸带</b>
@@ -410,10 +413,28 @@ summary::-webkit-details-marker{display:none}
 <a href="#clip-kling30-audio-cantonese-office" class="item"><span class="number">92</span><span class="entry"><b>办公室粤语台词夹英文术语</b>
     <span class="meta">Kling VIDEO 3.0 · 图生视频 · 视频页</span></span><span class="arrow" aria-hidden="true">›</span></a>
 <a href="#clip-sora2-audio-snow-explorers" class="item"><span class="number">93</span><span class="entry"><b>风雪中两位登山者轮流喊话</b>
-    <span class="meta">Sora 2 · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a></nav>
+    <span class="meta">Sora 2 · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-codex-astra-strata" class="item"><span class="number">94</span><span class="entry"><b>Strata：从质子进入数据中心</b>
+    <span class="meta">Codex · GPT-6.3 Astra · 代码渲染 · 视频页</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-codex-astra-after-the-rain" class="item"><span class="number">95</span><span class="entry"><b>After the Rain：破碗里的锦鲤</b>
+    <span class="meta">Codex · GPT-6.3 Astra · 代码渲染 · 视频页</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-codex-astra-the-little-door" class="item"><span class="number">96</span><span class="entry"><b>The Little Door：小鱼穿过礁洞</b>
+    <span class="meta">Codex · GPT-6.3 Astra · 代码渲染 · 视频页</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-codex-astra-vesper-house" class="item"><span class="number">97</span><span class="entry"><b>Vesper House：黄昏穿窗建筑漫游</b>
+    <span class="meta">Codex · GPT-6.3 Astra · 代码渲染 · 视频页</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-claude-opus55-lovely-preview" class="item"><span class="number">98</span><span class="entry"><b>Lovely：iPhone 应用商店预览</b>
+    <span class="meta">Claude Code · Claude Opus 5.5 · 代码渲染 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-claude-fable52-orbit-notes" class="item"><span class="number">99</span><span class="entry"><b>Orbit Notes：展示笔记应用的搜索</b>
+    <span class="meta">Claude Code · Claude Fable 5.2 · 代码渲染 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-claude-seedance-scroll-esc-w4" class="item"><span class="number">100</span><span class="entry"><b>Don’t Let Me Scroll：红衣女子走向日照门口</b>
+    <span class="meta">Seedance 2.5 · Claude Code 写词 · 参考素材 · 视频页</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-studiobench-diaaud001-gpt6" class="item"><span class="number">101</span><span class="entry"><b>文艺复兴阳台夜会：GPT-6 Astra 调度成片片段</b>
+    <span class="meta">MiniMax H3 · GPT-6 Astra 调度 · 多模态输入 · WEBM</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-studiobench-diaaud001-claude" class="item"><span class="number">102</span><span class="entry"><b>文艺复兴阳台夜会：Claude Opus 5.5 调度成片片段</b>
+    <span class="meta">MiniMax H3 · Claude Opus 5.5 调度 · 多模态输入 · WEBM</span></span><span class="arrow" aria-hidden="true">›</span></a></nav>
     </section>
     <div class="stage" id="stage">
-      <article id="clip-omni-yellow-umbrella" data-origin="official" data-type="text-to-video" data-model="Gemini Omni Flash Preview"
+      <article id="clip-omni-yellow-umbrella" data-origin="official" data-type="text-to-video" data-model="Gemini Omni Flash Preview" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 01</span><span>官方示例</span><span>文生视频</span>
     <a class="permalink" href="#clip-omni-yellow-umbrella" aria-label="定位到本条">#</a></header>
@@ -431,7 +452,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原始笔记本的输入与输出可对应，公开 MP4 的 SHA-256 与该版内嵌视频一致。模型按原版配置标注。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/google-gemini/cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-google-cookbook-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-rapidata-0006-sora-0" data-origin="benchmark" data-type="text-to-video" data-model="Sora (2024)"
+<article id="clip-rapidata-0006-sora-0" data-origin="benchmark" data-type="text-to-video" data-model="Sora (2024)" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 02</span><span>研究评测</span><span>文生视频</span>
     <a class="permalink" href="#clip-rapidata-0006-sora-0" aria-label="定位到本条">#</a></header>
@@ -449,7 +470,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原始记录将同一行的 prompt、model2（sora）及 file_name2 配对。链接指向数据集的原始 MP4。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://huggingface.co/datasets/Rapidata/text-to-video-human-preferences-823k" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>版权声明</dt><dd><a href="#notice-rapidata-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-omni-neon-street" data-origin="official" data-type="text-to-video" data-model="Gemini Omni Flash Preview"
+<article id="clip-omni-neon-street" data-origin="official" data-type="text-to-video" data-model="Gemini Omni Flash Preview" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 03</span><span>官方示例</span><span>文生视频</span>
     <a class="permalink" href="#clip-omni-neon-street" aria-label="定位到本条">#</a></header>
@@ -470,7 +491,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原始笔记本的输入与输出可对应，公开 MP4 的 SHA-256 与该版内嵌视频一致。模型按原版配置标注。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/google-gemini/cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-google-cookbook-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-rapidata-0006-hunyuan-1724" data-origin="benchmark" data-type="text-to-video" data-model="HunyuanVideo"
+<article id="clip-rapidata-0006-hunyuan-1724" data-origin="benchmark" data-type="text-to-video" data-model="HunyuanVideo" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 04</span><span>研究评测</span><span>文生视频</span>
     <a class="permalink" href="#clip-rapidata-0006-hunyuan-1724" aria-label="定位到本条">#</a></header>
@@ -488,7 +509,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原始记录将同一行的 prompt、model1（hunyuan）及 file_name1 配对。链接指向数据集的原始 MP4。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://huggingface.co/datasets/Rapidata/text-to-video-human-preferences-823k" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>版权声明</dt><dd><a href="#notice-rapidata-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-omni-lantern" data-origin="official" data-type="image-to-video" data-model="Gemini Omni Flash Preview"
+<article id="clip-omni-lantern" data-origin="official" data-type="image-to-video" data-model="Gemini Omni Flash Preview" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 05</span><span>官方示例</span><span>图生视频</span>
     <a class="permalink" href="#clip-omni-lantern" aria-label="定位到本条">#</a></header>
@@ -506,7 +527,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原始笔记本的输入与输出可对应，公开 MP4 的 SHA-256 与该版内嵌视频一致。模型按原版配置标注。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/google-gemini/cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-google-cookbook-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-rapidata-0010-hunyuan-421" data-origin="benchmark" data-type="text-to-video" data-model="HunyuanVideo"
+<article id="clip-rapidata-0010-hunyuan-421" data-origin="benchmark" data-type="text-to-video" data-model="HunyuanVideo" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 06</span><span>研究评测</span><span>文生视频</span>
     <a class="permalink" href="#clip-rapidata-0010-hunyuan-421" aria-label="定位到本条">#</a></header>
@@ -524,7 +545,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原始记录将同一行的 prompt、model1（hunyuan）及 file_name1 配对。链接指向数据集的原始 MP4。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://huggingface.co/datasets/Rapidata/text-to-video-human-preferences-823k" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>版权声明</dt><dd><a href="#notice-rapidata-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-omni-cavern" data-origin="official" data-type="image-to-video" data-model="Gemini Omni Flash Preview"
+<article id="clip-omni-cavern" data-origin="official" data-type="image-to-video" data-model="Gemini Omni Flash Preview" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 07</span><span>官方示例</span><span>图生视频</span>
     <a class="permalink" href="#clip-omni-cavern" aria-label="定位到本条">#</a></header>
@@ -542,7 +563,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原始笔记本的输入与输出可对应，公开 MP4 的 SHA-256 与该版内嵌视频一致。模型按原版配置标注。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/google-gemini/cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-google-cookbook-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-rapidata-0014-sora-1" data-origin="benchmark" data-type="text-to-video" data-model="Sora (2024)"
+<article id="clip-rapidata-0014-sora-1" data-origin="benchmark" data-type="text-to-video" data-model="Sora (2024)" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 08</span><span>研究评测</span><span>文生视频</span>
     <a class="permalink" href="#clip-rapidata-0014-sora-1" aria-label="定位到本条">#</a></header>
@@ -560,7 +581,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原始记录将同一行的 prompt、model2（sora）及 file_name2 配对。链接指向数据集的原始 MP4。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://huggingface.co/datasets/Rapidata/text-to-video-human-preferences-823k" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>版权声明</dt><dd><a href="#notice-rapidata-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-omni-framed-cavern" data-origin="official" data-type="reference-to-video" data-model="Gemini Omni Flash Preview"
+<article id="clip-omni-framed-cavern" data-origin="official" data-type="reference-to-video" data-model="Gemini Omni Flash Preview" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 09</span><span>官方示例</span><span>参考素材</span>
     <a class="permalink" href="#clip-omni-framed-cavern" aria-label="定位到本条">#</a></header>
@@ -578,7 +599,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原始笔记本的输入与输出可对应，公开 MP4 的 SHA-256 与该版内嵌视频一致。模型按原版配置标注。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/google-gemini/cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-google-cookbook-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-rapidata-0016-sora-0" data-origin="benchmark" data-type="text-to-video" data-model="Sora (2024)"
+<article id="clip-rapidata-0016-sora-0" data-origin="benchmark" data-type="text-to-video" data-model="Sora (2024)" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 10</span><span>研究评测</span><span>文生视频</span>
     <a class="permalink" href="#clip-rapidata-0016-sora-0" aria-label="定位到本条">#</a></header>
@@ -596,7 +617,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原始记录将同一行的 prompt、model2（sora）及 file_name2 配对。链接指向数据集的原始 MP4。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://huggingface.co/datasets/Rapidata/text-to-video-human-preferences-823k" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>版权声明</dt><dd><a href="#notice-rapidata-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-omni-dragon-first-frame" data-origin="official" data-type="image-to-video" data-model="Gemini Omni Flash Preview"
+<article id="clip-omni-dragon-first-frame" data-origin="official" data-type="image-to-video" data-model="Gemini Omni Flash Preview" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 11</span><span>官方示例</span><span>图生视频</span>
     <a class="permalink" href="#clip-omni-dragon-first-frame" aria-label="定位到本条">#</a></header>
@@ -614,7 +635,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原始笔记本的输入与输出可对应，公开 MP4 的 SHA-256 与该版内嵌视频一致。模型按原版配置标注。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/google-gemini/cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-google-cookbook-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-rapidata-0017-sora-0" data-origin="benchmark" data-type="text-to-video" data-model="Sora (2024)"
+<article id="clip-rapidata-0017-sora-0" data-origin="benchmark" data-type="text-to-video" data-model="Sora (2024)" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 12</span><span>研究评测</span><span>文生视频</span>
     <a class="permalink" href="#clip-rapidata-0017-sora-0" aria-label="定位到本条">#</a></header>
@@ -632,7 +653,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原始记录将同一行的 prompt、model2（sora）及 file_name2 配对。链接指向数据集的原始 MP4。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://huggingface.co/datasets/Rapidata/text-to-video-human-preferences-823k" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>版权声明</dt><dd><a href="#notice-rapidata-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-omni-dragon-reference" data-origin="official" data-type="reference-to-video" data-model="Gemini Omni Flash Preview"
+<article id="clip-omni-dragon-reference" data-origin="official" data-type="reference-to-video" data-model="Gemini Omni Flash Preview" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 13</span><span>官方示例</span><span>参考素材</span>
     <a class="permalink" href="#clip-omni-dragon-reference" aria-label="定位到本条">#</a></header>
@@ -650,7 +671,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原始笔记本的输入与输出可对应，公开 MP4 的 SHA-256 与该版内嵌视频一致。模型按原版配置标注。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/google-gemini/cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-google-cookbook-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-physvid-veo2-b1" data-origin="benchmark" data-type="text-to-video" data-model="Veo 2"
+<article id="clip-physvid-veo2-b1" data-origin="benchmark" data-type="text-to-video" data-model="Veo 2" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 14</span><span>研究评测</span><span>文生视频</span>
     <a class="permalink" href="#clip-physvid-veo2-b1" aria-label="定位到本条">#</a></header>
@@ -668,7 +689,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原站将 Example Base Prompt 1 与 Veo-2 的 1short.mp4 配对。提示词与作者公开数据集 prompts.txt 第 2 行一致。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 · PhysVidBench 提示词数据集<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://huggingface.co/datasets/ensanli/PhysVidBench/blob/main/prompts.txt#L2" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div></dl>
   </details>
 </article>
-<article id="clip-omni-mountain" data-origin="official" data-type="text-to-video" data-model="Gemini Omni Flash Preview"
+<article id="clip-omni-mountain" data-origin="official" data-type="text-to-video" data-model="Gemini Omni Flash Preview" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 15</span><span>官方示例</span><span>文生视频</span>
     <a class="permalink" href="#clip-omni-mountain" aria-label="定位到本条">#</a></header>
@@ -686,7 +707,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原始笔记本的输入与输出可对应，公开 MP4 的 SHA-256 与该版内嵌视频一致。模型按原版配置标注。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/google-gemini/cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-google-cookbook-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-physvid-wan14-b1" data-origin="benchmark" data-type="text-to-video" data-model="Wan 2.1 (14B)"
+<article id="clip-physvid-wan14-b1" data-origin="benchmark" data-type="text-to-video" data-model="Wan 2.1 (14B)" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 16</span><span>研究评测</span><span>文生视频</span>
     <a class="permalink" href="#clip-physvid-wan14-b1" aria-label="定位到本条">#</a></header>
@@ -704,7 +725,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原站将 Example Base Prompt 1 与 Wan2.1 (14B) 的 1short.mp4 配对。提示词与作者公开数据集 prompts.txt 第 2 行一致。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 · PhysVidBench 提示词数据集<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://huggingface.co/datasets/ensanli/PhysVidBench/blob/main/prompts.txt#L2" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div></dl>
   </details>
 </article>
-<article id="clip-omni-watch" data-origin="official" data-type="text-to-video" data-model="Gemini Omni Flash Preview"
+<article id="clip-omni-watch" data-origin="official" data-type="text-to-video" data-model="Gemini Omni Flash Preview" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 17</span><span>官方示例</span><span>文生视频</span>
     <a class="permalink" href="#clip-omni-watch" aria-label="定位到本条">#</a></header>
@@ -722,7 +743,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原始笔记本的输入与输出可对应，公开 MP4 的 SHA-256 与该版内嵌视频一致。模型按原版配置标注。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/google-gemini/cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-google-cookbook-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-physvid-veo2-u1" data-origin="benchmark" data-type="text-to-video" data-model="Veo 2"
+<article id="clip-physvid-veo2-u1" data-origin="benchmark" data-type="text-to-video" data-model="Veo 2" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 18</span><span>研究评测</span><span>文生视频</span>
     <a class="permalink" href="#clip-physvid-veo2-u1" aria-label="定位到本条">#</a></header>
@@ -740,7 +761,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原站将 Example Upsampled Prompt 1 与 Veo-2 的 1.mp4 配对。提示词与作者公开数据集 upsampled_prompts.txt 第 2 行一致。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 · PhysVidBench 提示词数据集<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://huggingface.co/datasets/ensanli/PhysVidBench/blob/main/upsampled_prompts.txt#L2" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div></dl>
   </details>
 </article>
-<article id="clip-omni-campfire" data-origin="official" data-type="text-to-video" data-model="Gemini Omni Flash Preview"
+<article id="clip-omni-campfire" data-origin="official" data-type="text-to-video" data-model="Gemini Omni Flash Preview" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 19</span><span>官方示例</span><span>文生视频</span>
     <a class="permalink" href="#clip-omni-campfire" aria-label="定位到本条">#</a></header>
@@ -758,7 +779,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原始笔记本的输入与输出可对应，公开 MP4 的 SHA-256 与该版内嵌视频一致。模型按原版配置标注。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/google-gemini/cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-google-cookbook-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-omni-mirror-base" data-origin="official" data-type="text-to-video" data-model="Gemini Omni Flash Preview"
+<article id="clip-omni-mirror-base" data-origin="official" data-type="text-to-video" data-model="Gemini Omni Flash Preview" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 20</span><span>官方示例</span><span>文生视频</span>
     <a class="permalink" href="#clip-omni-mirror-base" aria-label="定位到本条">#</a></header>
@@ -776,7 +797,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原始笔记本的输入与输出可对应，公开 MP4 的 SHA-256 与该版内嵌视频一致。模型按原版配置标注。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/google-gemini/cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-google-cookbook-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-omni-mirror-edit" data-origin="official" data-type="video-edit" data-model="Gemini Omni Flash Preview"
+<article id="clip-omni-mirror-edit" data-origin="official" data-type="video-edit" data-model="Gemini Omni Flash Preview" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 21</span><span>官方示例</span><span>视频编辑</span>
     <a class="permalink" href="#clip-omni-mirror-edit" aria-label="定位到本条">#</a></header>
@@ -794,7 +815,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原始笔记本的输入与输出可对应，公开 MP4 的 SHA-256 与该版内嵌视频一致。模型按原版配置标注。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/google-gemini/cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-google-cookbook-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-omni-retriever" data-origin="official" data-type="text-to-video" data-model="Gemini Omni Flash Preview"
+<article id="clip-omni-retriever" data-origin="official" data-type="text-to-video" data-model="Gemini Omni Flash Preview" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 22</span><span>官方示例</span><span>文生视频</span>
     <a class="permalink" href="#clip-omni-retriever" aria-label="定位到本条">#</a></header>
@@ -812,7 +833,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原始笔记本的输入与输出可对应，公开 MP4 的 SHA-256 与该版内嵌视频一致。模型按原版配置标注。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/google-gemini/cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-google-cookbook-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-omni-clay" data-origin="official" data-type="text-to-video" data-model="Gemini Omni Flash Preview"
+<article id="clip-omni-clay" data-origin="official" data-type="text-to-video" data-model="Gemini Omni Flash Preview" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 23</span><span>官方示例</span><span>文生视频</span>
     <a class="permalink" href="#clip-omni-clay" aria-label="定位到本条">#</a></header>
@@ -833,7 +854,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原始笔记本的输入与输出可对应，公开 MP4 的 SHA-256 与该版内嵌视频一致。模型按原版配置标注。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/google-gemini/cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-google-cookbook-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-sora2-fridge" data-origin="official" data-type="image-to-video" data-model="Sora 2"
+<article id="clip-sora2-fridge" data-origin="official" data-type="image-to-video" data-model="Sora 2" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="animation" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 24</span><span>官方示例</span><span>图生视频</span>
     <a class="permalink" href="#clip-sora2-fridge" aria-label="定位到本条">#</a></header>
@@ -851,7 +872,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>官方指南在同一表格行列出输入图、提示词和生成动图。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/openai/openai-cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>34c5048a2a5bdcb7e169254b7e23ec7f12e134ec</dd></div><div><dt>版权声明</dt><dd><a href="#notice-openai-cookbook-mit">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-sora2-orange" data-origin="official" data-type="video-edit" data-model="Sora 2"
+<article id="clip-sora2-orange" data-origin="official" data-type="video-edit" data-model="Sora 2" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="animation" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 25</span><span>官方示例</span><span>视频编辑</span>
     <a class="permalink" href="#clip-sora2-orange" aria-label="定位到本条">#</a></header>
@@ -869,7 +890,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>官方指南在同一表格行列出原片、编辑指令和修改后动图。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/openai/openai-cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>34c5048a2a5bdcb7e169254b7e23ec7f12e134ec</dd></div><div><dt>版权声明</dt><dd><a href="#notice-openai-cookbook-mit">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-sora2-second" data-origin="official" data-type="video-edit" data-model="Sora 2"
+<article id="clip-sora2-second" data-origin="official" data-type="video-edit" data-model="Sora 2" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="animation" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 26</span><span>官方示例</span><span>视频编辑</span>
     <a class="permalink" href="#clip-sora2-second" aria-label="定位到本条">#</a></header>
@@ -887,7 +908,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>官方指南在同一表格行列出原片、编辑指令和修改后动图。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/openai/openai-cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>34c5048a2a5bdcb7e169254b7e23ec7f12e134ec</dd></div><div><dt>版权声明</dt><dd><a href="#notice-openai-cookbook-mit">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-sora2-skyline" data-origin="official" data-type="image-to-video" data-model="Sora 2"
+<article id="clip-sora2-skyline" data-origin="official" data-type="image-to-video" data-model="Sora 2" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="animation" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 27</span><span>官方示例</span><span>图生视频</span>
     <a class="permalink" href="#clip-sora2-skyline" aria-label="定位到本条">#</a></header>
@@ -905,7 +926,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>官方指南在同一表格行列出输入图、提示词和生成动图。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/openai/openai-cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>34c5048a2a5bdcb7e169254b7e23ec7f12e134ec</dd></div><div><dt>版权声明</dt><dd><a href="#notice-openai-cookbook-mit">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-zeufield-porcelain-pit-crew" data-origin="community" data-type="text-to-video" data-model="Seedance 2.0 Fast"
+<article id="clip-zeufield-porcelain-pit-crew" data-origin="community" data-type="text-to-video" data-model="Seedance 2.0 Fast" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="source-only" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 28</span><span>社区作品</span><span>文生视频</span>
     <a class="permalink" href="#clip-zeufield-porcelain-pit-crew" aria-label="定位到本条">#</a></header>
@@ -923,7 +944,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>Zeufield 原创作品页给出完整提示词和生成参数。播放器标注的模型与同名提示词模板的模型一致，视频取自该播放器。</dd></div></dl>
   </details>
 </article>
-<article id="clip-zeufield-ribbon-town" data-origin="community" data-type="text-to-video" data-model="Seedance 2.0 Fast"
+<article id="clip-zeufield-ribbon-town" data-origin="community" data-type="text-to-video" data-model="Seedance 2.0 Fast" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="source-only" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 29</span><span>社区作品</span><span>文生视频</span>
     <a class="permalink" href="#clip-zeufield-ribbon-town" aria-label="定位到本条">#</a></header>
@@ -941,7 +962,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>Zeufield 原创作品页给出完整提示词和生成参数。播放器标注的模型与同名提示词模板的模型一致，视频取自该播放器。</dd></div></dl>
   </details>
 </article>
-<article id="clip-rapidata-veo31-74-0" data-origin="benchmark" data-type="text-to-video" data-model="Veo 3.1"
+<article id="clip-rapidata-veo31-74-0" data-origin="benchmark" data-type="text-to-video" data-model="Veo 3.1" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 30</span><span>研究评测</span><span>文生视频</span>
     <a class="permalink" href="#clip-rapidata-veo31-74-0" aria-label="定位到本条">#</a></header>
@@ -959,7 +980,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原始数据第 1289 行（从 0 计）的 prompt、model1 和 file_name1 一一对应；合并数据集也将这条提示词和同名视频标为 Veo 3.1。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://huggingface.co/datasets/Rapidata/text-to-video-human-preferences-823k" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>9b5ffd5a1ce186b746990e554dba2a03ee74434d</dd></div><div><dt>版权声明</dt><dd><a href="#notice-rapidata-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-rapidata-0042-veo3-0" data-origin="benchmark" data-type="text-to-video" data-model="Veo 3"
+<article id="clip-rapidata-0042-veo3-0" data-origin="benchmark" data-type="text-to-video" data-model="Veo 3" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 31</span><span>研究评测</span><span>文生视频</span>
     <a class="permalink" href="#clip-rapidata-0042-veo3-0" aria-label="定位到本条">#</a></header>
@@ -977,7 +998,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原始数据第 805 行（从 0 计）的 prompt、model1 和 file_name1 一一对应；合并数据集也将这条提示词和同名视频标为 Veo 3。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://huggingface.co/datasets/Rapidata/text-to-video-human-preferences-823k" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>55e98493697808a5acb26a827a154a1b323b15ef</dd></div><div><dt>版权声明</dt><dd><a href="#notice-rapidata-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-rapidata-veo31-26-0" data-origin="benchmark" data-type="text-to-video" data-model="Veo 3.1"
+<article id="clip-rapidata-veo31-26-0" data-origin="benchmark" data-type="text-to-video" data-model="Veo 3.1" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 32</span><span>研究评测</span><span>文生视频</span>
     <a class="permalink" href="#clip-rapidata-veo31-26-0" aria-label="定位到本条">#</a></header>
@@ -995,7 +1016,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原始数据第 1247 行（从 0 计）的 prompt、model1 和 file_name1 一一对应；合并数据集也将这条提示词和同名视频标为 Veo 3.1。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://huggingface.co/datasets/Rapidata/text-to-video-human-preferences-823k" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>9b5ffd5a1ce186b746990e554dba2a03ee74434d</dd></div><div><dt>版权声明</dt><dd><a href="#notice-rapidata-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-rapidata-veo31-16-0" data-origin="benchmark" data-type="text-to-video" data-model="Veo 3.1"
+<article id="clip-rapidata-veo31-16-0" data-origin="benchmark" data-type="text-to-video" data-model="Veo 3.1" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 33</span><span>研究评测</span><span>文生视频</span>
     <a class="permalink" href="#clip-rapidata-veo31-16-0" aria-label="定位到本条">#</a></header>
@@ -1013,7 +1034,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原始数据第 1226 行（从 0 计）的 prompt、model1 和 file_name1 一一对应；合并数据集也将这条提示词和同名视频标为 Veo 3.1。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://huggingface.co/datasets/Rapidata/text-to-video-human-preferences-823k" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>9b5ffd5a1ce186b746990e554dba2a03ee74434d</dd></div><div><dt>版权声明</dt><dd><a href="#notice-rapidata-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-rapidata-veo31-65-0" data-origin="benchmark" data-type="text-to-video" data-model="Veo 3.1"
+<article id="clip-rapidata-veo31-65-0" data-origin="benchmark" data-type="text-to-video" data-model="Veo 3.1" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 34</span><span>研究评测</span><span>文生视频</span>
     <a class="permalink" href="#clip-rapidata-veo31-65-0" aria-label="定位到本条">#</a></header>
@@ -1031,7 +1052,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原始数据第 1205 行（从 0 计）的 prompt、model1 和 file_name1 一一对应；合并数据集也将这条提示词和同名视频标为 Veo 3.1。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://huggingface.co/datasets/Rapidata/text-to-video-human-preferences-823k" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>9b5ffd5a1ce186b746990e554dba2a03ee74434d</dd></div><div><dt>版权声明</dt><dd><a href="#notice-rapidata-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-rapidata-veo31-78-0" data-origin="benchmark" data-type="text-to-video" data-model="Veo 3.1"
+<article id="clip-rapidata-veo31-78-0" data-origin="benchmark" data-type="text-to-video" data-model="Veo 3.1" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 35</span><span>研究评测</span><span>文生视频</span>
     <a class="permalink" href="#clip-rapidata-veo31-78-0" aria-label="定位到本条">#</a></header>
@@ -1049,7 +1070,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原始数据第 312 行（从 0 计）的 prompt、model1 和 file_name1 一一对应；合并数据集也将这条提示词和同名视频标为 Veo 3.1。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://huggingface.co/datasets/Rapidata/text-to-video-human-preferences-823k" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>9b5ffd5a1ce186b746990e554dba2a03ee74434d</dd></div><div><dt>版权声明</dt><dd><a href="#notice-rapidata-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-rapidata-veo31-37-0" data-origin="benchmark" data-type="text-to-video" data-model="Veo 3.1"
+<article id="clip-rapidata-veo31-37-0" data-origin="benchmark" data-type="text-to-video" data-model="Veo 3.1" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 36</span><span>研究评测</span><span>文生视频</span>
     <a class="permalink" href="#clip-rapidata-veo31-37-0" aria-label="定位到本条">#</a></header>
@@ -1067,7 +1088,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原始数据第 0 行（从 0 计）的 prompt、model1 和 file_name1 一一对应；合并数据集也将这条提示词和同名视频标为 Veo 3.1。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://huggingface.co/datasets/Rapidata/text-to-video-human-preferences-823k" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>9b5ffd5a1ce186b746990e554dba2a03ee74434d</dd></div><div><dt>版权声明</dt><dd><a href="#notice-rapidata-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-rapidata-seedance-1-pro-24-7-25-65-0" data-origin="benchmark" data-type="text-to-video" data-model="Seedance 1 Pro"
+<article id="clip-rapidata-seedance-1-pro-24-7-25-65-0" data-origin="benchmark" data-type="text-to-video" data-model="Seedance 1 Pro" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 37</span><span>研究评测</span><span>文生视频</span>
     <a class="permalink" href="#clip-rapidata-seedance-1-pro-24-7-25-65-0" aria-label="定位到本条">#</a></header>
@@ -1085,7 +1106,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原始数据第 449 行（从 0 计）的 prompt、model1 和 file_name1 一一对应；合并数据集也将这条提示词和同名视频标为 Seedance 1 Pro。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://huggingface.co/datasets/Rapidata/text-to-video-human-preferences-823k" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>d1372a65daa341e24d84d659a6dd55210b1ee11a</dd></div><div><dt>版权声明</dt><dd><a href="#notice-rapidata-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-rapidata-0065-veo3-0" data-origin="benchmark" data-type="text-to-video" data-model="Veo 3"
+<article id="clip-rapidata-0065-veo3-0" data-origin="benchmark" data-type="text-to-video" data-model="Veo 3" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 38</span><span>研究评测</span><span>文生视频</span>
     <a class="permalink" href="#clip-rapidata-0065-veo3-0" aria-label="定位到本条">#</a></header>
@@ -1103,7 +1124,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原始数据第 428 行（从 0 计）的 prompt、model1 和 file_name1 一一对应；合并数据集也将这条提示词和同名视频标为 Veo 3。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://huggingface.co/datasets/Rapidata/text-to-video-human-preferences-823k" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>55e98493697808a5acb26a827a154a1b323b15ef</dd></div><div><dt>版权声明</dt><dd><a href="#notice-rapidata-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-rapidata-seedance-1-pro-24-7-25-19-0" data-origin="benchmark" data-type="text-to-video" data-model="Seedance 1 Pro"
+<article id="clip-rapidata-seedance-1-pro-24-7-25-19-0" data-origin="benchmark" data-type="text-to-video" data-model="Seedance 1 Pro" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 39</span><span>研究评测</span><span>文生视频</span>
     <a class="permalink" href="#clip-rapidata-seedance-1-pro-24-7-25-19-0" aria-label="定位到本条">#</a></header>
@@ -1121,7 +1142,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原始数据第 209 行（从 0 计）的 prompt、model1 和 file_name1 一一对应；合并数据集也将这条提示词和同名视频标为 Seedance 1 Pro。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://huggingface.co/datasets/Rapidata/text-to-video-human-preferences-823k" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>d1372a65daa341e24d84d659a6dd55210b1ee11a</dd></div><div><dt>版权声明</dt><dd><a href="#notice-rapidata-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-rapidata-seedance-1-pro-24-7-25-36-0" data-origin="benchmark" data-type="text-to-video" data-model="Seedance 1 Pro"
+<article id="clip-rapidata-seedance-1-pro-24-7-25-36-0" data-origin="benchmark" data-type="text-to-video" data-model="Seedance 1 Pro" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 40</span><span>研究评测</span><span>文生视频</span>
     <a class="permalink" href="#clip-rapidata-seedance-1-pro-24-7-25-36-0" aria-label="定位到本条">#</a></header>
@@ -1139,7 +1160,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原始数据第 149 行（从 0 计）的 prompt、model1 和 file_name1 一一对应；合并数据集也将这条提示词和同名视频标为 Seedance 1 Pro。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://huggingface.co/datasets/Rapidata/text-to-video-human-preferences-823k" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>d1372a65daa341e24d84d659a6dd55210b1ee11a</dd></div><div><dt>版权声明</dt><dd><a href="#notice-rapidata-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-rapidata-seedance-1-pro-24-7-25-51-0" data-origin="benchmark" data-type="text-to-video" data-model="Seedance 1 Pro"
+<article id="clip-rapidata-seedance-1-pro-24-7-25-51-0" data-origin="benchmark" data-type="text-to-video" data-model="Seedance 1 Pro" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 41</span><span>研究评测</span><span>文生视频</span>
     <a class="permalink" href="#clip-rapidata-seedance-1-pro-24-7-25-51-0" aria-label="定位到本条">#</a></header>
@@ -1157,7 +1178,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原始数据第 524 行（从 0 计）的 prompt、model1 和 file_name1 一一对应；合并数据集也将这条提示词和同名视频标为 Seedance 1 Pro。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://huggingface.co/datasets/Rapidata/text-to-video-human-preferences-823k" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>d1372a65daa341e24d84d659a6dd55210b1ee11a</dd></div><div><dt>版权声明</dt><dd><a href="#notice-rapidata-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-rapidata-0046-veo3-0" data-origin="benchmark" data-type="text-to-video" data-model="Veo 3"
+<article id="clip-rapidata-0046-veo3-0" data-origin="benchmark" data-type="text-to-video" data-model="Veo 3" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 42</span><span>研究评测</span><span>文生视频</span>
     <a class="permalink" href="#clip-rapidata-0046-veo3-0" aria-label="定位到本条">#</a></header>
@@ -1175,7 +1196,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原始数据第 506 行（从 0 计）的 prompt、model1 和 file_name1 一一对应；合并数据集也将这条提示词和同名视频标为 Veo 3。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://huggingface.co/datasets/Rapidata/text-to-video-human-preferences-823k" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>55e98493697808a5acb26a827a154a1b323b15ef</dd></div><div><dt>版权声明</dt><dd><a href="#notice-rapidata-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-rapidata-0063-pika2-2-0" data-origin="benchmark" data-type="text-to-video" data-model="Pika 2.2"
+<article id="clip-rapidata-0063-pika2-2-0" data-origin="benchmark" data-type="text-to-video" data-model="Pika 2.2" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 43</span><span>研究评测</span><span>文生视频</span>
     <a class="permalink" href="#clip-rapidata-0063-pika2-2-0" aria-label="定位到本条">#</a></header>
@@ -1193,7 +1214,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原始数据第 1363 行（从 0 计）的 prompt、model1 和 file_name1 一一对应；合并数据集也将这条提示词和同名视频标为 Pika 2.2。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://huggingface.co/datasets/Rapidata/text-to-video-human-preferences-823k" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>170d7a1720302130041bff9aef13d473f7065a87</dd></div><div><dt>版权声明</dt><dd><a href="#notice-rapidata-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-rapidata-0095-pika2-2-0" data-origin="benchmark" data-type="text-to-video" data-model="Pika 2.2"
+<article id="clip-rapidata-0095-pika2-2-0" data-origin="benchmark" data-type="text-to-video" data-model="Pika 2.2" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 44</span><span>研究评测</span><span>文生视频</span>
     <a class="permalink" href="#clip-rapidata-0095-pika2-2-0" aria-label="定位到本条">#</a></header>
@@ -1211,7 +1232,7 @@ summary::-webkit-details-marker{display:none}
     <div><dt>对应依据</dt><dd>原始数据第 1446 行（从 0 计）的 prompt、model1 和 file_name1 一一对应；合并数据集也将这条提示词和同名视频标为 Pika 2.2。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://huggingface.co/datasets/Rapidata/text-to-video-human-preferences-823k" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>170d7a1720302130041bff9aef13d473f7065a87</dd></div><div><dt>版权声明</dt><dd><a href="#notice-rapidata-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-tw-whale-over-cafe" data-origin="community" data-type="text-to-video" data-model="Seedance 2.5"
+<article id="clip-tw-whale-over-cafe" data-origin="community" data-type="text-to-video" data-model="Seedance 2.5" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 45</span><span>社区作品</span><span>文生视频</span>
     <a class="permalink" href="#clip-tw-whale-over-cafe" aria-label="定位到本条">#</a></header>
@@ -1235,7 +1256,7 @@ Native sound: cafe ambience, a ceramic cup touching its saucer, wind through umb
     <div><dt>对应依据</dt><dd>作者实测页的提示词、模型和视频路径与公开数据集中的 whale-over-cafe 一一对应。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 · 提示词与元数据，视频与图片仅外链<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://twistavo.com/prompts/dataset" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>版权声明</dt><dd><a href="#notice-twistavo-cc-by">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-tw-lighthouse-two-shots" data-origin="community" data-type="text-to-video" data-model="Seedance 2.0"
+<article id="clip-tw-lighthouse-two-shots" data-origin="community" data-type="text-to-video" data-model="Seedance 2.0" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 46</span><span>社区作品</span><span>文生视频</span>
     <a class="permalink" href="#clip-tw-lighthouse-two-shots" aria-label="定位到本条">#</a></header>
@@ -1253,7 +1274,7 @@ Native sound: cafe ambience, a ceramic cup touching its saucer, wind through umb
     <div><dt>对应依据</dt><dd>作者实测页的提示词、模型和视频路径与公开数据集中的 lighthouse-two-shots 一一对应。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 · 提示词与元数据，视频与图片仅外链<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://twistavo.com/prompts/dataset" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>版权声明</dt><dd><a href="#notice-twistavo-cc-by">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-tw-dripper-pour-from-still" data-origin="community" data-type="image-to-video" data-model="Seedance 2.0"
+<article id="clip-tw-dripper-pour-from-still" data-origin="community" data-type="image-to-video" data-model="Seedance 2.0" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 47</span><span>社区作品</span><span>图生视频</span>
     <a class="permalink" href="#clip-tw-dripper-pour-from-still" aria-label="定位到本条">#</a></header>
@@ -1271,7 +1292,7 @@ Native sound: cafe ambience, a ceramic cup touching its saucer, wind through umb
     <div><dt>对应依据</dt><dd>作者实测页的提示词、模型和视频路径与公开数据集中的 dripper-pour-from-still 一一对应。 作者指明首帧来自 Grok Imagine 的陶瓷滤杯图，滤杯、石板和叠布与视频开头一致。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 · 提示词与元数据，视频与图片仅外链<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://twistavo.com/prompts/dataset" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>版权声明</dt><dd><a href="#notice-twistavo-cc-by">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-tw-greenhouse-spoken-line" data-origin="community" data-type="text-to-video" data-model="Seedance 2.0"
+<article id="clip-tw-greenhouse-spoken-line" data-origin="community" data-type="text-to-video" data-model="Seedance 2.0" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 48</span><span>社区作品</span><span>文生视频</span>
     <a class="permalink" href="#clip-tw-greenhouse-spoken-line" aria-label="定位到本条">#</a></header>
@@ -1289,7 +1310,7 @@ Native sound: cafe ambience, a ceramic cup touching its saucer, wind through umb
     <div><dt>对应依据</dt><dd>作者实测页的提示词、模型和视频路径与公开数据集中的 greenhouse-spoken-line 一一对应。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 · 提示词与元数据，视频与图片仅外链<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://twistavo.com/prompts/dataset" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>版权声明</dt><dd><a href="#notice-twistavo-cc-by">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-tw-plaza-orbit-dancer" data-origin="community" data-type="text-to-video" data-model="Seedance 2.0"
+<article id="clip-tw-plaza-orbit-dancer" data-origin="community" data-type="text-to-video" data-model="Seedance 2.0" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 49</span><span>社区作品</span><span>文生视频</span>
     <a class="permalink" href="#clip-tw-plaza-orbit-dancer" aria-label="定位到本条">#</a></header>
@@ -1307,7 +1328,7 @@ Native sound: cafe ambience, a ceramic cup touching its saucer, wind through umb
     <div><dt>对应依据</dt><dd>作者实测页的提示词、模型和视频路径与公开数据集中的 plaza-orbit-dancer 一一对应。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 · 提示词与元数据，视频与图片仅外链<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://twistavo.com/prompts/dataset" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>版权声明</dt><dd><a href="#notice-twistavo-cc-by">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-tw-ice-sparkling-water" data-origin="community" data-type="text-to-video" data-model="Seedance 2.0"
+<article id="clip-tw-ice-sparkling-water" data-origin="community" data-type="text-to-video" data-model="Seedance 2.0" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 50</span><span>社区作品</span><span>文生视频</span>
     <a class="permalink" href="#clip-tw-ice-sparkling-water" aria-label="定位到本条">#</a></header>
@@ -1325,7 +1346,7 @@ Native sound: cafe ambience, a ceramic cup touching its saucer, wind through umb
     <div><dt>对应依据</dt><dd>作者实测页的提示词、模型和视频路径与公开数据集中的 ice-sparkling-water 一一对应。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 · 提示词与元数据，视频与图片仅外链<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://twistavo.com/prompts/dataset" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>版权声明</dt><dd><a href="#notice-twistavo-cc-by">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-tw-souk-glide" data-origin="community" data-type="text-to-video" data-model="Seedance 2.0"
+<article id="clip-tw-souk-glide" data-origin="community" data-type="text-to-video" data-model="Seedance 2.0" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 51</span><span>社区作品</span><span>文生视频</span>
     <a class="permalink" href="#clip-tw-souk-glide" aria-label="定位到本条">#</a></header>
@@ -1343,7 +1364,7 @@ Native sound: cafe ambience, a ceramic cup touching its saucer, wind through umb
     <div><dt>对应依据</dt><dd>作者实测页的提示词、模型和视频路径与公开数据集中的 souk-glide 一一对应。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 · 提示词与元数据，视频与图片仅外链<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://twistavo.com/prompts/dataset" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>版权声明</dt><dd><a href="#notice-twistavo-cc-by">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-tw-library-glide" data-origin="community" data-type="text-to-video" data-model="Seedance 2.0"
+<article id="clip-tw-library-glide" data-origin="community" data-type="text-to-video" data-model="Seedance 2.0" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 52</span><span>社区作品</span><span>文生视频</span>
     <a class="permalink" href="#clip-tw-library-glide" aria-label="定位到本条">#</a></header>
@@ -1361,7 +1382,7 @@ Native sound: cafe ambience, a ceramic cup touching its saucer, wind through umb
     <div><dt>对应依据</dt><dd>作者实测页的提示词、模型和视频路径与公开数据集中的 library-glide 一一对应。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 · 提示词与元数据，视频与图片仅外链<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://twistavo.com/prompts/dataset" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>版权声明</dt><dd><a href="#notice-twistavo-cc-by">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-tw-caravan-establishing" data-origin="community" data-type="text-to-video" data-model="Seedance 2.0"
+<article id="clip-tw-caravan-establishing" data-origin="community" data-type="text-to-video" data-model="Seedance 2.0" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 53</span><span>社区作品</span><span>文生视频</span>
     <a class="permalink" href="#clip-tw-caravan-establishing" aria-label="定位到本条">#</a></header>
@@ -1379,7 +1400,7 @@ Native sound: cafe ambience, a ceramic cup touching its saucer, wind through umb
     <div><dt>对应依据</dt><dd>作者实测页的提示词、模型和视频路径与公开数据集中的 caravan-establishing 一一对应。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 · 提示词与元数据，视频与图片仅外链<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://twistavo.com/prompts/dataset" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>版权声明</dt><dd><a href="#notice-twistavo-cc-by">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-tw-kayak-cup-roll" data-origin="community" data-type="text-to-video" data-model="Seedance 2.5"
+<article id="clip-tw-kayak-cup-roll" data-origin="community" data-type="text-to-video" data-model="Seedance 2.5" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 54</span><span>社区作品</span><span>文生视频</span>
     <a class="permalink" href="#clip-tw-kayak-cup-roll" aria-label="定位到本条">#</a></header>
@@ -1397,7 +1418,7 @@ Native sound: cafe ambience, a ceramic cup touching its saucer, wind through umb
     <div><dt>对应依据</dt><dd>作者实测页的提示词、模型和视频路径与公开数据集中的 kayak-cup-roll 一一对应。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 · 提示词与元数据，视频与图片仅外链<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://twistavo.com/prompts/dataset" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>版权声明</dt><dd><a href="#notice-twistavo-cc-by">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-refvid-plush-adventure" data-origin="community" data-type="reference-to-video" data-model="Kling 3.0 Omni"
+<article id="clip-refvid-plush-adventure" data-origin="community" data-type="reference-to-video" data-model="Kling 3.0 Omni" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 55</span><span>社区作品</span><span>参考素材</span>
     <a class="permalink" href="#clip-refvid-plush-adventure" aria-label="定位到本条">#</a></header>
@@ -1417,7 +1438,7 @@ Shot 3: [1] sits on a stone bridge railing watching a river sunset, the city lig
     <div><dt>对应依据</dt><dd>RefVid 在 Plush Adventure 作品页确认以该模板和 4 张参考图生成展示视频；模型与各镜头原词均对应作者公开的 prompts.json。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 · 提示词和参考素材<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://github.com/refvid/awesome-reference-to-video-prompts/blob/8ffa00054153c2baa761caf5b621b47c5bcc7da7/prompts.json" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>8ffa00054153c2baa761caf5b621b47c5bcc7da7</dd></div><div><dt>版权声明</dt><dd><a href="#notice-refvid-cc-by">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-refvid-clay-figure-stopmotion" data-origin="community" data-type="reference-to-video" data-model="Kling 3.0 Omni"
+<article id="clip-refvid-clay-figure-stopmotion" data-origin="community" data-type="reference-to-video" data-model="Kling 3.0 Omni" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 56</span><span>社区作品</span><span>参考素材</span>
     <a class="permalink" href="#clip-refvid-clay-figure-stopmotion" aria-label="定位到本条">#</a></header>
@@ -1436,7 +1457,7 @@ Shot 2: [1] stops, turns to the camera and waves with one clay hand, then gives 
     <div><dt>对应依据</dt><dd>RefVid 在 Claymation 作品页确认以该模板和 4 张参考图生成展示视频；模型与各镜头原词均对应作者公开的 prompts.json。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 · 提示词和参考素材<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://github.com/refvid/awesome-reference-to-video-prompts/blob/8ffa00054153c2baa761caf5b621b47c5bcc7da7/prompts.json" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>8ffa00054153c2baa761caf5b621b47c5bcc7da7</dd></div><div><dt>版权声明</dt><dd><a href="#notice-refvid-cc-by">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-refvid-iced-drink-frost" data-origin="community" data-type="reference-to-video" data-model="Kling 4"
+<article id="clip-refvid-iced-drink-frost" data-origin="community" data-type="reference-to-video" data-model="Kling 4" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 57</span><span>社区作品</span><span>参考素材</span>
     <a class="permalink" href="#clip-refvid-iced-drink-frost" aria-label="定位到本条">#</a></header>
@@ -1454,7 +1475,7 @@ Shot 2: [1] stops, turns to the camera and waves with one clay hand, then gives 
     <div><dt>对应依据</dt><dd>RefVid 在 Iced Drink 作品页确认以该模板和 2 张参考图生成展示视频；模型与各镜头原词均对应作者公开的 prompts.json。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 · 提示词和参考素材<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://github.com/refvid/awesome-reference-to-video-prompts/blob/8ffa00054153c2baa761caf5b621b47c5bcc7da7/prompts.json" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>8ffa00054153c2baa761caf5b621b47c5bcc7da7</dd></div><div><dt>版权声明</dt><dd><a href="#notice-refvid-cc-by">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-refvid-pet-astronaut" data-origin="community" data-type="reference-to-video" data-model="Kling 3.0 Omni"
+<article id="clip-refvid-pet-astronaut" data-origin="community" data-type="reference-to-video" data-model="Kling 3.0 Omni" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 58</span><span>社区作品</span><span>参考素材</span>
     <a class="permalink" href="#clip-refvid-pet-astronaut" aria-label="定位到本条">#</a></header>
@@ -1472,7 +1493,7 @@ Shot 2: [1] stops, turns to the camera and waves with one clay hand, then gives 
     <div><dt>对应依据</dt><dd>RefVid 在 Pet Astronaut 作品页确认以该模板和 4 张参考图生成展示视频；模型与各镜头原词均对应作者公开的 prompts.json。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 · 提示词和参考素材<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://github.com/refvid/awesome-reference-to-video-prompts/blob/8ffa00054153c2baa761caf5b621b47c5bcc7da7/prompts.json" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>8ffa00054153c2baa761caf5b621b47c5bcc7da7</dd></div><div><dt>版权声明</dt><dd><a href="#notice-refvid-cc-by">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-refvid-crochet-showcase" data-origin="community" data-type="reference-to-video" data-model="Kling 3.0 Omni"
+<article id="clip-refvid-crochet-showcase" data-origin="community" data-type="reference-to-video" data-model="Kling 3.0 Omni" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 59</span><span>社区作品</span><span>参考素材</span>
     <a class="permalink" href="#clip-refvid-crochet-showcase" aria-label="定位到本条">#</a></header>
@@ -1491,7 +1512,7 @@ Shot 2: Macro close-up moving across [1]’s stitches and face, every loop of ya
     <div><dt>对应依据</dt><dd>RefVid 在 Crochet Showcase 作品页确认以该模板和 4 张参考图生成展示视频；模型与各镜头原词均对应作者公开的 prompts.json。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 · 提示词和参考素材<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://github.com/refvid/awesome-reference-to-video-prompts/blob/8ffa00054153c2baa761caf5b621b47c5bcc7da7/prompts.json" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>8ffa00054153c2baa761caf5b621b47c5bcc7da7</dd></div><div><dt>版权声明</dt><dd><a href="#notice-refvid-cc-by">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-refvid-diorama-miniature" data-origin="community" data-type="reference-to-video" data-model="Kling 3.0 Omni"
+<article id="clip-refvid-diorama-miniature" data-origin="community" data-type="reference-to-video" data-model="Kling 3.0 Omni" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 60</span><span>社区作品</span><span>参考素材</span>
     <a class="permalink" href="#clip-refvid-diorama-miniature" aria-label="定位到本条">#</a></header>
@@ -1509,7 +1530,7 @@ Shot 2: Macro close-up moving across [1]’s stitches and face, every loop of ya
     <div><dt>对应依据</dt><dd>RefVid 在 Miniature Diorama 作品页确认以该模板和 4 张参考图生成展示视频；模型与各镜头原词均对应作者公开的 prompts.json。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 · 提示词和参考素材<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://github.com/refvid/awesome-reference-to-video-prompts/blob/8ffa00054153c2baa761caf5b621b47c5bcc7da7/prompts.json" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>8ffa00054153c2baa761caf5b621b47c5bcc7da7</dd></div><div><dt>版权声明</dt><dd><a href="#notice-refvid-cc-by">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-refvid-watch-macro" data-origin="community" data-type="reference-to-video" data-model="Kling 4"
+<article id="clip-refvid-watch-macro" data-origin="community" data-type="reference-to-video" data-model="Kling 4" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 61</span><span>社区作品</span><span>参考素材</span>
     <a class="permalink" href="#clip-refvid-watch-macro" aria-label="定位到本条">#</a></header>
@@ -1527,7 +1548,7 @@ Shot 2: Macro close-up moving across [1]’s stitches and face, every loop of ya
     <div><dt>对应依据</dt><dd>RefVid 在 Watch Macro 作品页确认以该模板和 2 张参考图生成展示视频；模型与各镜头原词均对应作者公开的 prompts.json。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 · 提示词和参考素材<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://github.com/refvid/awesome-reference-to-video-prompts/blob/8ffa00054153c2baa761caf5b621b47c5bcc7da7/prompts.json" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>8ffa00054153c2baa761caf5b621b47c5bcc7da7</dd></div><div><dt>版权声明</dt><dd><a href="#notice-refvid-cc-by">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-refvid-car-cinematic-drive" data-origin="community" data-type="reference-to-video" data-model="Kling 3.0 Omni"
+<article id="clip-refvid-car-cinematic-drive" data-origin="community" data-type="reference-to-video" data-model="Kling 3.0 Omni" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 62</span><span>社区作品</span><span>参考素材</span>
     <a class="permalink" href="#clip-refvid-car-cinematic-drive" aria-label="定位到本条">#</a></header>
@@ -1546,7 +1567,7 @@ Shot 2: [1] passes slowly close to the camera on the same road, the warm light r
     <div><dt>对应依据</dt><dd>RefVid 在 Cinematic Drive 作品页确认以该模板和 4 张参考图生成展示视频；模型与各镜头原词均对应作者公开的 prompts.json。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 · 提示词和参考素材<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://github.com/refvid/awesome-reference-to-video-prompts/blob/8ffa00054153c2baa761caf5b621b47c5bcc7da7/prompts.json" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>8ffa00054153c2baa761caf5b621b47c5bcc7da7</dd></div><div><dt>版权声明</dt><dd><a href="#notice-refvid-cc-by">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-refvid-mascot-wave-hello" data-origin="community" data-type="reference-to-video" data-model="Kling 3.0 Omni"
+<article id="clip-refvid-mascot-wave-hello" data-origin="community" data-type="reference-to-video" data-model="Kling 3.0 Omni" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 63</span><span>社区作品</span><span>参考素材</span>
     <a class="permalink" href="#clip-refvid-mascot-wave-hello" aria-label="定位到本条">#</a></header>
@@ -1564,7 +1585,7 @@ Shot 2: [1] passes slowly close to the camera on the same road, the warm light r
     <div><dt>对应依据</dt><dd>RefVid 在 Mascot Hello 作品页确认以该模板和 4 张参考图生成展示视频；模型与各镜头原词均对应作者公开的 prompts.json。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 · 提示词和参考素材<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://github.com/refvid/awesome-reference-to-video-prompts/blob/8ffa00054153c2baa761caf5b621b47c5bcc7da7/prompts.json" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>8ffa00054153c2baa761caf5b621b47c5bcc7da7</dd></div><div><dt>版权声明</dt><dd><a href="#notice-refvid-cc-by">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-refvid-pet-underwater-swim" data-origin="community" data-type="reference-to-video" data-model="Kling 3.0 Omni"
+<article id="clip-refvid-pet-underwater-swim" data-origin="community" data-type="reference-to-video" data-model="Kling 3.0 Omni" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 64</span><span>社区作品</span><span>参考素材</span>
     <a class="permalink" href="#clip-refvid-pet-underwater-swim" aria-label="定位到本条">#</a></header>
@@ -1582,7 +1603,7 @@ Shot 2: [1] passes slowly close to the camera on the same road, the warm light r
     <div><dt>对应依据</dt><dd>RefVid 在 Pet Underwater 作品页确认以该模板和 4 张参考图生成展示视频；模型与各镜头原词均对应作者公开的 prompts.json。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 · 提示词和参考素材<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://github.com/refvid/awesome-reference-to-video-prompts/blob/8ffa00054153c2baa761caf5b621b47c5bcc7da7/prompts.json" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>8ffa00054153c2baa761caf5b621b47c5bcc7da7</dd></div><div><dt>版权声明</dt><dd><a href="#notice-refvid-cc-by">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-refvid-toy-comes-alive" data-origin="community" data-type="reference-to-video" data-model="Kling 3.0 Omni"
+<article id="clip-refvid-toy-comes-alive" data-origin="community" data-type="reference-to-video" data-model="Kling 3.0 Omni" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 65</span><span>社区作品</span><span>参考素材</span>
     <a class="permalink" href="#clip-refvid-toy-comes-alive" aria-label="定位到本条">#</a></header>
@@ -1601,7 +1622,7 @@ Shot 2: [1] comes to life: it blinks, looks around curiously, then takes a few s
     <div><dt>对应依据</dt><dd>RefVid 在 Toy Comes Alive 作品页确认以该模板和 4 张参考图生成展示视频；模型与各镜头原词均对应作者公开的 prompts.json。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 · 提示词和参考素材<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://github.com/refvid/awesome-reference-to-video-prompts/blob/8ffa00054153c2baa761caf5b621b47c5bcc7da7/prompts.json" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>8ffa00054153c2baa761caf5b621b47c5bcc7da7</dd></div><div><dt>版权声明</dt><dd><a href="#notice-refvid-cc-by">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-workflow-wan22-neon" data-origin="official" data-type="text-to-video" data-model="Wan 2.2 T2V 14B"
+<article id="clip-workflow-wan22-neon" data-origin="official" data-type="text-to-video" data-model="Wan 2.2 T2V 14B" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="animation" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 66</span><span>官方示例</span><span>文生视频</span>
     <a class="permalink" href="#clip-workflow-wan22-neon" aria-label="定位到本条">#</a></header>
@@ -1619,7 +1640,7 @@ Shot 2: [1] comes to life: it blinks, looks around curiously, then takes a few s
     <div><dt>对应依据</dt><dd>核对了动态 WebP 内嵌的提示词、模型文件和采样参数。正向和负向提示与配套工作流一致。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/comfyanonymous/ComfyUI_examples/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">ComfyUI Examples workflow license<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://comfyanonymous.github.io/ComfyUI_examples/wan22/text_to_video_wan22_14B.json" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>f9431bb000ce792094ff345446e22cac1ea6cef3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-comfyui-workflows">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-workflow-ltx-smile" data-origin="official" data-type="text-to-video" data-model="LTX-Video 2B 0.9"
+<article id="clip-workflow-ltx-smile" data-origin="official" data-type="text-to-video" data-model="LTX-Video 2B 0.9" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="animation" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 67</span><span>官方示例</span><span>文生视频</span>
     <a class="permalink" href="#clip-workflow-ltx-smile" aria-label="定位到本条">#</a></header>
@@ -1637,7 +1658,7 @@ Shot 2: [1] comes to life: it blinks, looks around curiously, then takes a few s
     <div><dt>对应依据</dt><dd>核对了动态 WebP 内嵌的提示词、模型文件和采样参数。正向和负向提示与配套工作流一致。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/comfyanonymous/ComfyUI_examples/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">ComfyUI Examples workflow license<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://comfyanonymous.github.io/ComfyUI_examples/ltxv/ltxv_text_to_video.json" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>f9431bb000ce792094ff345446e22cac1ea6cef3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-comfyui-workflows">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-workflow-cosmos-fox" data-origin="official" data-type="text-to-video" data-model="Cosmos 1.0 Diffusion 7B Text2World"
+<article id="clip-workflow-cosmos-fox" data-origin="official" data-type="text-to-video" data-model="Cosmos 1.0 Diffusion 7B Text2World" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="animation" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 68</span><span>官方示例</span><span>文生视频</span>
     <a class="permalink" href="#clip-workflow-cosmos-fox" aria-label="定位到本条">#</a></header>
@@ -1657,7 +1678,7 @@ Shot 2: [1] comes to life: it blinks, looks around curiously, then takes a few s
     <div><dt>对应依据</dt><dd>核对了动态 WebP 内嵌的提示词、模型文件和采样参数。正向和负向提示与配套工作流一致。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/comfyanonymous/ComfyUI_examples/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">ComfyUI Examples workflow license<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://comfyanonymous.github.io/ComfyUI_examples/cosmos/text_to_video_cosmos_7B.json" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>f9431bb000ce792094ff345446e22cac1ea6cef3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-comfyui-workflows">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-workflow-hunyuan-fox" data-origin="official" data-type="text-to-video" data-model="HunyuanVideo T2V 720p BF16"
+<article id="clip-workflow-hunyuan-fox" data-origin="official" data-type="text-to-video" data-model="HunyuanVideo T2V 720p BF16" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="animation" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 69</span><span>官方示例</span><span>文生视频</span>
     <a class="permalink" href="#clip-workflow-hunyuan-fox" aria-label="定位到本条">#</a></header>
@@ -1675,7 +1696,7 @@ Shot 2: [1] comes to life: it blinks, looks around curiously, then takes a few s
     <div><dt>对应依据</dt><dd>核对了动态 WebP 内嵌的提示词、模型文件和采样参数。正向提示与配套工作流一致。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/comfyanonymous/ComfyUI_examples/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">ComfyUI Examples workflow license<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://comfyanonymous.github.io/ComfyUI_examples/hunyuan_video/hunyuan_video_text_to_video.json" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>f9431bb000ce792094ff345446e22cac1ea6cef3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-comfyui-workflows">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-workflow-ltx-alpine" data-origin="official" data-type="text-to-video" data-model="LTX-Video 2B 0.9.5"
+<article id="clip-workflow-ltx-alpine" data-origin="official" data-type="text-to-video" data-model="LTX-Video 2B 0.9.5" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="animation" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 70</span><span>官方示例</span><span>文生视频</span>
     <a class="permalink" href="#clip-workflow-ltx-alpine" aria-label="定位到本条">#</a></header>
@@ -1693,7 +1714,7 @@ Shot 2: [1] comes to life: it blinks, looks around curiously, then takes a few s
     <div><dt>对应依据</dt><dd>核对了动态 WebP 内嵌的提示词、模型文件和采样参数。正向和负向提示与配套工作流一致。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/comfyanonymous/ComfyUI_examples/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">ComfyUI Examples workflow license<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://comfyanonymous.github.io/ComfyUI_examples/ltxv/ltxv_text_to_video_0.9.5.json" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>f9431bb000ce792094ff345446e22cac1ea6cef3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-comfyui-workflows">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-workflow-wan21-running" data-origin="official" data-type="text-to-video" data-model="Wan 2.1 T2V 1.3B"
+<article id="clip-workflow-wan21-running" data-origin="official" data-type="text-to-video" data-model="Wan 2.1 T2V 1.3B" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="animation" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 71</span><span>官方示例</span><span>文生视频</span>
     <a class="permalink" href="#clip-workflow-wan21-running" aria-label="定位到本条">#</a></header>
@@ -1711,7 +1732,7 @@ Shot 2: [1] comes to life: it blinks, looks around curiously, then takes a few s
     <div><dt>对应依据</dt><dd>核对了动态 WebP 内嵌的提示词、模型文件和采样参数。正向和负向提示与配套工作流一致。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/comfyanonymous/ComfyUI_examples/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">ComfyUI Examples workflow license<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://comfyanonymous.github.io/ComfyUI_examples/wan/text_to_video_wan.json" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>f9431bb000ce792094ff345446e22cac1ea6cef3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-comfyui-workflows">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-workflow-wan22-volcano" data-origin="official" data-type="text-to-video" data-model="Wan 2.2 TI2V 5B"
+<article id="clip-workflow-wan22-volcano" data-origin="official" data-type="text-to-video" data-model="Wan 2.2 TI2V 5B" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="animation" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 72</span><span>官方示例</span><span>文生视频</span>
     <a class="permalink" href="#clip-workflow-wan22-volcano" aria-label="定位到本条">#</a></header>
@@ -1729,7 +1750,7 @@ Shot 2: [1] comes to life: it blinks, looks around curiously, then takes a few s
     <div><dt>对应依据</dt><dd>核对了动态 WebP 内嵌的提示词、模型文件和采样参数。正向和负向提示与配套工作流一致。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/comfyanonymous/ComfyUI_examples/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">ComfyUI Examples workflow license<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>原始数据</dt><dd><a class="" href="https://comfyanonymous.github.io/ComfyUI_examples/wan22/text_to_video_wan22_5B.json" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>f9431bb000ce792094ff345446e22cac1ea6cef3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-comfyui-workflows">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-workflow-mochi-sunset" data-origin="official" data-type="text-to-video" data-model="Mochi Preview BF16"
+<article id="clip-workflow-mochi-sunset" data-origin="official" data-type="text-to-video" data-model="Mochi Preview BF16" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="animation" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 73</span><span>官方示例</span><span>文生视频</span>
     <a class="permalink" href="#clip-workflow-mochi-sunset" aria-label="定位到本条">#</a></header>
@@ -1747,7 +1768,7 @@ Shot 2: [1] comes to life: it blinks, looks around curiously, then takes a few s
     <div><dt>对应依据</dt><dd>核对了动态 WebP 内嵌的提示词、模型文件和采样参数。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/comfyanonymous/ComfyUI_examples/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">ComfyUI Examples workflow license<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>f9431bb000ce792094ff345446e22cac1ea6cef3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-comfyui-workflows">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-veo3-oak" data-origin="official" data-type="text-to-video" data-model="Veo 3.0 Preview"
+<article id="clip-veo3-oak" data-origin="official" data-type="text-to-video" data-model="Veo 3.0 Preview" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 74</span><span>官方示例</span><span>文生视频</span>
     <a class="permalink" href="#clip-veo3-oak" aria-label="定位到本条">#</a></header>
@@ -1765,7 +1786,7 @@ Shot 2: [1] comes to life: it blinks, looks around curiously, then takes a few s
     <div><dt>对应依据</dt><dd>原始发布版代码指定 Veo 3.0 Preview，公开 MP4 与同一提示词单元内嵌的输出文件 SHA-256 一致。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/google-gemini/cookbook/blob/44953b3a455e75689dec4a3dc6ddc50f32441c80/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>44953b3a455e75689dec4a3dc6ddc50f32441c80</dd></div><div><dt>版权声明</dt><dd><a href="#notice-google-cookbook-veo-2025-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-veo3-coast" data-origin="official" data-type="text-to-video" data-model="Veo 3.0 Preview"
+<article id="clip-veo3-coast" data-origin="official" data-type="text-to-video" data-model="Veo 3.0 Preview" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 75</span><span>官方示例</span><span>文生视频</span>
     <a class="permalink" href="#clip-veo3-coast" aria-label="定位到本条">#</a></header>
@@ -1783,7 +1804,7 @@ Shot 2: [1] comes to life: it blinks, looks around curiously, then takes a few s
     <div><dt>对应依据</dt><dd>原始发布版代码指定 Veo 3.0 Preview，公开 MP4 与同一提示词单元内嵌的输出文件 SHA-256 一致。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/google-gemini/cookbook/blob/44953b3a455e75689dec4a3dc6ddc50f32441c80/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>44953b3a455e75689dec4a3dc6ddc50f32441c80</dd></div><div><dt>版权声明</dt><dd><a href="#notice-google-cookbook-veo-2025-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-veo3-raindrops" data-origin="official" data-type="text-to-video" data-model="Veo 3.0 Preview"
+<article id="clip-veo3-raindrops" data-origin="official" data-type="text-to-video" data-model="Veo 3.0 Preview" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 76</span><span>官方示例</span><span>文生视频</span>
     <a class="permalink" href="#clip-veo3-raindrops" aria-label="定位到本条">#</a></header>
@@ -1801,7 +1822,7 @@ Shot 2: [1] comes to life: it blinks, looks around curiously, then takes a few s
     <div><dt>对应依据</dt><dd>原始发布版代码指定 Veo 3.0 Preview，公开 MP4 与同一提示词单元内嵌的输出文件 SHA-256 一致。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/google-gemini/cookbook/blob/44953b3a455e75689dec4a3dc6ddc50f32441c80/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>44953b3a455e75689dec4a3dc6ddc50f32441c80</dd></div><div><dt>版权声明</dt><dd><a href="#notice-google-cookbook-veo-2025-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-veo3-fireworks" data-origin="official" data-type="text-to-video" data-model="Veo 3.0 Preview"
+<article id="clip-veo3-fireworks" data-origin="official" data-type="text-to-video" data-model="Veo 3.0 Preview" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 77</span><span>官方示例</span><span>文生视频</span>
     <a class="permalink" href="#clip-veo3-fireworks" aria-label="定位到本条">#</a></header>
@@ -1819,7 +1840,7 @@ Shot 2: [1] comes to life: it blinks, looks around curiously, then takes a few s
     <div><dt>对应依据</dt><dd>原始发布版代码指定 Veo 3.0 Preview，公开 MP4 与同一提示词单元内嵌的输出文件 SHA-256 一致。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/google-gemini/cookbook/blob/44953b3a455e75689dec4a3dc6ddc50f32441c80/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>44953b3a455e75689dec4a3dc6ddc50f32441c80</dd></div><div><dt>版权声明</dt><dd><a href="#notice-google-cookbook-veo-2025-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-veo3-sunflowers" data-origin="official" data-type="text-to-video" data-model="Veo 3.0 Preview"
+<article id="clip-veo3-sunflowers" data-origin="official" data-type="text-to-video" data-model="Veo 3.0 Preview" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 78</span><span>官方示例</span><span>文生视频</span>
     <a class="permalink" href="#clip-veo3-sunflowers" aria-label="定位到本条">#</a></header>
@@ -1837,7 +1858,7 @@ Shot 2: [1] comes to life: it blinks, looks around curiously, then takes a few s
     <div><dt>对应依据</dt><dd>原始发布版代码指定 Veo 3.0 Preview，公开 MP4 与同一提示词单元内嵌的输出文件 SHA-256 一致。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/google-gemini/cookbook/blob/44953b3a455e75689dec4a3dc6ddc50f32441c80/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>44953b3a455e75689dec4a3dc6ddc50f32441c80</dd></div><div><dt>版权声明</dt><dd><a href="#notice-google-cookbook-veo-2025-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-omni-alphabet" data-origin="official" data-type="text-to-video" data-model="Gemini Omni Flash Preview"
+<article id="clip-omni-alphabet" data-origin="official" data-type="text-to-video" data-model="Gemini Omni Flash Preview" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 79</span><span>官方示例</span><span>文生视频</span>
     <a class="permalink" href="#clip-omni-alphabet" aria-label="定位到本条">#</a></header>
@@ -1862,7 +1883,7 @@ Shot 2: [1] comes to life: it blinks, looks around curiously, then takes a few s
     <div><dt>对应依据</dt><dd>原始笔记本的输入与输出可对应，公开 MP4 的 SHA-256 与该版内嵌视频一致。模型按原版配置标注。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/google-gemini/cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-google-cookbook-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-omni-under-glow" data-origin="official" data-type="video-edit" data-model="Gemini Omni Flash Preview"
+<article id="clip-omni-under-glow" data-origin="official" data-type="video-edit" data-model="Gemini Omni Flash Preview" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="licensed" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 80</span><span>官方示例</span><span>视频编辑</span>
     <a class="permalink" href="#clip-omni-under-glow" aria-label="定位到本条">#</a></header>
@@ -1880,7 +1901,7 @@ Shot 2: [1] comes to life: it blinks, looks around curiously, then takes a few s
     <div><dt>对应依据</dt><dd>初版笔记本第 53 号单元的紫色底灯指令与内嵌成片同组，MP4 的 SHA-256 一致。后续指南误将这一片段也用于改蓝色车漆的示例。</dd></div><div><dt>提示词许可</dt><dd><a class="" href="https://github.com/google-gemini/cookbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3</dd></div><div><dt>版权声明</dt><dd><a href="#notice-google-cookbook-apache">阅读完整许可</a></dd></div></dl>
   </details>
 </article>
-<article id="clip-runway-gen45-lakeside-pan" data-origin="official" data-type="text-to-video" data-model="Runway Gen-4.5"
+<article id="clip-runway-gen45-lakeside-pan" data-origin="official" data-type="text-to-video" data-model="Runway Gen-4.5" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="source-only" data-medium="animation" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 81</span><span>官方示例</span><span>文生视频</span>
     <a class="permalink" href="#clip-runway-gen45-lakeside-pan" aria-label="定位到本条">#</a></header>
@@ -1898,7 +1919,7 @@ Shot 2: [1] comes to life: it blinks, looks around curiously, then takes a few s
     <div><dt>对应依据</dt><dd>官网将原词与成片列在 Pan 同一行，并明确这组为 Gen-4.5 文生视频。独立打开了原站动图链接，看到画面扫过湖面和划艇。</dd></div></dl>
   </details>
 </article>
-<article id="clip-runway-gen45-field-truck" data-origin="official" data-type="text-to-video" data-model="Runway Gen-4.5"
+<article id="clip-runway-gen45-field-truck" data-origin="official" data-type="text-to-video" data-model="Runway Gen-4.5" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="source-only" data-medium="animation" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 82</span><span>官方示例</span><span>文生视频</span>
     <a class="permalink" href="#clip-runway-gen45-field-truck" aria-label="定位到本条">#</a></header>
@@ -1916,7 +1937,7 @@ Shot 2: [1] comes to life: it blinks, looks around curiously, then takes a few s
     <div><dt>对应依据</dt><dd>官网将原词与成片列在 Truck 同一行，并明确这组为 Gen-4.5 文生视频。输出标签注明 Gen-4_5，浏览器在原页解码并看到花田人物画面。</dd></div></dl>
   </details>
 </article>
-<article id="clip-runway-gen45-lunar-tracking" data-origin="official" data-type="text-to-video" data-model="Runway Gen-4.5"
+<article id="clip-runway-gen45-lunar-tracking" data-origin="official" data-type="text-to-video" data-model="Runway Gen-4.5" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="source-only" data-medium="animation" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 83</span><span>官方示例</span><span>文生视频</span>
     <a class="permalink" href="#clip-runway-gen45-lunar-tracking" aria-label="定位到本条">#</a></header>
@@ -1934,7 +1955,7 @@ Shot 2: [1] comes to life: it blinks, looks around curiously, then takes a few s
     <div><dt>对应依据</dt><dd>官网将原词与月面滑板动图列在 Tracking 同一行。输出标签注明 Gen-4_5，浏览器在原页看到滑板者运动。Runway 文生视频指南重复展示同一输出，仅收录一次。</dd></div></dl>
   </details>
 </article>
-<article id="clip-runway-gen45-office-crane" data-origin="official" data-type="text-to-video" data-model="Runway Gen-4.5"
+<article id="clip-runway-gen45-office-crane" data-origin="official" data-type="text-to-video" data-model="Runway Gen-4.5" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="source-only" data-medium="animation" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 84</span><span>官方示例</span><span>文生视频</span>
     <a class="permalink" href="#clip-runway-gen45-office-crane" aria-label="定位到本条">#</a></header>
@@ -1952,7 +1973,7 @@ Shot 2: [1] comes to life: it blinks, looks around curiously, then takes a few s
     <div><dt>对应依据</dt><dd>官网将原词与办公室动图列在 Crane/Jib 同一行。输出标签注明 Gen-4_5，浏览器在原页解码并看到工位画面。</dd></div></dl>
   </details>
 </article>
-<article id="clip-runway-gen45-snake-orbit" data-origin="official" data-type="text-to-video" data-model="Runway Gen-4.5"
+<article id="clip-runway-gen45-snake-orbit" data-origin="official" data-type="text-to-video" data-model="Runway Gen-4.5" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="source-only" data-medium="animation" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 85</span><span>官方示例</span><span>文生视频</span>
     <a class="permalink" href="#clip-runway-gen45-snake-orbit" aria-label="定位到本条">#</a></header>
@@ -1970,7 +1991,7 @@ Shot 2: [1] comes to life: it blinks, looks around curiously, then takes a few s
     <div><dt>对应依据</dt><dd>官网将原词与静物动图列在 Orbit 同一行。输出标签注明 Gen-4_5，浏览器在原页解码并看到蛇与水果。未测量成片的旋转角度。</dd></div></dl>
   </details>
 </article>
-<article id="clip-runway-gen45-chameleon-crashzoom" data-origin="official" data-type="text-to-video" data-model="Runway Gen-4.5"
+<article id="clip-runway-gen45-chameleon-crashzoom" data-origin="official" data-type="text-to-video" data-model="Runway Gen-4.5" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="source-only" data-medium="animation" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 86</span><span>官方示例</span><span>文生视频</span>
     <a class="permalink" href="#clip-runway-gen45-chameleon-crashzoom" aria-label="定位到本条">#</a></header>
@@ -1988,7 +2009,7 @@ Shot 2: [1] comes to life: it blinks, looks around curiously, then takes a few s
     <div><dt>对应依据</dt><dd>官网将原词与变色龙动图列在 Crash zoom 同一行。输出标签注明 Gen-4_5，浏览器在原页解码并看到枝上的变色龙。</dd></div></dl>
   </details>
 </article>
-<article id="clip-runway-gen45-soda-push" data-origin="official" data-type="image-to-video" data-model="Runway Gen-4.5"
+<article id="clip-runway-gen45-soda-push" data-origin="official" data-type="image-to-video" data-model="Runway Gen-4.5" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="source-only" data-medium="animation" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 87</span><span>官方示例</span><span>图生视频</span>
     <a class="permalink" href="#clip-runway-gen45-soda-push" aria-label="定位到本条">#</a></header>
@@ -2006,7 +2027,7 @@ Shot 2: [1] comes to life: it blinks, looks around curiously, then takes a few s
     <div><dt>对应依据</dt><dd>官网将原词、参考图和动图列在同一行，输出标签明确写 Gen-4_5。浏览器在原页分别解码输入图（1376 × 768）和 GIF（640 × 360），核对人物与汽水罐。</dd></div></dl>
   </details>
 </article>
-<article id="clip-runway-gen45-fox-whippan" data-origin="official" data-type="image-to-video" data-model="Runway Gen-4.5"
+<article id="clip-runway-gen45-fox-whippan" data-origin="official" data-type="image-to-video" data-model="Runway Gen-4.5" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="source-only" data-medium="animation" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 88</span><span>官方示例</span><span>图生视频</span>
     <a class="permalink" href="#clip-runway-gen45-fox-whippan" aria-label="定位到本条">#</a></header>
@@ -2024,7 +2045,7 @@ Shot 2: [1] comes to life: it blinks, looks around curiously, then takes a few s
     <div><dt>对应依据</dt><dd>官网将原词、参考图和动图列在同一行，输出标签明确写 Gen-4_5，标明三个动作的同一顺序。浏览器解码输入图（3168 × 1344），并单独打开 GIF（792 × 336）核对画面。</dd></div></dl>
   </details>
 </article>
-<article id="clip-kling30-audio-jp-station" data-origin="official" data-type="image-to-video" data-model="Kling VIDEO 3.0"
+<article id="clip-kling30-audio-jp-station" data-origin="official" data-type="image-to-video" data-model="Kling VIDEO 3.0" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="source-only" data-medium="page" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 89</span><span>官方示例</span><span>图生视频</span>
     <a class="permalink" href="#clip-kling30-audio-jp-station" aria-label="定位到本条">#</a></header>
@@ -2042,7 +2063,7 @@ Shot 2: [1] comes to life: it blinks, looks around curiously, then takes a few s
     <div><dt>对应依据</dt><dd>官方 VIDEO 3.0 指南明确配对本行原词、参考图及成片。浏览器打开同一行的成片并见到车站、列车、人物和便当。未逐字核听，也未量化口型同步。</dd></div></dl>
   </details>
 </article>
-<article id="clip-kling30-audio-ko-rooftop" data-origin="official" data-type="image-to-video" data-model="Kling VIDEO 3.0"
+<article id="clip-kling30-audio-ko-rooftop" data-origin="official" data-type="image-to-video" data-model="Kling VIDEO 3.0" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="source-only" data-medium="page" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 90</span><span>官方示例</span><span>图生视频</span>
     <a class="permalink" href="#clip-kling30-audio-ko-rooftop" aria-label="定位到本条">#</a></header>
@@ -2060,7 +2081,7 @@ Shot 2: [1] comes to life: it blinks, looks around curiously, then takes a few s
     <div><dt>对应依据</dt><dd>官方 VIDEO 3.0 指南明确配对本行原词、参考图及成片。浏览器播放同一行的屋顶成片。另一篇 3.0／Omni 博客复用天台场景并改写提示词，不作为另一条或 Omni 版本。未逐字核听，也未量化口型同步。</dd></div></dl>
   </details>
 </article>
-<article id="clip-kling30-audio-es-madrid" data-origin="official" data-type="image-to-video" data-model="Kling VIDEO 3.0"
+<article id="clip-kling30-audio-es-madrid" data-origin="official" data-type="image-to-video" data-model="Kling VIDEO 3.0" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="source-only" data-medium="page" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 91</span><span>官方示例</span><span>图生视频</span>
     <a class="permalink" href="#clip-kling30-audio-es-madrid" aria-label="定位到本条">#</a></header>
@@ -2078,7 +2099,7 @@ Shot 2: [1] comes to life: it blinks, looks around curiously, then takes a few s
     <div><dt>对应依据</dt><dd>官方 VIDEO 3.0 指南明确配对本行原词、参考图及成片。浏览器播放同一行的马德里成片。未逐字核听，也未量化口型同步。</dd></div></dl>
   </details>
 </article>
-<article id="clip-kling30-audio-cantonese-office" data-origin="official" data-type="image-to-video" data-model="Kling VIDEO 3.0"
+<article id="clip-kling30-audio-cantonese-office" data-origin="official" data-type="image-to-video" data-model="Kling VIDEO 3.0" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="source-only" data-medium="page" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 92</span><span>官方示例</span><span>图生视频</span>
     <a class="permalink" href="#clip-kling30-audio-cantonese-office" aria-label="定位到本条">#</a></header>
@@ -2096,7 +2117,7 @@ Shot 2: [1] comes to life: it blinks, looks around curiously, then takes a few s
     <div><dt>对应依据</dt><dd>官方 VIDEO 3.0 指南明确配对本行原词、参考图及成片。浏览器播放同一行的粤语案例。只注明提示词夹用英文，未把整段台词复现视为已核。未逐字核听，也未量化口型同步。</dd></div></dl>
   </details>
 </article>
-<article id="clip-sora2-audio-snow-explorers" data-origin="official" data-type="text-to-video" data-model="Sora 2"
+<article id="clip-sora2-audio-snow-explorers" data-origin="official" data-type="text-to-video" data-model="Sora 2" data-assistant="" data-workflow="video-model" data-family=""
     data-mode="source-only" data-medium="video" tabindex="-1">
   <header class="scene-top"><span class="scene-id">SHOT 93</span><span>官方示例</span><span>文生视频</span>
     <a class="permalink" href="#clip-sora2-audio-snow-explorers" aria-label="定位到本条">#</a></header>
@@ -2112,6 +2133,177 @@ Shot 2: [1] comes to life: it blinks, looks around curiously, then takes a few s
   <details><summary>来源与核查<span>2026-12-14</span></summary>
     <dl><div><dt>发布来源</dt><dd>OpenAI · Sora 2 is here · OpenAI · 2025-09-30</dd></div>
     <div><dt>对应依据</dt><dd>Sora 2 发布页原生音频组的缩略图提示词与原站视频文件对应。浏览器直接播放到末尾并看到两位登山者画面和音量控件。未逐字核听。</dd></div></dl>
+  </details>
+</article>
+<article id="clip-codex-astra-strata" data-origin="official" data-type="code-render" data-model="" data-assistant="Codex" data-workflow="code-render" data-family="gpt"
+    data-mode="source-only" data-medium="page" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 94</span><span>官方示例</span><span>代码渲染</span>
+    <a class="permalink" href="#clip-codex-astra-strata" aria-label="定位到本条">#</a></header>
+  <h2>Strata：从质子进入数据中心</h2>
+  <div class="descriptor"><strong>Codex</strong><div class="chips"><span>连续运镜</span><span>多尺度3D</span><span>科普</span></div></div>
+  <dl class="settings production-roles" aria-label="制作分工"><div><dt>编程助手</dt><dd>Codex</dd></div><div><dt>助手模型</dt><dd>GPT-6.3 Astra</dd></div><div><dt>渲染工具或技术栈</dt><dd>Three.js</dd></div><div><dt>制作方式</dt><dd>代码渲染，非原生文生视频</dd></div></dl>
+  <div class="actions"><a class="play" href="https://developers.openai.com/showcase/strata" target="_blank" rel="noopener noreferrer">打开视频页<span aria-hidden="true"> ↗</span></a><a class="source" href="https://developers.openai.com/showcase/strata" target="_blank" rel="noopener noreferrer">查看给编程助手的提示词<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词见来源</h3></div>
+    <p class="locator"><b>原文位置：</b>How it was built → Initial prompt → Show full prompt；同页上方播放器，另见后续步骤</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>先确定起点、终点和同一条连续镜头。再分轮指定芯片、机板、机架与园区之间的尺度切换。</p></section>
+  <dl class="settings"><div><dt>官网播放时长</dt><dd>12 秒</dd></div><div><dt>网页播放画面</dt><dd>1280 × 640</dd></div><div><dt>官网列出制作阶段</dt><dd>4</dd></div><div><dt>推理档位</dt><dd>官网未说明</dd></div></dl>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>OpenAI Showcase · Thomas Ricouard / OpenAI</dd></div>
+    <div><dt>对应依据</dt><dd>官网将起始提示与四阶段制作过程放在同一作品页；页面播放的是 12 秒展示片段。 已在原站播放核对；成片来自代码与后续迭代，不是 GPT 的原生视频推理。</dd></div></dl>
+  </details>
+</article>
+<article id="clip-codex-astra-after-the-rain" data-origin="official" data-type="code-render" data-model="" data-assistant="Codex" data-workflow="code-render" data-family="gpt"
+    data-mode="source-only" data-medium="page" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 95</span><span>官方示例</span><span>代码渲染</span>
+    <a class="permalink" href="#clip-codex-astra-after-the-rain" aria-label="定位到本条">#</a></header>
+  <h2>After the Rain：破碗里的锦鲤</h2>
+  <div class="descriptor"><strong>Codex</strong><div class="chips"><span>微距</span><span>场景延伸</span><span>水下运动</span></div></div>
+  <dl class="settings production-roles" aria-label="制作分工"><div><dt>编程助手</dt><dd>Codex</dd></div><div><dt>助手模型</dt><dd>GPT-6.3 Astra</dd></div><div><dt>渲染工具或技术栈</dt><dd>Objective-C++ 代码</dd></div><div><dt>制作方式</dt><dd>代码渲染，非原生文生视频</dd></div></dl>
+  <div class="actions"><a class="play" href="https://developers.openai.com/showcase/after-the-rain" target="_blank" rel="noopener noreferrer">打开视频页<span aria-hidden="true"> ↗</span></a><a class="source" href="https://developers.openai.com/showcase/after-the-rain" target="_blank" rel="noopener noreferrer">查看给编程助手的提示词<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词见来源</h3></div>
+    <p class="locator"><b>原文位置：</b>How it was built → Initial prompt → Show full prompt；同页上方播放器，另见后续步骤</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>先把固定主体和关键动作写清楚，再分别调整场景延伸、下落重量、镜头过渡与水下声音。</p></section>
+  <dl class="settings"><div><dt>官网播放时长</dt><dd>约 76.02 秒</dd></div><div><dt>网页播放画面</dt><dd>1280 × 720</dd></div><div><dt>官网列出制作阶段</dt><dd>3</dd></div><div><dt>推理档位</dt><dd>官网未说明</dd></div></dl>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>OpenAI Showcase · Katia Gil Guzman / OpenAI</dd></div>
+    <div><dt>对应依据</dt><dd>首轮制作要求为 16–24 秒；后续又扩展到池塘并改运动与声音。成片时长不是首轮要求。 已在原站播放核对；成片来自代码与后续迭代，不是 GPT 的原生视频推理。</dd></div></dl>
+  </details>
+</article>
+<article id="clip-codex-astra-the-little-door" data-origin="official" data-type="code-render" data-model="" data-assistant="Codex" data-workflow="code-render" data-family="gpt"
+    data-mode="source-only" data-medium="page" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 96</span><span>官方示例</span><span>代码渲染</span>
+    <a class="permalink" href="#clip-codex-astra-the-little-door" aria-label="定位到本条">#</a></header>
+  <h2>The Little Door：小鱼穿过礁洞</h2>
+  <div class="descriptor"><strong>Codex</strong><div class="chips"><span>叙事动画</span><span>水下运镜</span><span>动作迭代</span></div></div>
+  <dl class="settings production-roles" aria-label="制作分工"><div><dt>编程助手</dt><dd>Codex</dd></div><div><dt>助手模型</dt><dd>GPT-6.3 Astra</dd></div><div><dt>渲染工具或技术栈</dt><dd>Metal 4（Mac 原生渲染器）</dd></div><div><dt>制作方式</dt><dd>代码渲染，非原生文生视频</dd></div></dl>
+  <div class="actions"><a class="play" href="https://developers.openai.com/showcase/the-little-door" target="_blank" rel="noopener noreferrer">打开视频页<span aria-hidden="true"> ↗</span></a><a class="source" href="https://developers.openai.com/showcase/the-little-door" target="_blank" rel="noopener noreferrer">查看给编程助手的提示词<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词见来源</h3></div>
+    <p class="locator"><b>原文位置：</b>How it was built → Initial prompt → Show full prompt；同页上方播放器，另见后续步骤</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>先交待角色动作与情绪，再结合水流设定镜头运动；让助手回看分镜、反复调整表演和时序。</p></section>
+  <dl class="settings"><div><dt>官网播放时长</dt><dd>约 107.02 秒</dd></div><div><dt>网页播放画面</dt><dd>1152 × 648</dd></div><div><dt>官网列出制作阶段</dt><dd>8</dd></div><div><dt>推理档位</dt><dd>官网未说明</dd></div></dl>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>OpenAI Showcase · Eric Provencher / OpenAI</dd></div>
+    <div><dt>对应依据</dt><dd>官网给出起始提示和八个制作阶段。提示词要求交付 4K，但公开播放器在核查时为 1152 × 648。 已在原站播放核对；成片来自代码与后续迭代，不是 GPT 的原生视频推理。</dd></div></dl>
+  </details>
+</article>
+<article id="clip-codex-astra-vesper-house" data-origin="official" data-type="code-render" data-model="" data-assistant="Codex" data-workflow="code-render" data-family="gpt"
+    data-mode="source-only" data-medium="page" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 97</span><span>官方示例</span><span>代码渲染</span>
+    <a class="permalink" href="#clip-codex-astra-vesper-house" aria-label="定位到本条">#</a></header>
+  <h2>Vesper House：黄昏穿窗建筑漫游</h2>
+  <div class="descriptor"><strong>Codex</strong><div class="chips"><span>建筑可视化</span><span>连续运镜</span><span>材质光照</span></div></div>
+  <dl class="settings production-roles" aria-label="制作分工"><div><dt>编程助手</dt><dd>Codex</dd></div><div><dt>助手模型</dt><dd>GPT-6.3 Astra</dd></div><div><dt>渲染工具或技术栈</dt><dd>Blender / Cycles</dd></div><div><dt>制作方式</dt><dd>代码渲染，非原生文生视频</dd></div></dl>
+  <div class="actions"><a class="play" href="https://developers.openai.com/showcase/vesper-house" target="_blank" rel="noopener noreferrer">打开视频页<span aria-hidden="true"> ↗</span></a><a class="source" href="https://developers.openai.com/showcase/vesper-house" target="_blank" rel="noopener noreferrer">查看给编程助手的提示词<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词见来源</h3></div>
+    <p class="locator"><b>原文位置：</b>How it was built → Initial prompt → Show full prompt；同页上方播放器，另见后续步骤</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>规定穿窗这一个主要镜头，再用反射、折射和景深约束材质与摄影；把静帧和宣传片分开交付。</p></section>
+  <dl class="settings"><div><dt>官网播放时长</dt><dd>50 秒</dd></div><div><dt>网页播放画面</dt><dd>1280 × 720</dd></div><div><dt>官网列出制作阶段</dt><dd>2</dd></div><div><dt>推理档位</dt><dd>官网未说明</dd></div></dl>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>OpenAI Showcase · Thomas Ricouard / OpenAI</dd></div>
+    <div><dt>对应依据</dt><dd>官网同页公开起始提示、后续步骤和影片；素材许可证只适用于其标明的部分素材，不推及影片或提示词。 已在原站播放核对；成片来自代码与后续迭代，不是 GPT 的原生视频推理。</dd></div></dl>
+  </details>
+</article>
+<article id="clip-claude-opus55-lovely-preview" data-origin="community" data-type="code-render" data-model="" data-assistant="Claude Code" data-workflow="code-render" data-family="claude"
+    data-mode="source-only" data-medium="video" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 98</span><span>社区作品</span><span>代码渲染</span>
+    <a class="permalink" href="#clip-claude-opus55-lovely-preview" aria-label="定位到本条">#</a></header>
+  <h2>Lovely：iPhone 应用商店预览</h2>
+  <div class="descriptor"><strong>Claude Code</strong><div class="chips"><span>产品演示</span><span>移动端预览</span><span>定版渲染</span></div></div>
+  <dl class="settings production-roles" aria-label="制作分工"><div><dt>编程助手</dt><dd>Claude Code</dd></div><div><dt>助手模型</dt><dd>Claude Opus 5.5</dd></div><div><dt>渲染工具或技术栈</dt><dd>Remotion</dd></div><div><dt>制作方式</dt><dd>代码渲染，非原生文生视频</dd></div></dl>
+  <div class="actions"><a class="play" href="https://bilallabs.vercel.app/ai/opus-video/lovely-app-store-preview-iphone.mp4" target="_blank" rel="noopener noreferrer">看视频 MP4<span aria-hidden="true"> ↗</span></a><a class="source" href="https://bilallabs.vercel.app/ai/opus-video/app-store-preview-video" target="_blank" rel="noopener noreferrer">查看给编程助手的提示词<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词见来源</h3></div>
+    <p class="locator"><b>原文位置：</b>The prompt 为原用户消息；选同页的 iPhone preview，不是下方字幕版复刻提示</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>本次短指令改现有土耳其语预览，不是从零做整支视频。保留原工程和图片，明确目标语言与设备版本。</p></section>
+  <dl class="settings"><div><dt>网页播放时长</dt><dd>约 25.05 秒</dd></div><div><dt>输出范围</dt><dd>iPhone 英文预览版</dd></div><div><dt>前置输入</dt><dd>已有土耳其语 Remotion 预览工程与 12 张演示照片</dd></div></dl>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>Bilal Labs · Opus Video Recipes · Bilal Demirer</dd></div>
+    <div><dt>对应依据</dt><dd>创作者同篇展示实际任务提示与 iPhone 结果；浏览器核对可播放。字幕变体的复现提示不是本条输入。作者将代码与提示词以 MIT 发布，应用截图和照片明确除外。</dd></div></dl>
+  </details>
+</article>
+<article id="clip-claude-fable52-orbit-notes" data-origin="community" data-type="code-render" data-model="" data-assistant="Claude Code" data-workflow="code-render" data-family="claude"
+    data-mode="source-only" data-medium="video" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 99</span><span>社区作品</span><span>代码渲染</span>
+    <a class="permalink" href="#clip-claude-fable52-orbit-notes" aria-label="定位到本条">#</a></header>
+  <h2>Orbit Notes：展示笔记应用的搜索</h2>
+  <div class="descriptor"><strong>Claude Code</strong><div class="chips"><span>界面演示</span><span>搜索动效</span><span>短提示</span></div></div>
+  <dl class="settings production-roles" aria-label="制作分工"><div><dt>编程助手</dt><dd>Claude Code</dd></div><div><dt>助手模型</dt><dd>Claude Fable 5.2</dd></div><div><dt>渲染工具或技术栈</dt><dd>HyperFrames</dd></div><div><dt>制作方式</dt><dd>代码渲染，非原生文生视频</dd></div></dl>
+  <div class="actions"><a class="play" href="https://kingy.ai/wp-content/uploads/kingy-claude-animation/2026-11-08-fable/b4-ui-demo--vague--fable.mp4" target="_blank" rel="noopener noreferrer">看视频 MP4<span aria-hidden="true"> ↗</span></a><a class="source" href="https://kingy.ai/blog/how-to-animate-with-claude/#fable" target="_blank" rel="noopener noreferrer">查看给编程助手的提示词<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词见来源</h3></div>
+    <p class="locator"><b>原文位置：</b>Fable 5.2 pilot → B4 · UI demo → vague prompt；对应同一实验行的 HyperFrames 成片</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>把演示限制在一个产品行为，给出需要展示的状态变化，再让渲染代码完成连贯的过渡。</p></section>
+  <dl class="settings"><div><dt>网页播放时长</dt><dd>12 秒</dd></div><div><dt>网页播放画面</dt><dd>3840 × 2160</dd></div><div><dt>条件</dt><dd>vague prompt 分支</dd></div></dl>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>Kingy AI · How to animate with Claude · Kingy AI</dd></div>
+    <div><dt>对应依据</dt><dd>创作者报告和发布资源均指向 Fable 的 B4 vague／HyperFrames 输出，原站能播放。未把 Blender 行或同主题的其他结果归到这一条。</dd></div></dl>
+  </details>
+</article>
+<article id="clip-claude-seedance-scroll-esc-w4" data-origin="community" data-type="reference-to-video" data-model="Seedance 2.5" data-assistant="Claude Code" data-workflow="assistant-prompt" data-family="claude"
+    data-mode="source-only" data-medium="page" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 100</span><span>社区作品</span><span>参考素材</span>
+    <a class="permalink" href="#clip-claude-seedance-scroll-esc-w4" aria-label="定位到本条">#</a></header>
+  <h2>Don’t Let Me Scroll：红衣女子走向日照门口</h2>
+  <div class="descriptor"><strong>Seedance 2.5</strong><div class="chips"><span>音乐短片</span><span>参考图驱动</span><span>单镜头核查</span></div></div>
+  <dl class="settings production-roles" aria-label="制作分工"><div><dt>提示词作者</dt><dd>Claude Code</dd></div><div><dt>助手模型</dt><dd>Claude Opus 5.5</dd></div><div><dt>成片模型</dt><dd>Seedance 2.5</dd></div></dl>
+  <div class="actions"><a class="play" href="https://claudia.gallery/dont-let-me-scroll/" target="_blank" rel="noopener noreferrer">打开视频页<span aria-hidden="true"> ↗</span></a><a class="source" href="https://claudia.gallery/record/dont-let-me-scroll/prompts-video/#the-escape-1-submission-1706-at-list" target="_blank" rel="noopener noreferrer">查看实际生成提示词<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词见来源</h3></div>
+    <p class="locator"><b>原文位置：</b>ESC-W4：原词页 The escape · 1 submission · $17.06 at list；成片打开 Play the film，定位约 2:23 到 2:38</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>给人物、门口与光线分别设定参考图和运动要求，再用制作记录标出使用的具体镜头，而不是把整片归给同一模型。</p></section>
+  <dl class="settings"><div><dt>生成工具</dt><dd>Higgsfield 的 Seedance 2.5</dd></div><div><dt>参考图</dt><dd>2 张</dd></div><div><dt>记录的镜头规格</dt><dd>1080p · 16:9 · 361 帧／24 fps</dd></div><div><dt>片内时间</dt><dd>约 2:22.85–2:37.79</dd></div></dl>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>Claudia.gallery · Don’t Let Me Scroll · anabology</dd></div>
+    <div><dt>对应依据</dt><dd>创作者记录证实 Claude 撰写实际提交的 ESC-W4；Seedance 2.5 生成底片。核心 S34 保留原速；前后 S33/S35 叠有转场和标题。网页播放器核对了红衣人物画面。全片使用多个模型，音乐时间比播放器约晚 3 秒。</dd></div></dl>
+  </details>
+</article>
+<article id="clip-studiobench-diaaud001-gpt6" data-origin="benchmark" data-type="mixed" data-model="MiniMax H3" data-assistant="GPT-6 Astra" data-workflow="assistant-directed" data-family="gpt"
+    data-mode="source-only" data-medium="video" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 101</span><span>研究评测</span><span>多模态输入</span>
+    <a class="permalink" href="#clip-studiobench-diaaud001-gpt6" aria-label="定位到本条">#</a></header>
+  <h2>文艺复兴阳台夜会：GPT-6 Astra 调度成片片段</h2>
+  <div class="descriptor"><strong>MiniMax H3</strong><div class="chips"><span>同任务对照</span><span>对话场景</span><span>多工具调度</span></div></div>
+  <dl class="settings production-roles" aria-label="制作分工"><div><dt>调度助手</dt><dd>GPT-6 Astra</dd></div><div><dt>视频生成模型</dt><dd>MiniMax H3</dd></div><div><dt>公开提示词</dt><dd>给调度助手的原始制作任务，非各镜头提交给视频模型的提示词</dd></div></dl>
+  <div class="actions"><a class="play" href="https://openraiser.github.io/StudioBench/assets/videos/dia-001-gpt6.webm" target="_blank" rel="noopener noreferrer">看视频 WEBM<span aria-hidden="true"> ↗</span></a><a class="source" href="https://huggingface.co/datasets/OpenRaiser/StudioBench/blob/76a4af2ade52a45a30e7eab4955011ed5ebca32c/runs/gpt-6-astra/DIA-AUD-001/prompt.txt" target="_blank" rel="noopener noreferrer">查看给调度助手的任务提示词<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词见来源</h3></div>
+    <p class="locator"><b>原文位置：</b>同一任务 DIA-AUD-001：原始任务见该轮 prompt.txt；片段见 StudioBench Screening 展映相应模型版本</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>给调度助手的是场景和制作约束；助手分别规划镜头、调用画面与声音工具并完成剪辑。</p></section>
+  <dl class="settings"><div><dt>推理档位</dt><dd>max（实验标注）</dd></div><div><dt>视频环节</dt><dd>MiniMax H3 · h3-fl2va</dd></div><div><dt>公开片段</dt><dd>约 20.02 秒 · 640 × 360</dd></div></dl>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>StudioBench · DIA-AUD-001 · Xinglong Xu 等 / OpenRaiser</dd></div>
+    <div><dt>对应依据</dt><dd>两轮公开的初始任务相同，研究方为各轮提供独立成片。此链接是展映片段，不是各镜头的生成提示或完整影片；不能据此给模型能力作整体排序。</dd></div><div><dt>来源版本</dt><dd>76a4af2ade52a45a30e7eab4955011ed5ebca32c</dd></div></dl>
+  </details>
+</article>
+<article id="clip-studiobench-diaaud001-claude" data-origin="benchmark" data-type="mixed" data-model="MiniMax H3" data-assistant="Claude Opus 5.5" data-workflow="assistant-directed" data-family="claude"
+    data-mode="source-only" data-medium="video" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 102</span><span>研究评测</span><span>多模态输入</span>
+    <a class="permalink" href="#clip-studiobench-diaaud001-claude" aria-label="定位到本条">#</a></header>
+  <h2>文艺复兴阳台夜会：Claude Opus 5.5 调度成片片段</h2>
+  <div class="descriptor"><strong>MiniMax H3</strong><div class="chips"><span>同任务对照</span><span>对话场景</span><span>多工具调度</span></div></div>
+  <dl class="settings production-roles" aria-label="制作分工"><div><dt>调度助手</dt><dd>Claude Opus 5.5</dd></div><div><dt>视频生成模型</dt><dd>MiniMax H3</dd></div><div><dt>公开提示词</dt><dd>给调度助手的原始制作任务，非各镜头提交给视频模型的提示词</dd></div></dl>
+  <div class="actions"><a class="play" href="https://openraiser.github.io/StudioBench/assets/videos/dia-001-claude.webm" target="_blank" rel="noopener noreferrer">看视频 WEBM<span aria-hidden="true"> ↗</span></a><a class="source" href="https://huggingface.co/datasets/OpenRaiser/StudioBench/blob/76a4af2ade52a45a30e7eab4955011ed5ebca32c/runs/claude-opus-5-5/DIA-AUD-001/prompt.txt" target="_blank" rel="noopener noreferrer">查看给调度助手的任务提示词<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词见来源</h3></div>
+    <p class="locator"><b>原文位置：</b>同一任务 DIA-AUD-001：原始任务见该轮 prompt.txt；片段见 StudioBench Screening 展映相应模型版本</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>给调度助手的是场景和制作约束；助手分别规划镜头、调用画面与声音工具并完成剪辑。</p></section>
+  <dl class="settings"><div><dt>推理档位</dt><dd>max（实验标注）</dd></div><div><dt>视频环节</dt><dd>MiniMax H3 · h3-fl2va</dd></div><div><dt>公开片段</dt><dd>约 20.02 秒 · 640 × 360</dd></div></dl>
+  <details><summary>来源与核查<span>2026-12-14</span></summary>
+    <dl><div><dt>发布来源</dt><dd>StudioBench · DIA-AUD-001 · Xinglong Xu 等 / OpenRaiser</dd></div>
+    <div><dt>对应依据</dt><dd>两轮公开的初始任务相同，研究方为各轮提供独立成片。此链接是展映片段，不是各镜头的生成提示或完整影片；不能据此给模型能力作整体排序。</dd></div><div><dt>来源版本</dt><dd>76a4af2ade52a45a30e7eab4955011ed5ebca32c</dd></div></dl>
   </details>
 </article>
       <nav class="step" aria-label="切换作品" hidden><button class="back" id="back" type="button">返回目录</button><button id="prev" type="button">← 上一条</button><button id="next" type="button">下一条 →</button></nav>

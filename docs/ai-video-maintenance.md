@@ -10,6 +10,14 @@
 4. `licensed` 仅收许可允许转载、逐字核准并附署名与许可链接的原词。需要随附完整许可的，在 `notices` 保留原始版权与许可声明并以 `noticeId` 关联。`source-only` 只给可定位的原文链接，不填 `prompt`，不在其他字段变相转录。`excerpt` 只用于合规短引，不得伪装全文。写法拆解是本站分析，与原词分列。
 5. 字段和枚举以 `scripts/video_library.py` 为准。先审查 JSON 差异，再将 `updatedAt` 同步至本批实际最新的 `checkedAt` 和 `data/workbench-catalog.json` 中的两个专栏入口。条目增减不改变工作台成果总数。按仓库规则更新版本、总库工作台版本及变更日志。
 
+## 制作分工
+
+1. `mydotwork.ai-video.v2` 保留旧记录与 ID。普通视频模型作品的 `model` 只记实际成片模型。首次加入助手或代码条目时，旧 v1 的目录升级为 v2；禁止给旧记录补推未核验的助手。
+2. 原作者明确证实由某助手撰写、且实际用于所链接的视频时，分别写 `assistant`、`assistantRole: prompt-author` 和真实成片的 `model`。只在作者明确给出具体版本时加 `assistantModel`。灵感参考、没交给生成器的提示词草稿、无法区分的选择或没有相配成片的提示词不收录。
+3. 对通过 Remotion、HTML Canvas 等工具渲染的代码作品，用 `type: code-render`，明确 `assistant` 与 `renderer`，有来源再写 `assistantModel`，不填 `model`。需核对交给助手的原始任务提示和相应成片，不把软件名称或编码代理称为原生视频模型。仅旁白、构想、脚本或剪辑使用助手，不能据此认定它生成了画面。
+
+4. 助手接收的是整片任务并调用外部生成模型时，用 `assistantRole: director`；来源链接指向给助手的原始任务，不能据此说已核对每一镜头实际提交的生成词。
+
 ## 从仓库根目录生成并核验
 
 ```sh

@@ -5,7 +5,7 @@ import re
 import subprocess
 from html.parser import HTMLParser
 
-from video_library import ROOT, REL, check_catalog, render
+from video_library import ROOT, REL, check_catalog, render, workflow, assistant_family
 
 
 class LibraryAudit(HTMLParser):
@@ -55,6 +55,62 @@ def validate_video_library():
     assert [a['id'] for a in audit.articles] == ['clip-' + r['id'] for r in rows]
     assert audit.prompts == [r['prompt'] for r in rows if 'prompt' in r]
     assert audit.copies == sum(r['promptMode'] == 'licensed' for r in rows)
+    for attrs,row in zip(audit.articles,rows):
+        route = workflow(row)
+        assert attrs['data-workflow'] == route
+        assert attrs['data-model'] == row.get('model','')
+        assert attrs['data-assistant'] == row.get('assistant','') and attrs['data-family'] == assistant_family(row)
+        if route == 'code-render':
+            assert not attrs['data-model'] and attrs['data-assistant']
+    # Exercise both assistant roles without publishing synthetic examples.
+    candidate = copy.deepcopy(data)
+    candidate['schema'] = 'mydotwork.ai-video.v2'
+    def fixture(id, **roles):
+        row = {k:v for k,v in rows[0].items() if k not in
+               {'prompt','license','licenseUrl','noticeId','sourceRevision','datasetUrl','mediaSha256',
+                'inputUrl','assistant','assistantModel','assistantRole','renderer','model'}}
+        row.update(id=id, origin='community', sourceName='Role fixture',
+                   sourceUrl='https://example.org/prompt-'+id, videoUrl='https://example.org/result-'+id,
+                   mediaKind='page', promptMode='source-only', **roles)
+        return row
+    c = fixture('role-code-test', assistant='Claude Code', assistantModel='Test Assistant Model',
+                renderer='Example Renderer', type='code-render')
+    g = fixture('role-prompt-test', assistant='ChatGPT', assistantModel='Test Prompt Model',
+                model='Test Video Model', type='text-to-video', assistantRole='prompt-author')
+    a = fixture('role-agent-test', assistant='ChatGPT', assistantModel='Test Prompt Model',
+                model='Test Video Model', type='mixed', assistantRole='director')
+    candidate['records'] += [c,g,a]
+    check_catalog(candidate)
+    fixture_html = render(candidate)
+    assert 'data-assistant="Claude Code" data-workflow="code-render"' in fixture_html
+    assert '代码渲染，非原生文生视频' in fixture_html and 'Example Renderer' in fixture_html
+    assert 'data-model="Test Video Model" data-assistant="ChatGPT" data-workflow="assistant-prompt"' in fixture_html
+    assert '提示词作者' in fixture_html and '成片模型' in fixture_html
+    assert 'data-model="Test Video Model" data-assistant="ChatGPT" data-workflow="assistant-directed"' in fixture_html
+    assert '非各镜头提交给视频模型的提示词' in fixture_html
+    assert 'data-filter="workflow"' in fixture_html and 'data-filter="family"' in fixture_html
+    for which,mutate in [
+        (-3,lambda r:r.update(model='Test Video Model')),
+        (-3,lambda r:r.pop('renderer')),
+        (-3,lambda r:r.pop('assistant')),
+        (-3,lambda r:r.update(assistantModel='unknown')),
+        (-3,lambda r:r.update(assistantRole='director')),
+        (-2,lambda r:r.pop('model')),
+        (-2,lambda r:r.pop('assistant')),
+        (-2,lambda r:r.update(renderer='Example Renderer')),
+        (-2,lambda r:r.update(assistantModel='Test Video Model')),
+        (-1,lambda r:r.pop('assistantRole')),
+    ]:
+        broken = copy.deepcopy(candidate)
+        mutate(broken['records'][which])
+        try: check_catalog(broken)
+        except ValueError: pass
+        else: raise AssertionError('Ambiguous assistant role was accepted')
+    legacy_with_roles = dict(candidate,schema='mydotwork.ai-video.v1')
+    try: check_catalog(legacy_with_roles)
+    except ValueError: pass
+    else: raise AssertionError('New role fields accepted by v1 schema')
+
     assert not re.search(r'\b(?:fetch|XMLHttpRequest|EventSource|WebSocket|sendBeacon)\s*\(', actual)
     assert "default-src 'none'" in actual and "connect-src 'none'" in actual
     scripts = re.findall(r'<script>(.*?)</script>', actual, re.S)
@@ -110,6 +166,7 @@ def validate_video_library():
             continue
         raise AssertionError('Rejected video test case was accepted')
     print(f'PASS: {len(rows)} video pairs, {len(full)} attributed full prompts, standalone page, search entries and {len(invalid)} negative checks')
+    print('PASS: explicit author, video model, and code renderer roles; eleven unsafe role cases rejected')
 
 
 if __name__ == '__main__':

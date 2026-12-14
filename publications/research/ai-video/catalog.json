@@ -1,5 +1,5 @@
 {
-  "schema": "mydotwork.ai-video.v1",
+  "schema": "mydotwork.ai-video.v2",
   "updatedAt": "2026-12-14",
   "records": [
     {
@@ -3059,6 +3059,281 @@
       "promptMode": "source-only",
       "verification": "Sora 2 发布页原生音频组的缩略图提示词与原站视频文件对应。浏览器直接播放到末尾并看到两位登山者画面和音量控件。未逐字核听。",
       "mediaSha256": "1b3b6a182847497c81185b33f33076774640eb599235f649f4461b2f07680343"
+    },
+    {
+      "id": "codex-astra-strata",
+      "title": "Strata：从质子进入数据中心",
+      "type": "code-render",
+      "origin": "official",
+      "sourceName": "OpenAI Showcase",
+      "author": "Thomas Ricouard / OpenAI",
+      "sourceUrl": "https://developers.openai.com/showcase/strata",
+      "videoUrl": "https://developers.openai.com/showcase/strata",
+      "mediaKind": "page",
+      "locator": "How it was built → Initial prompt → Show full prompt；同页上方播放器，另见后续步骤",
+      "checkedAt": "2026-12-14",
+      "tags": [
+        "连续运镜",
+        "多尺度3D",
+        "科普"
+      ],
+      "settings": {
+        "官网播放时长": "12 秒",
+        "网页播放画面": "1280 × 640",
+        "官网列出制作阶段": "4",
+        "推理档位": "官网未说明"
+      },
+      "technique": "先确定起点、终点和同一条连续镜头。再分轮指定芯片、机板、机架与园区之间的尺度切换。",
+      "promptMode": "source-only",
+      "verification": "官网将起始提示与四阶段制作过程放在同一作品页；页面播放的是 12 秒展示片段。 已在原站播放核对；成片来自代码与后续迭代，不是 GPT 的原生视频推理。",
+      "assistant": "Codex",
+      "assistantModel": "GPT-6.3 Astra",
+      "renderer": "Three.js"
+    },
+    {
+      "id": "codex-astra-after-the-rain",
+      "title": "After the Rain：破碗里的锦鲤",
+      "type": "code-render",
+      "origin": "official",
+      "sourceName": "OpenAI Showcase",
+      "author": "Katia Gil Guzman / OpenAI",
+      "sourceUrl": "https://developers.openai.com/showcase/after-the-rain",
+      "videoUrl": "https://developers.openai.com/showcase/after-the-rain",
+      "mediaKind": "page",
+      "locator": "How it was built → Initial prompt → Show full prompt；同页上方播放器，另见后续步骤",
+      "checkedAt": "2026-12-14",
+      "tags": [
+        "微距",
+        "场景延伸",
+        "水下运动"
+      ],
+      "settings": {
+        "官网播放时长": "约 76.02 秒",
+        "网页播放画面": "1280 × 720",
+        "官网列出制作阶段": "3",
+        "推理档位": "官网未说明"
+      },
+      "technique": "先把固定主体和关键动作写清楚，再分别调整场景延伸、下落重量、镜头过渡与水下声音。",
+      "promptMode": "source-only",
+      "verification": "首轮制作要求为 16–24 秒；后续又扩展到池塘并改运动与声音。成片时长不是首轮要求。 已在原站播放核对；成片来自代码与后续迭代，不是 GPT 的原生视频推理。",
+      "assistant": "Codex",
+      "assistantModel": "GPT-6.3 Astra",
+      "renderer": "Objective-C++ 代码"
+    },
+    {
+      "id": "codex-astra-the-little-door",
+      "title": "The Little Door：小鱼穿过礁洞",
+      "type": "code-render",
+      "origin": "official",
+      "sourceName": "OpenAI Showcase",
+      "author": "Eric Provencher / OpenAI",
+      "sourceUrl": "https://developers.openai.com/showcase/the-little-door",
+      "videoUrl": "https://developers.openai.com/showcase/the-little-door",
+      "mediaKind": "page",
+      "locator": "How it was built → Initial prompt → Show full prompt；同页上方播放器，另见后续步骤",
+      "checkedAt": "2026-12-14",
+      "tags": [
+        "叙事动画",
+        "水下运镜",
+        "动作迭代"
+      ],
+      "settings": {
+        "官网播放时长": "约 107.02 秒",
+        "网页播放画面": "1152 × 648",
+        "官网列出制作阶段": "8",
+        "推理档位": "官网未说明"
+      },
+      "technique": "先交待角色动作与情绪，再结合水流设定镜头运动；让助手回看分镜、反复调整表演和时序。",
+      "promptMode": "source-only",
+      "verification": "官网给出起始提示和八个制作阶段。提示词要求交付 4K，但公开播放器在核查时为 1152 × 648。 已在原站播放核对；成片来自代码与后续迭代，不是 GPT 的原生视频推理。",
+      "assistant": "Codex",
+      "assistantModel": "GPT-6.3 Astra",
+      "renderer": "Metal 4（Mac 原生渲染器）"
+    },
+    {
+      "id": "codex-astra-vesper-house",
+      "title": "Vesper House：黄昏穿窗建筑漫游",
+      "type": "code-render",
+      "origin": "official",
+      "sourceName": "OpenAI Showcase",
+      "author": "Thomas Ricouard / OpenAI",
+      "sourceUrl": "https://developers.openai.com/showcase/vesper-house",
+      "videoUrl": "https://developers.openai.com/showcase/vesper-house",
+      "mediaKind": "page",
+      "locator": "How it was built → Initial prompt → Show full prompt；同页上方播放器，另见后续步骤",
+      "checkedAt": "2026-12-14",
+      "tags": [
+        "建筑可视化",
+        "连续运镜",
+        "材质光照"
+      ],
+      "settings": {
+        "官网播放时长": "50 秒",
+        "网页播放画面": "1280 × 720",
+        "官网列出制作阶段": "2",
+        "推理档位": "官网未说明"
+      },
+      "technique": "规定穿窗这一个主要镜头，再用反射、折射和景深约束材质与摄影；把静帧和宣传片分开交付。",
+      "promptMode": "source-only",
+      "verification": "官网同页公开起始提示、后续步骤和影片；素材许可证只适用于其标明的部分素材，不推及影片或提示词。 已在原站播放核对；成片来自代码与后续迭代，不是 GPT 的原生视频推理。",
+      "assistant": "Codex",
+      "assistantModel": "GPT-6.3 Astra",
+      "renderer": "Blender / Cycles"
+    },
+    {
+      "id": "claude-opus55-lovely-preview",
+      "title": "Lovely：iPhone 应用商店预览",
+      "type": "code-render",
+      "origin": "community",
+      "sourceName": "Bilal Labs · Opus Video Recipes",
+      "author": "Bilal Demirer",
+      "sourceUrl": "https://bilallabs.vercel.app/ai/opus-video/app-store-preview-video",
+      "videoUrl": "https://bilallabs.vercel.app/ai/opus-video/lovely-app-store-preview-iphone.mp4",
+      "mediaKind": "video",
+      "locator": "The prompt 为原用户消息；选同页的 iPhone preview，不是下方字幕版复刻提示",
+      "checkedAt": "2026-12-14",
+      "tags": [
+        "产品演示",
+        "移动端预览",
+        "定版渲染"
+      ],
+      "settings": {
+        "网页播放时长": "约 25.05 秒",
+        "输出范围": "iPhone 英文预览版",
+        "前置输入": "已有土耳其语 Remotion 预览工程与 12 张演示照片"
+      },
+      "technique": "本次短指令改现有土耳其语预览，不是从零做整支视频。保留原工程和图片，明确目标语言与设备版本。",
+      "promptMode": "source-only",
+      "verification": "创作者同篇展示实际任务提示与 iPhone 结果；浏览器核对可播放。字幕变体的复现提示不是本条输入。作者将代码与提示词以 MIT 发布，应用截图和照片明确除外。",
+      "assistant": "Claude Code",
+      "assistantModel": "Claude Opus 5.5",
+      "renderer": "Remotion",
+      "mediaSha256": "a41e14d75e15aab798a301339b2c3097573dd3b577a6cc9fea1f6bf3859f3550"
+    },
+    {
+      "id": "claude-fable52-orbit-notes",
+      "title": "Orbit Notes：展示笔记应用的搜索",
+      "type": "code-render",
+      "origin": "community",
+      "sourceName": "Kingy AI · How to animate with Claude",
+      "author": "Kingy AI",
+      "sourceUrl": "https://kingy.ai/blog/how-to-animate-with-claude/#fable",
+      "videoUrl": "https://kingy.ai/wp-content/uploads/kingy-claude-animation/2026-11-08-fable/b4-ui-demo--vague--fable.mp4",
+      "mediaKind": "video",
+      "locator": "Fable 5.2 pilot → B4 · UI demo → vague prompt；对应同一实验行的 HyperFrames 成片",
+      "checkedAt": "2026-12-14",
+      "tags": [
+        "界面演示",
+        "搜索动效",
+        "短提示"
+      ],
+      "settings": {
+        "网页播放时长": "12 秒",
+        "网页播放画面": "3840 × 2160",
+        "条件": "vague prompt 分支"
+      },
+      "technique": "把演示限制在一个产品行为，给出需要展示的状态变化，再让渲染代码完成连贯的过渡。",
+      "promptMode": "source-only",
+      "verification": "创作者报告和发布资源均指向 Fable 的 B4 vague／HyperFrames 输出，原站能播放。未把 Blender 行或同主题的其他结果归到这一条。",
+      "assistant": "Claude Code",
+      "assistantModel": "Claude Fable 5.2",
+      "renderer": "HyperFrames",
+      "mediaSha256": "6836b78de617061d598e5c8ae21921741d91bb76f543f0f7629abdc1b4a30c9c"
+    },
+    {
+      "id": "claude-seedance-scroll-esc-w4",
+      "title": "Don’t Let Me Scroll：红衣女子走向日照门口",
+      "type": "reference-to-video",
+      "origin": "community",
+      "sourceName": "Claudia.gallery · Don’t Let Me Scroll",
+      "author": "anabology",
+      "sourceUrl": "https://claudia.gallery/record/dont-let-me-scroll/prompts-video/#the-escape-1-submission-1706-at-list",
+      "videoUrl": "https://claudia.gallery/dont-let-me-scroll/",
+      "mediaKind": "page",
+      "locator": "ESC-W4：原词页 The escape · 1 submission · $17.06 at list；成片打开 Play the film，定位约 2:23 到 2:38",
+      "checkedAt": "2026-12-14",
+      "tags": [
+        "音乐短片",
+        "参考图驱动",
+        "单镜头核查"
+      ],
+      "settings": {
+        "生成工具": "Higgsfield 的 Seedance 2.5",
+        "参考图": "2 张",
+        "记录的镜头规格": "1080p · 16:9 · 361 帧／24 fps",
+        "片内时间": "约 2:22.85–2:37.79"
+      },
+      "technique": "给人物、门口与光线分别设定参考图和运动要求，再用制作记录标出使用的具体镜头，而不是把整片归给同一模型。",
+      "promptMode": "source-only",
+      "verification": "创作者记录证实 Claude 撰写实际提交的 ESC-W4；Seedance 2.5 生成底片。核心 S34 保留原速；前后 S33/S35 叠有转场和标题。网页播放器核对了红衣人物画面。全片使用多个模型，音乐时间比播放器约晚 3 秒。",
+      "assistant": "Claude Code",
+      "assistantModel": "Claude Opus 5.5",
+      "assistantRole": "prompt-author",
+      "model": "Seedance 2.5"
+    },
+    {
+      "id": "studiobench-diaaud001-gpt6",
+      "title": "文艺复兴阳台夜会：GPT-6 Astra 调度成片片段",
+      "type": "mixed",
+      "origin": "benchmark",
+      "sourceName": "StudioBench · DIA-AUD-001",
+      "author": "Xinglong Xu 等 / OpenRaiser",
+      "sourceUrl": "https://huggingface.co/datasets/OpenRaiser/StudioBench/blob/76a4af2ade52a45a30e7eab4955011ed5ebca32c/runs/gpt-6-astra/DIA-AUD-001/prompt.txt",
+      "videoUrl": "https://openraiser.github.io/StudioBench/assets/videos/dia-001-gpt6.webm",
+      "mediaKind": "video",
+      "locator": "同一任务 DIA-AUD-001：原始任务见该轮 prompt.txt；片段见 StudioBench Screening 展映相应模型版本",
+      "checkedAt": "2026-12-14",
+      "tags": [
+        "同任务对照",
+        "对话场景",
+        "多工具调度"
+      ],
+      "settings": {
+        "推理档位": "max（实验标注）",
+        "视频环节": "MiniMax H3 · h3-fl2va",
+        "公开片段": "约 20.02 秒 · 640 × 360"
+      },
+      "technique": "给调度助手的是场景和制作约束；助手分别规划镜头、调用画面与声音工具并完成剪辑。",
+      "promptMode": "source-only",
+      "verification": "两轮公开的初始任务相同，研究方为各轮提供独立成片。此链接是展映片段，不是各镜头的生成提示或完整影片；不能据此给模型能力作整体排序。",
+      "assistant": "GPT-6 Astra",
+      "assistantModel": "GPT-6 Astra",
+      "assistantRole": "director",
+      "model": "MiniMax H3",
+      "mediaSha256": "0d4e1a43a88c77ea8392e63a2fda4b5c97ad5d5151e20fd684de77365bad8b2b",
+      "sourceRevision": "76a4af2ade52a45a30e7eab4955011ed5ebca32c"
+    },
+    {
+      "id": "studiobench-diaaud001-claude",
+      "title": "文艺复兴阳台夜会：Claude Opus 5.5 调度成片片段",
+      "type": "mixed",
+      "origin": "benchmark",
+      "sourceName": "StudioBench · DIA-AUD-001",
+      "author": "Xinglong Xu 等 / OpenRaiser",
+      "sourceUrl": "https://huggingface.co/datasets/OpenRaiser/StudioBench/blob/76a4af2ade52a45a30e7eab4955011ed5ebca32c/runs/claude-opus-5-5/DIA-AUD-001/prompt.txt",
+      "videoUrl": "https://openraiser.github.io/StudioBench/assets/videos/dia-001-claude.webm",
+      "mediaKind": "video",
+      "locator": "同一任务 DIA-AUD-001：原始任务见该轮 prompt.txt；片段见 StudioBench Screening 展映相应模型版本",
+      "checkedAt": "2026-12-14",
+      "tags": [
+        "同任务对照",
+        "对话场景",
+        "多工具调度"
+      ],
+      "settings": {
+        "推理档位": "max（实验标注）",
+        "视频环节": "MiniMax H3 · h3-fl2va",
+        "公开片段": "约 20.02 秒 · 640 × 360"
+      },
+      "technique": "给调度助手的是场景和制作约束；助手分别规划镜头、调用画面与声音工具并完成剪辑。",
+      "promptMode": "source-only",
+      "verification": "两轮公开的初始任务相同，研究方为各轮提供独立成片。此链接是展映片段，不是各镜头的生成提示或完整影片；不能据此给模型能力作整体排序。",
+      "assistant": "Claude Opus 5.5",
+      "assistantModel": "Claude Opus 5.5",
+      "assistantRole": "director",
+      "model": "MiniMax H3",
+      "mediaSha256": "2472c7747da5b6e9ebb4ca70bbe41fbfc74af328ec1bfde73181ca416e027ff6",
+      "sourceRevision": "76a4af2ade52a45a30e7eab4955011ed5ebca32c"
     }
   ],
   "notices": {
