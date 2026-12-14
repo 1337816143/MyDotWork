@@ -6,6 +6,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PUBLICATIONS = (
     ('research/ai-video/index.html', 'a5b3ca472c195e74364c89b1692d5a2bf00c717bc3b908b0ea9ad9b69b3e4ba3'),
     ('research/ai-video/catalog.json', '15f6cd546c1a820bb274c59c794cb4935903a413d4e06b7e422e6da3e38c8ec3'),
+    ('research/unlimited-token/2026-12-15.json', 'b15b2d4e4cdc166e6430c0c246e8b5078803269f6dffd4ce8b07642721d7eec0'),
+    ('research/unlimited-token/2026-12-14-archive.html', '87c82e8e3faa1a751efe3d7db2e4985a9382c74942d20627629e94e32257b2f3'),
     ('research/unlimited-token/2026-12-14.json', 'a644e87915b39af7c7801d9e16636543b0a6d53c355a5b944e27acead51a1d51'),
     ('research/unlimited-token/2026-12-13-archive.html', 'b50db02ac014988c3691ca8894ab5dba433257111be9e9faf4f1f1d88f205d5c'),
     ('research/unlimited-token/2026-12-13.json', 'e2397107f0122d5b57aa05de6ffa9225720dd8b9b27b6e8e122684c77b924435'),
@@ -30,7 +32,7 @@ PUBLICATIONS = (
     ('research/ai-models/platform-tiers-2026-12-05.json', '91db6afa364c33a77541494f3ddbd8a475c8bc953c3f43d25a32553cf672d4e2'),
     ('research/unlimited-token/2026-12-05-heavy.json', '05fed95a62341e6a96b65a2342d28454280f11bfb1e62b6520f1d7df4f613ed1'),
     ('research/unlimited-token/2026-12-05.json', '3fe8a459e6be9b3beeb992b89a85b560dbe29e40b60cd151a2bbea69599197a7'),
-    ('research/unlimited-token/index.html', '87c82e8e3faa1a751efe3d7db2e4985a9382c74942d20627629e94e32257b2f3'),
+    ('research/unlimited-token/index.html', 'd8964fe7e201fda19e78288a3df60c7e2b27dd3dd5fad193560d58924c251244'),
     ('research/ai-models/index.html', '623272170405606e1fd5fbd460862d3f01b30d6037a5640c1da94877258a5489'),
     ('research/ai-models/model-tiers-aa-2026-12-14.html', '41abd2928d89fce08264a0eb0fe427e1c8f0d21d6d8778545351c356c09ebb3a'),
     ('research/ai-models/2026-12-05.json', 'f0ddf755a4a4076d366a0d7ce489ed7efbabe9da389df41ccb390918b706cc94'),
