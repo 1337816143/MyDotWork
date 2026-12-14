@@ -1,0 +1,1108 @@
+{
+  "schema": "mydotwork.unlimited-token.public-offer-check.v1",
+  "checkedDate": "2026-12-14",
+  "observationWindowUtc": "2026-12-14",
+  "basePublicationDate": "2026-12-13",
+  "previousHtml": "2026-12-13-archive.html",
+  "previousEvidence": "2026-12-13.json",
+  "evidencePolicy": {
+    "vendorClaimsNotIndependent": true,
+    "actualPaymentVerified": false,
+    "nativeCodexLongRunVerified": false,
+    "persistentVerified": false,
+    "unknownIsNotUnlimited": true
+  },
+  "currencyConversion": {
+    "source": "ecb",
+    "referenceDate": "2026-12-11",
+    "eurToCny": 7.2284,
+    "eurToUsd": 1.082,
+    "feesAndTaxesVerified": false
+  },
+  "sources": {
+    "ecb": "https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261211.pdf#page=1",
+    "aireiter": "https://aireiter.com/coding-plan",
+    "codingpass": "https://codingpass.ai/pricing",
+    "cpLimits": "https://codingpass.ai/usage-limits",
+    "cpTerms": "https://codingpass.ai/terms",
+    "qcode": "https://qcode.cc/en/pricing",
+    "qcodeCny": "https://qcode.cc/pricing",
+    "qcodeModels": "https://qcode.cc/models",
+    "qcodeDec12": "https://qcode.cc/gpt-6-3-release-date",
+    "openqiao": "https://www.openqiao.com/pricing/subscription?lang=zh&model=gpt",
+    "oq61": "https://www.openqiao.com/openai/gpt-6.1-sol",
+    "oq62": "https://www.openqiao.com/openai/gpt-6.2-sol",
+    "oqA62": "https://www.openqiao.com/openai/gpt-6.2-astra",
+    "oqDocs": "https://www.openqiao.com/docs/zh/best-practices/codex.html",
+    "oqRefund": "https://www.openqiao.com/docs/zh/guide/refund.html",
+    "lmuWeekly": "https://api.lmuai.ai/pricing/gpt-pro-weekly",
+    "lmuStarter": "https://api.lmuai.ai/pricing/gpt-pro-starter-monthly",
+    "lmuStandard": "https://api.lmuai.ai/pricing/gpt-pro-standard-monthly",
+    "lmuFlagship": "https://api.lmuai.ai/pricing/gpt-pro-flagship-monthly",
+    "lmuEnterprise20": "https://api.lmuai.ai/pricing/gpt-pro-enterprise-standard-monthly",
+    "lmuEnterprise50": "https://api.lmuai.ai/pricing/gpt-pro-enterprise-flagship-monthly",
+    "lmuRefund": "https://api.lmuai.ai/legal/refund",
+    "nexora": "https://nexora-app.su/",
+    "nexoraDocs": "https://nexora-app.su/docs",
+    "nexoraLegal": "https://nexora-app.su/legal",
+    "cproDocs": "https://codexapi.pro/docs",
+    "lpm": "https://firewall.lpm.dev/npm/@codexapi/codexclaude/v/2.0.55",
+    "probe": "https://zhongzhuancha.com/transit/codex",
+    "codexIssue": "https://github.com/openai/codex/issues/63861",
+    "codexRetryPr": "https://github.com/openai/codex/pull/65572",
+    "routerOne": "https://router.one/pricing",
+    "routerOneFaq": "https://router.one/docs/guides/faq",
+    "ciPricing": "https://www.codeilab.com/pricing",
+    "ciModels": "https://www.codeilab.com/tutorials/model-selection",
+    "ciFacts": "https://www.codeilab.com/facts",
+    "myTabulon": "https://platform.mytabulon.com/docs/coding-plan",
+    "oai61": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+    "oai62": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "oaiA62": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+    "oaiA63": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+    "qcodeShort": "https://qcode.cc/en/pay-as-you-go",
+    "qcodeFirstOrder": "https://docs.qcode.cc/en/docs/reference/faq#q-why-cant-i-buy-the-small-pack-it-says-new-accounts-first-order-only",
+    "qcodeGuide": "https://docs.qcode.cc/en/docs/getting-started/choose-a-plan",
+    "cpChangelog": "https://codingpass.ai/changelog",
+    "cpTeam": "https://codingpass.ai/team"
+  },
+  "offers": [
+    {
+      "id": "aireiter-plus",
+      "provider": "AIReiter",
+      "name": "Plus",
+      "planPrice": {
+        "amount": 30,
+        "currency": "USD",
+        "referenceUsd": null
+      },
+      "validity": {
+        "period": "month"
+      },
+      "modelIds": [
+        "gpt-6.1-sol",
+        "gpt-6.2-sol",
+        "gpt-6.2-astra",
+        "gpt-6.3-astra"
+      ],
+      "quotaWindow": {
+        "monthly": 200,
+        "weekly": 100,
+        "fiveHours": 33.33,
+        "perDay": null
+      },
+      "inFlightRequests": 4,
+      "inFlightScope": "plan",
+      "rpm": null,
+      "tpm": null,
+      "independentLongRun": null,
+      "sourceIds": [
+        "aireiter"
+      ],
+      "ordinaryMonthlyUsd": 50,
+      "earlyBirdCalendarEnd": "2026-12-25",
+      "retainsEarlyPriceWhileSubscribed": true,
+      "perModelMonthlyCredits": {
+        "gpt-6.1-sol": 200,
+        "gpt-6.2-sol": 180,
+        "gpt-6.2-astra": 180,
+        "gpt-6.3-astra": 180
+      },
+      "numericPerModelShortWindowUnknown": true,
+      "accountAndModelLimitsBothApply": true
+    },
+    {
+      "id": "aireiter-pro",
+      "provider": "AIReiter",
+      "name": "Pro",
+      "planPrice": {
+        "amount": 100,
+        "currency": "USD",
+        "referenceUsd": null
+      },
+      "validity": {
+        "period": "month"
+      },
+      "modelIds": [
+        "gpt-6.1-sol",
+        "gpt-6.2-sol",
+        "gpt-6.2-astra",
+        "gpt-6.3-astra"
+      ],
+      "quotaWindow": {
+        "monthly": 500,
+        "weekly": 250,
+        "fiveHours": 83.33,
+        "perDay": null
+      },
+      "inFlightRequests": 10,
+      "inFlightScope": "plan",
+      "rpm": null,
+      "tpm": null,
+      "independentLongRun": null,
+      "sourceIds": [
+        "aireiter"
+      ],
+      "perModelMonthlyCredits": {
+        "gpt-6.1-sol": 500,
+        "gpt-6.2-sol": 500,
+        "gpt-6.2-astra": 500,
+        "gpt-6.3-astra": 500
+      },
+      "accountAndModelLimitsBothApply": true
+    },
+    {
+      "id": "codingpass-plus",
+      "provider": "CodingPass",
+      "name": "Plus",
+      "planPrice": {
+        "amount": 30,
+        "currency": "USD",
+        "referenceUsd": null
+      },
+      "validity": {
+        "period": "month"
+      },
+      "modelIds": [
+        "gpt-6.1-sol",
+        "gpt-6.2-sol"
+      ],
+      "quotaWindow": {
+        "monthly": 200,
+        "weekly": 100,
+        "fiveHours": 33.33,
+        "perDay": null
+      },
+      "inFlightRequests": 4,
+      "inFlightScope": "plan",
+      "rpm": null,
+      "tpm": null,
+      "independentLongRun": null,
+      "sourceIds": [
+        "codingpass",
+        "cpLimits",
+        "cpTerms"
+      ],
+      "ordinaryMonthlyUsd": 40,
+      "ordinaryMonthlyEffectiveOn": "2026-12-26",
+      "earlyBirdCalendarEnd": "2026-12-25",
+      "retainsEarlyPriceWhileSubscribed": true
+    },
+    {
+      "id": "codingpass-pro",
+      "provider": "CodingPass",
+      "name": "Pro",
+      "planPrice": {
+        "amount": 100,
+        "currency": "USD",
+        "referenceUsd": null
+      },
+      "validity": {
+        "period": "month"
+      },
+      "modelIds": [
+        "gpt-6.1-sol",
+        "gpt-6.2-sol",
+        "gpt-6.2-astra",
+        "gpt-6.3-astra"
+      ],
+      "quotaWindow": {
+        "monthly": 500,
+        "weekly": 250,
+        "fiveHours": 83.33,
+        "perDay": null
+      },
+      "inFlightRequests": 10,
+      "inFlightScope": "plan",
+      "rpm": null,
+      "tpm": null,
+      "independentLongRun": null,
+      "sourceIds": [
+        "codingpass",
+        "cpLimits",
+        "cpTerms"
+      ]
+    },
+    {
+      "id": "qcode-ultimate",
+      "provider": "QCode",
+      "name": "尊享",
+      "planPrice": {
+        "amount": 252.57,
+        "currency": "USD",
+        "referenceUsd": null
+      },
+      "validity": {
+        "days": 30
+      },
+      "modelIds": [
+        "gpt-6.1-sol",
+        "gpt-6.2-sol",
+        "gpt-6.2-astra",
+        "gpt-6.3-astra"
+      ],
+      "quotaWindow": {
+        "monthly": 4000,
+        "weekly": null,
+        "fiveHours": null,
+        "perDay": null
+      },
+      "inFlightRequests": 10,
+      "inFlightScope": "perKey",
+      "rpm": null,
+      "tpm": null,
+      "independentLongRun": null,
+      "sourceIds": [
+        "qcode",
+        "qcodeModels",
+        "qcodeDec12"
+      ],
+      "dailyLimitAbsentByVendor": true,
+      "noFourHourWindowByVendor": true,
+      "reportedRpmPhrase": "No separate numeric RPM in personal GPT listing",
+      "model63Evidence": "vendor catalogue, general GPT coverage; no paid key tested"
+    },
+    {
+      "id": "qcode-packs",
+      "provider": "QCode",
+      "name": "按量短包",
+      "planPrice": null,
+      "validity": {
+        "days": 7
+      },
+      "modelIds": [
+        "gpt-6.1-sol",
+        "gpt-6.2-sol",
+        "gpt-6.2-astra",
+        "gpt-6.3-astra"
+      ],
+      "quotaWindow": null,
+      "inFlightRequests": 5,
+      "inFlightScope": "perKey",
+      "rpm": null,
+      "tpm": null,
+      "independentLongRun": null,
+      "sourceIds": [
+        "qcode",
+        "qcodeCny",
+        "qcodeModels",
+        "qcodeShort",
+        "qcodeFirstOrder",
+        "qcodeGuide"
+      ],
+      "options": [
+        {
+          "usdListed": 4,
+          "cnyListed": 26,
+          "cnyReferenceUsd": 3.89,
+          "credits": 30
+        },
+        {
+          "usdListed": 9,
+          "cnyListed": 63,
+          "cnyReferenceUsd": 9.43,
+          "credits": 80
+        },
+        {
+          "usdListed": 18,
+          "cnyListed": 125,
+          "cnyReferenceUsd": 18.71,
+          "credits": 180
+        },
+        {
+          "usdListed": 30,
+          "cnyListed": 210,
+          "cnyReferenceUsd": 31.43,
+          "credits": 330
+        }
+      ],
+      "noRenewal": true,
+      "dailyStockOpensUtcPlus8": "10:00",
+      "renewBeforeExpiryAfterUsagePercent": 60,
+      "refundAllowedByVendor": false,
+      "entryPackGeneralAvailabilityNotVerified": true,
+      "accountMaxEachPackPerDay": 1,
+      "purchaseProhibitedDuringActivePersonalSubscription": true,
+      "existingShortPackCanContinueWhenLaterTakingPersonalPlan": true,
+      "smallPackNewAccountFirstOrderOnly": true,
+      "existingKeyDisqualifiesSmallPack": true,
+      "minimumCnyTopupForSmallPack": 30,
+      "minimumCnyTopupForSmallPackReferenceUsd": 4.49
+    },
+    {
+      "id": "openqiao-weekly-lite",
+      "provider": "开桥 OpenQiao",
+      "name": "Lite 周",
+      "planPrice": {
+        "amount": 119,
+        "currency": "CNY",
+        "referenceUsd": 17.81
+      },
+      "validity": {
+        "days": 7
+      },
+      "modelIds": [
+        "gpt-6.1-sol",
+        "gpt-6.2-sol",
+        "gpt-6.2-astra"
+      ],
+      "quotaWindow": {
+        "monthly": null,
+        "weekly": null,
+        "fiveHours": null,
+        "perDay": 50
+      },
+      "inFlightRequests": null,
+      "inFlightScope": null,
+      "rpm": null,
+      "tpm": null,
+      "independentLongRun": null,
+      "sourceIds": [
+        "openqiao",
+        "oqDocs"
+      ],
+      "cycleQuotaUpperBound": 350,
+      "dailyReset": true,
+      "unusedCarryover": false,
+      "futureDayDrawdown": false
+    },
+    {
+      "id": "openqiao-weekly-plus",
+      "provider": "开桥 OpenQiao",
+      "name": "Plus 周",
+      "planPrice": {
+        "amount": 229,
+        "currency": "CNY",
+        "referenceUsd": 34.28
+      },
+      "validity": {
+        "days": 7
+      },
+      "modelIds": [
+        "gpt-6.1-sol",
+        "gpt-6.2-sol",
+        "gpt-6.2-astra"
+      ],
+      "quotaWindow": {
+        "monthly": null,
+        "weekly": null,
+        "fiveHours": null,
+        "perDay": 100
+      },
+      "inFlightRequests": null,
+      "inFlightScope": null,
+      "rpm": null,
+      "tpm": null,
+      "independentLongRun": null,
+      "sourceIds": [
+        "openqiao",
+        "oqDocs"
+      ],
+      "cycleQuotaUpperBound": 700,
+      "dailyReset": true,
+      "unusedCarryover": false,
+      "futureDayDrawdown": false
+    },
+    {
+      "id": "openqiao-monthly-lite",
+      "provider": "开桥 OpenQiao",
+      "name": "Lite 月",
+      "planPrice": {
+        "amount": 499,
+        "currency": "CNY",
+        "referenceUsd": 74.69
+      },
+      "validity": {
+        "days": 30
+      },
+      "modelIds": [
+        "gpt-6.1-sol",
+        "gpt-6.2-sol",
+        "gpt-6.2-astra"
+      ],
+      "quotaWindow": {
+        "monthly": null,
+        "weekly": null,
+        "fiveHours": null,
+        "perDay": 50
+      },
+      "inFlightRequests": null,
+      "inFlightScope": null,
+      "rpm": null,
+      "tpm": null,
+      "independentLongRun": null,
+      "sourceIds": [
+        "openqiao",
+        "oqDocs"
+      ],
+      "cycleQuotaUpperBound": 1500,
+      "dailyReset": true,
+      "unusedCarryover": false,
+      "futureDayDrawdown": false
+    },
+    {
+      "id": "openqiao-monthly-plus",
+      "provider": "开桥 OpenQiao",
+      "name": "Plus 月",
+      "planPrice": {
+        "amount": 999,
+        "currency": "CNY",
+        "referenceUsd": 149.54
+      },
+      "validity": {
+        "days": 30
+      },
+      "modelIds": [
+        "gpt-6.1-sol",
+        "gpt-6.2-sol",
+        "gpt-6.2-astra"
+      ],
+      "quotaWindow": {
+        "monthly": null,
+        "weekly": null,
+        "fiveHours": null,
+        "perDay": 100
+      },
+      "inFlightRequests": null,
+      "inFlightScope": null,
+      "rpm": null,
+      "tpm": null,
+      "independentLongRun": null,
+      "sourceIds": [
+        "openqiao",
+        "oqDocs"
+      ],
+      "cycleQuotaUpperBound": 3000,
+      "dailyReset": true,
+      "unusedCarryover": false,
+      "futureDayDrawdown": false
+    },
+    {
+      "id": "openqiao-monthly-pro",
+      "provider": "开桥 OpenQiao",
+      "name": "Pro 月",
+      "planPrice": {
+        "amount": 1799,
+        "currency": "CNY",
+        "referenceUsd": 269.29
+      },
+      "validity": {
+        "days": 30
+      },
+      "modelIds": [
+        "gpt-6.1-sol",
+        "gpt-6.2-sol",
+        "gpt-6.2-astra"
+      ],
+      "quotaWindow": {
+        "monthly": null,
+        "weekly": null,
+        "fiveHours": null,
+        "perDay": 200
+      },
+      "inFlightRequests": null,
+      "inFlightScope": null,
+      "rpm": null,
+      "tpm": null,
+      "independentLongRun": null,
+      "sourceIds": [
+        "openqiao",
+        "oqDocs"
+      ],
+      "cycleQuotaUpperBound": 6000,
+      "dailyReset": true,
+      "unusedCarryover": false,
+      "futureDayDrawdown": false
+    },
+    {
+      "id": "openqiao-monthly-max",
+      "provider": "开桥 OpenQiao",
+      "name": "Max 月",
+      "planPrice": {
+        "amount": 1999,
+        "currency": "CNY",
+        "referenceUsd": 299.23
+      },
+      "validity": {
+        "days": 30
+      },
+      "modelIds": [
+        "gpt-6.1-sol",
+        "gpt-6.2-sol",
+        "gpt-6.2-astra"
+      ],
+      "quotaWindow": {
+        "monthly": null,
+        "weekly": null,
+        "fiveHours": null,
+        "perDay": 250
+      },
+      "inFlightRequests": null,
+      "inFlightScope": null,
+      "rpm": null,
+      "tpm": null,
+      "independentLongRun": null,
+      "sourceIds": [
+        "openqiao",
+        "oqDocs"
+      ],
+      "cycleQuotaUpperBound": 7500,
+      "dailyReset": true,
+      "unusedCarryover": false,
+      "futureDayDrawdown": false
+    },
+    {
+      "id": "lmu-weekly",
+      "provider": "灵眸 LMU AI",
+      "name": "周卡",
+      "planPrice": {
+        "amount": 219,
+        "currency": "CNY",
+        "referenceUsd": 32.78
+      },
+      "validity": {
+        "days": 7
+      },
+      "modelIds": [
+        "gpt-6.1-sol",
+        "gpt-6.2-sol",
+        "gpt-6.2-astra",
+        "gpt-6.3-astra"
+      ],
+      "quotaWindow": {
+        "monthly": null,
+        "weekly": 600,
+        "fiveHours": null,
+        "perDay": 300
+      },
+      "inFlightRequests": null,
+      "inFlightScope": null,
+      "rpm": null,
+      "tpm": null,
+      "independentLongRun": null,
+      "sourceIds": [
+        "lmuWeekly",
+        "lmuRefund"
+      ],
+      "personalPoolVendorMultiplier": 2.4,
+      "dailyLimitAbsentByVendor": false,
+      "concurrentUsersVendorClaim": null,
+      "monthlyQuotaConflict": null
+    },
+    {
+      "id": "lmu-starter",
+      "provider": "灵眸 LMU AI",
+      "name": "入门",
+      "planPrice": {
+        "amount": 449,
+        "currency": "CNY",
+        "referenceUsd": 67.21
+      },
+      "validity": {
+        "days": 30
+      },
+      "modelIds": [
+        "gpt-6.1-sol",
+        "gpt-6.2-sol",
+        "gpt-6.2-astra",
+        "gpt-6.3-astra"
+      ],
+      "quotaWindow": {
+        "monthly": 1300,
+        "weekly": null,
+        "fiveHours": null,
+        "perDay": null
+      },
+      "inFlightRequests": null,
+      "inFlightScope": null,
+      "rpm": null,
+      "tpm": null,
+      "independentLongRun": null,
+      "sourceIds": [
+        "lmuStarter",
+        "lmuRefund"
+      ],
+      "personalPoolVendorMultiplier": 2.4,
+      "dailyLimitAbsentByVendor": true,
+      "concurrentUsersVendorClaim": null,
+      "monthlyQuotaConflict": null
+    },
+    {
+      "id": "lmu-standard",
+      "provider": "灵眸 LMU AI",
+      "name": "标准",
+      "planPrice": {
+        "amount": 866,
+        "currency": "CNY",
+        "referenceUsd": 129.63
+      },
+      "validity": {
+        "days": 30
+      },
+      "modelIds": [
+        "gpt-6.1-sol",
+        "gpt-6.2-sol",
+        "gpt-6.2-astra",
+        "gpt-6.3-astra"
+      ],
+      "quotaWindow": {
+        "monthly": 2600,
+        "weekly": null,
+        "fiveHours": null,
+        "perDay": null
+      },
+      "inFlightRequests": null,
+      "inFlightScope": null,
+      "rpm": null,
+      "tpm": null,
+      "independentLongRun": null,
+      "sourceIds": [
+        "lmuStandard",
+        "lmuRefund"
+      ],
+      "personalPoolVendorMultiplier": 2.4,
+      "dailyLimitAbsentByVendor": true,
+      "concurrentUsersVendorClaim": null,
+      "monthlyQuotaConflict": null
+    },
+    {
+      "id": "lmu-flagship",
+      "provider": "灵眸 LMU AI",
+      "name": "旗舰",
+      "planPrice": {
+        "amount": 1399,
+        "currency": "CNY",
+        "referenceUsd": 209.41
+      },
+      "validity": {
+        "days": 30
+      },
+      "modelIds": [
+        "gpt-6.1-sol",
+        "gpt-6.2-sol",
+        "gpt-6.2-astra",
+        "gpt-6.3-astra"
+      ],
+      "quotaWindow": {
+        "monthly": null,
+        "weekly": 1000,
+        "fiveHours": null,
+        "perDay": null
+      },
+      "inFlightRequests": null,
+      "inFlightScope": null,
+      "rpm": null,
+      "tpm": null,
+      "independentLongRun": null,
+      "sourceIds": [
+        "lmuFlagship",
+        "lmuRefund"
+      ],
+      "personalPoolVendorMultiplier": 2.4,
+      "dailyLimitAbsentByVendor": true,
+      "concurrentUsersVendorClaim": null,
+      "monthlyQuotaConflict": {
+        "headline": 4500,
+        "body": 4350
+      }
+    },
+    {
+      "id": "lmu-enterprise-standard",
+      "provider": "灵眸 LMU AI",
+      "name": "企业标准",
+      "planPrice": {
+        "amount": 2999,
+        "currency": "CNY",
+        "referenceUsd": 448.91
+      },
+      "validity": {
+        "days": 30
+      },
+      "modelIds": [
+        "gpt-6.1-sol",
+        "gpt-6.2-sol",
+        "gpt-6.2-astra",
+        "gpt-6.3-astra"
+      ],
+      "quotaWindow": {
+        "monthly": 6500,
+        "weekly": null,
+        "fiveHours": null,
+        "perDay": null
+      },
+      "inFlightRequests": null,
+      "inFlightScope": null,
+      "rpm": null,
+      "tpm": null,
+      "independentLongRun": null,
+      "sourceIds": [
+        "lmuEnterprise20",
+        "lmuRefund"
+      ],
+      "personalPoolVendorMultiplier": null,
+      "dailyLimitAbsentByVendor": true,
+      "concurrentUsersVendorClaim": 20,
+      "monthlyQuotaConflict": null
+    },
+    {
+      "id": "lmu-enterprise-max",
+      "provider": "灵眸 LMU AI",
+      "name": "企业旗舰",
+      "planPrice": {
+        "amount": 6250,
+        "currency": "CNY",
+        "referenceUsd": 935.55
+      },
+      "validity": {
+        "days": 30
+      },
+      "modelIds": [
+        "gpt-6.1-sol",
+        "gpt-6.2-sol",
+        "gpt-6.2-astra",
+        "gpt-6.3-astra"
+      ],
+      "quotaWindow": {
+        "monthly": 15000,
+        "weekly": null,
+        "fiveHours": null,
+        "perDay": null
+      },
+      "inFlightRequests": null,
+      "inFlightScope": null,
+      "rpm": null,
+      "tpm": null,
+      "independentLongRun": null,
+      "sourceIds": [
+        "lmuEnterprise50",
+        "lmuRefund"
+      ],
+      "personalPoolVendorMultiplier": null,
+      "dailyLimitAbsentByVendor": true,
+      "concurrentUsersVendorClaim": 50,
+      "monthlyQuotaConflict": null
+    }
+  ],
+  "nd": {
+    "codeI": {
+      "planPeriodDays": 30,
+      "usdPro": 39.9,
+      "creditsPro": 500,
+      "usdUltra": 99.9,
+      "creditsUltra": 1500,
+      "proKeyCount": 50,
+      "ultraKeyCount": 100,
+      "modelIds": [
+        "gpt-6.1-sol",
+        "gpt-6.2-sol",
+        "gpt-6.2-astra",
+        "gpt-6.3-astra"
+      ],
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "inFlightRequests": null,
+      "persistentVerified": false,
+      "sourceIds": [
+        "ciPricing",
+        "ciModels",
+        "ciFacts"
+      ]
+    },
+    "routerOne": {
+      "modelIds": [
+        "gpt-6.1-sol",
+        "gpt-6.2-sol",
+        "gpt-6.2-astra",
+        "gpt-6.3-astra"
+      ],
+      "solPoolAllowancePer30d": [
+        300,
+        1000,
+        5000
+      ],
+      "astraPoolAllowancePer30d": [
+        null,
+        150,
+        450
+      ],
+      "astraPeerModels": [
+        "gpt-6-astra",
+        "gpt-6.2-astra",
+        "gpt-6.3-astra"
+      ],
+      "pricesUsdPer30d": [
+        20.19,
+        47.99,
+        149
+      ],
+      "currency": "USD",
+      "longInputThresholdTokens": 272000,
+      "longInputUnits": 2,
+      "overageWalletBilling": true,
+      "officialPlatformNamedRouteExcluded": true,
+      "sourceIds": [
+        "routerOne",
+        "routerOneFaq"
+      ]
+    },
+    "myTabulon": {
+      "modelIds": [
+        "gpt-6.1-sol",
+        "gpt-6.2-sol",
+        "gpt-6.2-astra",
+        "gpt-6.3-astra"
+      ],
+      "usdPerWeekFor63": 15,
+      "inFlightVendorClaimFor63": 50,
+      "reasoningLabelsFor63": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "exactAllowance5Hours": null,
+      "exactAllowanceWeekly": null,
+      "sourceIds": [
+        "myTabulon"
+      ]
+    },
+    "qcodeTeam": {
+      "usdPerUnitMonthly": 257,
+      "oneTimeUsdFee": 29,
+      "firstUnitUsdListedSubtotal": 286,
+      "sharedCreditsMonthlyPerUnit": 4000,
+      "inFlightRequestsPerUnit": 35,
+      "teamSizeRecommended": [
+        3,
+        5
+      ],
+      "targetModelTeamExactCheckoutVerified": false,
+      "sourceIds": [
+        "qcode"
+      ]
+    },
+    "nexora": {
+      "standard": {
+        "priceUsd": 19,
+        "termDays": 30,
+        "rpm": 120,
+        "tpm": 2000000,
+        "inFlightRequests": null,
+        "verifiedNamedStaticModelIds": [
+          "gpt-6.1-sol"
+        ],
+        "modelIdsFromCurrentHomepageCatalogue": [
+          "gpt-6.2-sol"
+        ]
+      },
+      "max": {
+        "priceUsd": 39,
+        "termDays": 30,
+        "rpm": 240,
+        "tpm": 4000000,
+        "inFlightRequests": null,
+        "modelIdsFromCurrentHomepageCatalogue": [
+          "gpt-6.2-astra"
+        ]
+      },
+      "noDailyOrMonthlyTokensCapVendorClaim": true,
+      "bundlePriceConflictUsd": {
+        "homepage": 49,
+        "docs": 59
+      },
+      "trialEligiblePools": [
+        "lite"
+      ],
+      "trialNumberOfRequests": 5,
+      "sourceIds": [
+        "nexora",
+        "nexoraDocs",
+        "nexoraLegal"
+      ],
+      "homepageModelIdsByPlan": {
+        "standardPro": [
+          "gpt-6.1-sol",
+          "gpt-6.2-sol"
+        ],
+        "max": [
+          "gpt-6.2-astra"
+        ]
+      },
+      "homepageProLabelConflictsWithDocsStandard": true,
+      "promotedPriceNoHardConcurrencyVerified": false,
+      "homepageCatalogueObservedOn": "2026-12-14",
+      "homepageCatalogueEvidenceIsVendorClaim": true
+    },
+    "openAI": {
+      "modelIds": [
+        "gpt-6.1-sol",
+        "gpt-6.2-sol",
+        "gpt-6.2-astra",
+        "gpt-6.3-astra"
+      ],
+      "build": {
+        "rpm": 5000,
+        "tpm": 1000000
+      },
+      "launch": {
+        "rpm": 10000,
+        "tpm": 4000000
+      },
+      "grow": {
+        "rpm": 15000,
+        "tpm": 40000000
+      },
+      "inFlightRequests": null,
+      "isSubscriptionLimits": false,
+      "sourceIds": [
+        "oai61",
+        "oai62",
+        "oaiA62",
+        "oaiA63"
+      ]
+    },
+    "openQiaoRate": {
+      "reportedUnit": "USD quota per million tokens",
+      "modelRates": [
+        {
+          "modelIds": [
+            "gpt-6.1-sol",
+            "gpt-6.2-sol"
+          ],
+          "input": 2,
+          "cacheRead": 0.1,
+          "output": 10,
+          "cacheWrite": 2.5
+        },
+        {
+          "modelIds": [
+            "gpt-6.2-astra"
+          ],
+          "input": 8,
+          "cacheRead": 0.4,
+          "output": 40,
+          "cacheWrite": 10
+        }
+      ],
+      "sourceIds": [
+        "oq61",
+        "oq62",
+        "oqA62"
+      ]
+    },
+    "codingPassTeams": {
+      "confirmedAstraCatalog": [
+        "gpt-6.2-astra",
+        "gpt-6.3-astra"
+      ],
+      "team": {
+        "priceUsdMonthly": 200,
+        "monthlySharedCredits": 800,
+        "weeklySharedCredits": 400,
+        "fiveHourLimitAbsent": true,
+        "inFlightRequestsWholeTeam": 10,
+        "baseSeats": 5
+      },
+      "business": {
+        "priceUsdMonthly": 500,
+        "monthlySharedCredits": 2000,
+        "weeklyLimitAbsent": true,
+        "fiveHourLimitAbsent": true,
+        "inFlightRequestsWholeTeam": 30,
+        "baseSeats": 10
+      },
+      "additionalSeatsUsdMonthlyEach": 5,
+      "sourceIds": [
+        "cpTeam",
+        "cpChangelog"
+      ],
+      "overageCreditsPerUsdVendorClaim": 3
+    }
+  },
+  "otherEvidence": {
+    "independentProbes": [
+      {
+        "provider": "开桥 OpenQiao",
+        "modelId": "gpt-6.1-sol",
+        "kind": "rolling third-party endpoint probe",
+        "fromUtc": "2026-12-11T14:13:41Z",
+        "throughUtc": "2026-12-14T14:13:41Z",
+        "lastSampleUtc": "2026-12-13T09:37:48Z",
+        "successes": 44,
+        "total": 44,
+        "protocol": "OpenAI-compatible; Responses unconfirmed",
+        "specificPaidTierVerified": false,
+        "nativeCodexVerified": false,
+        "parallelVerified": false,
+        "otherModelExcluded": {
+          "modelId": "gpt-6-astra",
+          "successes": 43,
+          "total": 43
+        },
+        "sourceIds": [
+          "probe"
+        ]
+      }
+    ],
+    "officialSignInCommunityLogs": {
+      "modelId": "gpt-6.2-astra",
+      "loginType": "ChatGPT sign-in (not third-party)",
+      "recordedDate": "2026-11-25",
+      "windowMinutes": 56,
+      "threads": 7,
+      "retryWarnings429": 63,
+      "allRequestsDenominator": null,
+      "rateLimitInferred": false,
+      "retryPrImprovedVisibilityNotQuota": true,
+      "sourceIds": [
+        "codexIssue",
+        "codexRetryPr"
+      ]
+    },
+    "publicSecurityAlert": {
+      "package": "@codexapi/codexclaude",
+      "version": "2.0.55",
+      "provider": "CodexAPI.pro",
+      "sourceType": "third-party automated static analysis",
+      "observedAlertTimestampUtc": "2026-12-13T14:11:00Z",
+      "reportsPasswordTransmissionToMultipleLoginEndpointsInDefaultAutoDetection": true,
+      "accountBreachVerified": false,
+      "appliesToOfficialCodex": false,
+      "appliesToOtherVendors": false,
+      "sourceIds": [
+        "cproDocs",
+        "lpm"
+      ]
+    },
+    "vendorCaveats": {
+      "aiReiterCodingPassSharedUpstreamVerified": false,
+      "codingPassRefund": {
+        "days": 14,
+        "maxPercentUsed": 5
+      },
+      "lmuFirstSubscriptionRefund": {
+        "monthlyDays": 7,
+        "weeklyDays": 3,
+        "usedCnyMustBeLessThan": 5
+      },
+      "openQiaoRefund": {
+        "days": 1,
+        "feePercent": 5,
+        "namesPublished": [
+          "Pro",
+          "Max",
+          "Ultra"
+        ],
+        "liteAndPlusEligibilityVerified": false
+      },
+      "qcodeTeamIsNotSingleUserConcurrency": true
+    },
+    "independentNativeCodexParallelTestsOfTargetProviderTierFound": 0
+  }
+}
