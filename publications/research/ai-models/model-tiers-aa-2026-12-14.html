@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4c7UmLeQYkZZIAKMX1oFyKlrxt3WCD2imojuASgOd2E='; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Artificial Analysis 模型档位快照 · 2026-12-14</title>
+<style>
+:root{--ink:#173b37;--plain:#304841;--muted:#4e655b;--accent:#135846;--paper:#fffefa;--bg:#f0f4ed;--grid:#dee7de;--edge:#cadbd0;--rule:#89a497}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.55 system-ui,"Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+a{color:var(--accent);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #2e7760;outline-offset:3px}
+main{max-width:1230px;margin:auto;padding:clamp(12px,3vw,34px)}
+header{border-top:3px solid var(--accent);padding:19px 0 17px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,4.1vw,50px);letter-spacing:-.04em;line-height:1.13;margin:3px 0 8px}h2{font-size:clamp(19px,2.7vw,25px);line-height:1.2}h3{font-size:16px}
+.eyebrow{font-size:12px;font-weight:750;letter-spacing:.08em;color:var(--accent)}.intro,.note{color:var(--muted)}.note{font-size:13px}.eyebrow,.numeral,.tabnum,td{font-variant-numeric:tabular-nums}
+section{background:var(--paper);border:1px solid var(--edge);border-radius:13px;padding:clamp(12px,2.25vw,25px);margin-bottom:13px}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:5px 12px;margin-bottom:12px}
+.controls{display:flex;align-items:center;flex-wrap:wrap;gap:7px 12px}.controls.bound{padding:12px 0;border-bottom:1px solid var(--edge)}
+button,select,summary{font:inherit;color:var(--ink)}button,select{border:1px solid var(--rule);background:var(--paper);border-radius:6px;min-height:37px;padding:6px 10px}
+button:hover{border-color:var(--accent);background:#f1f6ed}button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:white}.btn-link{font-weight:650;font-size:14px}
+fieldset{border:0;margin:10px 0 0;padding:0;min-width:0}legend{font-size:13px;color:var(--muted);padding:0}
+.options{display:flex;flex-wrap:wrap;gap:3px 13px;margin-top:4px}
+.options label,.check{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:33px;font-size:13px;line-height:1.27}
+input[type=checkbox]{accent-color:var(--accent);min-width:15px;width:15px;height:15px;margin:0}
+.key{display:inline-block;flex:0 0 17px;height:3px;border-radius:2px;background:var(--series)}
+.chart-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:11px 0 5px}
+.chart-controls label:first-child{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.chart-controls select{font-size:14px;max-width:100%}
+.plot-and-readout{display:grid;grid-template-columns:minmax(0,1fr) minmax(213px,250px);gap:16px;align-items:stretch;margin:8px 0 9px}
+#chart{width:100%;min-width:0;position:relative;min-height:336px}
+#chart svg{display:block;width:100%;overflow:visible}.axis{fill:var(--muted);font-size:11.5px}.axisname{fill:var(--ink);font-weight:650;font-size:12px}
+.point{cursor:crosshair}.point .mark{stroke:var(--paper);stroke-width:1.6}.point:focus .mark,.point.is-selected .mark{stroke:var(--ink);stroke-width:2.7}.point:focus{outline:none}
+.readout{padding:14px;background:#f2f7ef;border-radius:8px;border-left:3px solid var(--accent);min-width:0}
+.pointhint{margin-top:7px}.readout .pointname{overflow-wrap:anywhere;line-height:1.25;margin-top:5px}.mode-name{font-weight:620;font-size:14px;margin:3px 0 7px}
+dl{margin:4px 0 8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 6px;font-size:13px}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:650}
+.source-time{display:block;margin-top:4px;color:var(--muted);font-size:11.5px;overflow-wrap:anywhere}#float{position:fixed;pointer-events:none;z-index:2;padding:9px 11px;border-radius:7px;background:#173b37;color:white;max-width:calc(100vw - 16px);font-size:13px;box-shadow:0 3px 12px #213b3150}
+#float strong,#float small{display:block}#float small{color:#e0efe6}
+.marker-legend{display:flex;gap:6px 17px;align-items:center;flex-wrap:wrap;margin-bottom:5px}.glyph{font-size:17px;color:var(--accent);vertical-align:-.03em}
+#empty{display:grid;align-content:center;justify-items:center;min-height:290px;text-align:center}
+details{margin:14px 0 0;border-top:1px solid var(--edge);padding-top:9px}
+details.model-list{border-top:0;margin:7px 0 0;padding-top:0}.model-list fieldset{margin-top:0}.model-list legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
+summary{cursor:pointer;font-weight:650;min-height:33px;padding:4px 2px}
+.table-wrap{overflow:auto;max-width:100%;margin-top:6px}table{width:100%;min-width:760px;border-collapse:collapse;white-space:nowrap;font-size:13px}th,td{border-bottom:1px solid var(--grid);padding:7px 8px;text-align:left}thead th{color:var(--muted)}td.num{text-align:right}.gap{color:var(--muted)}
+.sources{display:flex;flex-wrap:wrap;gap:4px 13px;margin:7px 0}.rules{display:grid;gap:5px;color:var(--plain);margin-top:6px}.rules p{font-size:14px}
+#quota{background:#f8fbf4}#quota h2{margin-bottom:6px}#quota ul{margin:7px 0 0;padding-left:21px}#quota li+li{margin-top:2px}
+footer{margin:16px 0 6px;color:var(--muted);font-size:12px}
+@media(min-width:451px){.model-list>summary{display:none}}
+@media(max-width:840px){.plot-and-readout{grid-template-columns:1fr}.readout{min-height:123px}.readout dl{max-width:380px}.intro{max-width:unset}}
+@media(max-width:450px){main{padding:11px}.options{gap:2px 10px}.options label,.check{min-height:38px}.chart-controls{gap:3px 8px}.chart-controls label:first-child{width:100%}button,select{min-height:42px}.plot-and-readout{gap:4px}.marker-legend{gap:2px 10px}.intro{font-size:14px}}
+@media(pointer:coarse){.options label,.check{min-height:44px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <nav aria-label="模型研究导航"><a href="index.html">返回 AI 模型能力与选型</a> · <a href="../../dashboard/index.html">返回工作台</a></nav>
+ <div class="eyebrow">Artificial Analysis · 原厂 API 档位快照</div>
+ <h1>同一模型，不同推理档位</h1>
+ <p class="intro"><span class="tabnum" id="window"></span> UTC 观测。覆盖 <strong id="coverage"></strong>，不是平台全量模型清单。</p>
+</header>
+<section aria-labelledby="chart-title">
+ <div class="section-head"><h2 id="chart-title">能力 × 每题 API 成本</h2><span id="counts" class="note" role="status"></span></div>
+ <div class="controls" id="presets" aria-label="模型预设"></div>
+ <details class="model-list" id="model-list" open><summary>单独勾选模型</summary><fieldset><legend>选择要显示的模型</legend><div class="options" id="model-choices"></div></fieldset></details>
+ <div class="chart-controls">
+  <label>横轴 <select id="axis"><option value="cost">每题 API 成本（美元，对数）</option><option value="duration">每题耗时（分钟，对数）</option><option value="ttft">首个答案 token（秒，对数）</option><option value="effort">推理档位（不同厂商不等效）</option></select></label>
+  <label class="check"><input id="speed" type="checkbox">显示速度档（Fast、Ultrafast、Flex）</label>
+ </div>
+ <div class="plot-and-readout">
+  <div id="chart" aria-label="交互式模型对比图"></div>
+  <aside class="readout" id="readout" aria-label="数据点详情" aria-live="polite">
+   <div class="eyebrow">数据点详情</div>
+   <div id="point-details"></div>
+  </aside>
+ </div>
+ <div id="float" role="tooltip" hidden aria-hidden="true"></div>
+ <p class="note marker-legend"><span><span class="glyph">●</span> 已测档位</span><span><span class="glyph">✦</span> Persistent（P）</span><span><span class="glyph">◆</span> 速度档独立点</span><span><span class="glyph">○</span> 档位未标明（?）</span></p>
+ <p class="note">只连同一模型相邻的已测推理档；Persistent 和速度档不接入档位线。缺测不补零。切换模型时坐标尺度保持不变。</p>
+ <details id="data-table"><summary>查看所选型号的数据表与缺测档位</summary><div class="table-wrap" tabindex="0" role="region" aria-label="模型数据表，可横向滚动"><table>
+ <thead><tr><th scope="col">模型</th><th scope="col">档位</th><th scope="col">Intelligence Index v5.0.2</th><th scope="col">Cost per Task（USD）</th><th scope="col">Time per Task（分钟）</th><th scope="col">First Answer Token（秒）</th><th scope="col">Error Rate（%）</th><th scope="col">观测时间 UTC</th><th scope="col">来源</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+</section>
+<section id="quota" aria-labelledby="quota-title">
+ <h2 id="quota-title">套餐额度单独看</h2>
+ <ul>
+  <li><strong>Pro 5× 逐档实际扣额：未测。</strong>图上的每题成本不是订阅额度，也不是你在 Codex、DSH 或其他客户端里的扣额。</li>
+  <li>OpenAI 说明同一 Pro 或符合条件的 Business 套餐下，GPT-6.3 Astra 的 Standard 速度包含用量约为 GPT-6.2 Astra 的 3 倍；这不是并发限制、所有共享额度或可完成任务数的 3 倍。两者 Standard 下已购买 credits 的每 token 扣率相同。<a id="quota-source">官方说明</a></li>
+ </ul>
+</section>
+<section aria-labelledby="method-title">
+ <div class="section-head"><h2 id="method-title">测试口径与来源</h2></div>
+ <div class="rules">
+  <p><strong>能力：</strong>Artificial Analysis Intelligence Index v5.0.2，综合通用、知识工作、编程与科学测试；分数不是准确率、视频质量或平台配额。</p>
+  <p><strong>成本和时间：</strong>Cost per Task 是各基准任务 API 支出的加权估计，不是每道通过题的成本。Time per Task 以输出 token 数除以输出速度，再按基准权重计算，不是完整工作耗时。First Answer Token 为首个答案 token 的等待时间；Error Rate 为接口错误率，不是任务失败率。</p>
+  <p><strong>档位：</strong>只使用来源标注的原厂 API 行。不同厂商同名档位不等效，API 档位也不保证出现在 Codex 或 Antigravity。Persistent 受各测试时限约束，不等同固定运行 24 小时；速度设置不属于推理档。所选来源未标档或未测，不代表产品不支持。</p>
+ </div>
+ <div id="sources" class="sources"></div>
+</section>
+<footer>2026-12-14 · 选定原厂端点的非商业研究图，不提供原始数据下载。</footer>
+</main>
+<script>
+(()=>{
+"use strict";
+const D=Object.freeze({"modelGroups":{"Claude Fable 5.2":{"provider":"Anthropic","defaultEndpoint":{"low":{"metrics":[54,3.1,5.6,9.23,0],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:00Z"},"medium":{"metrics":[56,3.8,6.7,11.37,0],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:00Z"},"high":{"metrics":[62,9.08,15.4,27.77,0],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:00Z"},"xhigh":{"metrics":[62,14.83,25.2,77.67,0],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:00Z"},"max":{"metrics":[65,26.54,42.1,273.17,4.5],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:00Z"},"persistent":null},"speedVariants":null},"GPT-6.3 Astra":{"provider":"OpenAI","defaultEndpoint":{"low":{"metrics":[43,0.39,0.9,2.4,0],"source":"aa-openai","observedAtUtc":"2026-12-14T14:38:13Z"},"medium":{"metrics":[57,1.01,2.2,3.08,0],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:00Z"},"high":{"metrics":[61,1.95,4,12.2,0],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:00Z"},"xhigh":{"metrics":[62,2.74,5.6,36.56,0],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:00Z"},"max":{"metrics":[64,6.13,12.2,133.06,1.6],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:00Z"},"persistent":{"metrics":[63,18.53,22.4,258.66,4],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:00Z"}},"speedVariants":null},"Gemini 4 Neon":{"provider":"Google","defaultEndpoint":{"low":{"metrics":[44,0.88,2.9,13.31,0],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:13Z"},"medium":{"metrics":[55,1.9,6.4,19.9,2],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:13Z"},"high":{"metrics":[60,3.74,11.6,24.89,0.7],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:00Z"},"xhigh":{"metrics":[62,6.44,20.8,55.57,3.1],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:00Z"},"max":null,"persistent":null},"speedVariants":null},"Gemini 4 Carbon":{"provider":"Google","defaultEndpoint":{"low":{"metrics":[54,7.19,18.2,7.73,1.3],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:00Z"},"medium":{"metrics":[58,6.59,19.1,24.99,1.4],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:00Z"},"high":{"metrics":[60,7.76,25.7,65.01,8.9],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:00Z"},"xhigh":null,"max":null,"persistent":null},"speedVariants":null},"Claude Opus 5.5":{"provider":"Anthropic","defaultEndpoint":{"low":{"metrics":[35,0.98,2.9,5.43,0],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:21Z"},"medium":{"metrics":[48,2.45,6.8,14.41,0.7],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:00Z"},"high":{"metrics":[52,3.46,9,25.99,0],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:00Z"},"xhigh":{"metrics":[58,6.05,15.3,106.65,0],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:00Z"},"max":{"metrics":[59,10.04,25.2,374.03,0],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:00Z"},"persistent":null},"speedVariants":null},"GPT-6.2 Sol":{"provider":"OpenAI","defaultEndpoint":{"low":{"metrics":[41,0.18,1.6,1.94,0],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:00Z"},"medium":{"metrics":[52,0.41,3.5,3.81,0],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:00Z"},"high":{"metrics":[55,0.56,5.1,13.72,0],"source":"aa-openai","observedAtUtc":"2026-12-14T14:38:13Z"},"xhigh":{"metrics":[56,0.65,6.1,43.9,0],"source":"aa-openai","observedAtUtc":"2026-12-14T14:38:13Z"},"max":{"metrics":[57,1.01,10.3,108.41,0.9],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:00Z"},"persistent":null},"speedVariants":{"max:Ultrafast":{"metrics":[57,6.07,4.4,49.82,0.9],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:00Z"},"max:Fast":{"metrics":[57,2,5.8,52.54,0],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:00Z"}}},"Gemini 4 Hydrogen":{"provider":"Google","defaultEndpoint":{"low":null,"medium":{"metrics":[41,0.8,3.4,11.34,3.2],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:00Z"},"high":{"metrics":[51,1.87,7.1,13.62,2.3],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:00Z"},"xhigh":{"metrics":[54,3.16,13.2,39.92,4.4],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:00Z"},"max":null,"persistent":null},"speedVariants":null},"Claude Sonnet 5.5":{"provider":"Anthropic","defaultEndpoint":{"low":null,"medium":null,"high":{"metrics":[41,1.64,6.6,9.85,0],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:00Z"},"xhigh":{"metrics":[50,4.09,14,34.19,0],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:00Z"},"max":{"metrics":[55,10.02,31.1,288.69,2.7],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:21Z"},"persistent":null},"speedVariants":null},"MiniMax-M4":{"provider":"MiniMax","defaultEndpoint":{"low":{"metrics":[40,1.32,23.5,27.38,0],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:00Z"},"medium":{"metrics":[41,1.43,26.8,49.91,0],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:00Z"},"high":{"metrics":[40,1.57,27.8,75.08,0],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:00Z"},"xhigh":{"metrics":[42,1.81,30.1,82.01,0],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:00Z"},"max":{"metrics":[47,1.74,31.6,125.65,0],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:00Z"},"persistent":null},"speedVariants":null},"DeepSeek V4.1 Flash 1017":{"provider":"DeepSeek","defaultEndpoint":{"low":null,"medium":null,"high":{"metrics":[29,0.46,8.4,18.51,0],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:13Z"},"xhigh":null,"max":{"metrics":[32,0.6,11,36.82,1.7],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:00Z"},"persistent":null},"speedVariants":null},"GPT-6.2 Astra":{"provider":"OpenAI","defaultEndpoint":{"low":{"metrics":[46,0.66,2.4,2.94,0],"source":"aa-openai","observedAtUtc":"2026-12-14T14:38:13Z"},"medium":{"metrics":[57,1.62,5.6,3.34,0],"source":"aa-openai","observedAtUtc":"2026-12-14T14:38:13Z"},"high":{"metrics":[60,2.07,7.9,25.88,0],"source":"aa-openai","observedAtUtc":"2026-12-14T14:38:13Z"},"xhigh":{"metrics":[62,2.52,9.7,59.27,1.4],"source":"aa-openai","observedAtUtc":"2026-12-14T14:38:13Z"},"max":{"metrics":[62,4,17.6,250.5,0],"source":"aa-openai","observedAtUtc":"2026-12-14T14:38:21Z"},"persistent":null},"speedVariants":{"max:Ultrafast":{"metrics":[62,23.98,4.3,53.39,2.7],"source":"aa-openai","observedAtUtc":"2026-12-14T14:38:13Z"},"max:Fast":{"metrics":[62,8.2,9.8,121.95,3],"source":"aa-openai","observedAtUtc":"2026-12-14T14:38:13Z"}}},"GPT-6.1 Sol":{"provider":"OpenAI","defaultEndpoint":{"low":{"metrics":[35,0.17,2,2.89,0],"source":"aa-openai","observedAtUtc":"2026-12-14T14:38:13Z"},"medium":{"metrics":[46,0.38,4.8,6.84,0],"source":"aa-openai","observedAtUtc":"2026-12-14T14:38:13Z"},"high":{"metrics":[50,0.64,8,50.92,0],"source":"aa-openai","observedAtUtc":"2026-12-14T14:38:13Z"},"xhigh":{"metrics":[52,0.85,11.2,85.63,2.8],"source":"aa-openai","observedAtUtc":"2026-12-14T14:38:13Z"},"max":{"metrics":[55,1.46,25.2,160.84,6.7],"source":"aa-openai","observedAtUtc":"2026-12-14T14:38:13Z"},"persistent":null},"speedVariants":{"max:Fast":{"metrics":[55,2.92,12.7,86.28,0],"source":"aa-openai","observedAtUtc":"2026-12-14T14:38:13Z"},"max:Flex":{"metrics":[55,0.73,28.5,106.49,28.1],"source":"aa-openai","observedAtUtc":"2026-12-14T14:38:13Z"},"max:Ultrafast":{"metrics":[55,8.75,4.9,31.13,0],"source":"aa-openai","observedAtUtc":"2026-12-14T14:38:13Z"}}},"MiniMax-M3.1-Flash":{"provider":"MiniMax","defaultEndpoint":{"low":null,"medium":null,"high":null,"xhigh":null,"max":null,"persistent":null,"unreported":{"metrics":[29,0.49,17.7,60.21,0.8],"source":"aa-providers","observedAtUtc":"2026-12-14T14:38:13Z"}},"speedVariants":null}},"sources":{"aa-providers":"https://artificialanalysis.ai/leaderboards/providers?weights=open","aa-openai":"https://artificialanalysis.ai/providers/openai","aa-astra-variant":"https://artificialanalysis.ai/models/gpt-6-3-astra","aa-persistent-method":"https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence","openai-api-pricing":"https://developers.openai.com/api/docs/models/gpt-6.3-astra","openai-pro-quota":"https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex","aa-methodology":"https://artificialanalysis.ai/methodology/intelligence-benchmarking","aa-brand":"https://artificialanalysis.ai/brand-kit"},"observationWindowUtc":{"from":"2026-12-14T14:38:00Z","to":"2026-12-14T14:38:21Z"}});
+const byId=s=>document.getElementById(s), svgNs="http://www.w3.org/2000/svg";
+const svg=(k,a={},t)=>{const n=document.createElementNS(svgNs,k);Object.entries(a).forEach(([f,v])=>n.setAttribute(f,v));if(t!==undefined)n.textContent=t;return n};
+const html=(k,t)=>{const n=document.createElement(k);if(t!==undefined)n.textContent=t;return n};
+const endpointLabels={"aa-providers":"AA 原厂端点榜单","aa-openai":"AA OpenAI 原厂页","aa-astra-variant":"AA Astra 档位","aa-persistent-method":"AA Persistent 评测说明","openai-api-pricing":"OpenAI API 模型资料","openai-pro-quota":"OpenAI Work / Codex 限额说明","aa-methodology":"Artificial Analysis 评测方法","aa-brand":"Artificial Analysis 图表引用规则"};
+function link(id,t){const a=html("a",t||endpointLabels[id]);a.href=D.sources[id];a.target="_blank";a.rel="noopener noreferrer";return a}
+const efforts=["low","medium","high","xhigh","max"], allEfforts=[...efforts,"persistent","unreported"];
+const label={low:"Low",medium:"Medium",high:"High",xhigh:"Xhigh",max:"Max",persistent:"Persistent",unreported:"未标档"};
+const palette={"GPT-6.3 Astra":"#00836b","GPT-6.2 Astra":"#004696","GPT-6.2 Sol":"#7358a2","GPT-6.1 Sol":"#b24f1c","Claude Fable 5.2":"#a03f71","Claude Opus 5.5":"#93352e","Claude Sonnet 5.5":"#4d772b","Gemini 4 Neon":"#04758b","Gemini 4 Carbon":"#795821","Gemini 4 Hydrogen":"#5765b7","MiniMax-M4":"#8266ad","MiniMax-M3.1-Flash":"#2a716e","DeepSeek V4.1 Flash 1017":"#94558b"};
+const variants={cost:{field:1,title:"能力 × 每题 API 成本",unit:"Cost per Task（USD，对数）",ticks:[.1,.2,.5,1,2,5,10,20,50],short:[.1,.5,2,10,50]},duration:{field:2,title:"能力 × 每题耗时",unit:"Time per Task（分钟，对数）",ticks:[.5,1,2,5,10,20,50,100],short:[.5,2,10,50]},ttft:{field:3,title:"能力 × 首答案 token 延迟",unit:"First Answer Token（秒，对数）",ticks:[1,2,5,10,20,50,100,200,500],short:[1,5,25,125,500]},effort:{title:"能力 × 推理档位",unit:"推理档位（不同厂商不等效）"}};
+const names=Object.keys(D.modelGroups), ids=new Map(names.map((n,i)=>[n,"m"+i]));
+const extent=Object.values(D.modelGroups).flatMap(g=>[...Object.values(g.defaultEndpoint),...Object.values(g.speedVariants||{})]).filter(Boolean);
+const snapshotDate=D.observationWindowUtc.from.slice(0,10), idxVersion="v5.0.2";
+const choices=byId("model-choices"), chart=byId("chart"), inspector=byId("point-details"), float=byId("float");
+const modelChecks=new Map(), presetButtons=[];
+const modelColor=n=>palette[n]||"#375a58";
+const onPhone=matchMedia("(max-width:450px)");if(onPhone.matches)byId("model-list").open=false;
+onPhone.addEventListener("change",e=>{if(!e.matches)byId("model-list").open=true;});
+const presets=[
+ ["GPT 6.1 / 6.2 / 6.3",names.filter(n=>n.startsWith("GPT"))],
+ ["MiniMax / DeepSeek",names.filter(n=>/^(MiniMax|DeepSeek)/.test(n))],
+ ["Claude / Gemini",names.filter(n=>/^(Claude|Gemini)/.test(n))],
+ ["全部 "+names.length+" 款",names]
+];
+let selected=new Set(presets[0][1]), activePreset=0, pinned=null, dataPoints=new Map(), hover=null;
+const total=(records)=>Object.values(records||{}).filter(Boolean).length;
+const coreTotal=names.reduce((a,n)=>a+total(D.modelGroups[n].defaultEndpoint),0), speedTotal=names.reduce((a,n)=>a+total(D.modelGroups[n].speedVariants),0);
+byId("coverage").textContent=names.length+" 个模型、"+coreTotal+" 个端点结果及 "+speedTotal+" 个速度档结果";
+byId("window").textContent=D.observationWindowUtc.from.replace("T"," ").slice(0,-1)+"–"+D.observationWindowUtc.to.slice(11,-1);
+const qa=byId("quota-source");qa.href=D.sources["openai-pro-quota"];qa.target="_blank";qa.rel="noopener noreferrer";
+for(const id of Object.keys(D.sources))byId("sources").append(link(id));
+const scalar=(v,max,min=0)=>v==null?"未测":new Intl.NumberFormat("en-US",{minimumFractionDigits:min,maximumFractionDigits:max}).format(v);
+const money=v=>v==null?"未测":"$"+scalar(v,2,2),observed=r=>r.observedAtUtc.replace("T"," ").slice(0,-1);
+const knownTiers=g=>allEfforts.filter(e=>e!=="unreported"||Object.hasOwn(g.defaultEndpoint,e));
+const mk=(model,kind,effort,rec,speed)=>({model,effort,rec,speed,kind,id:ids.get(model)+"-"+kind+"-"+effort+(speed?"-"+speed:"")});
+const display=p=>p.speed?label[p.effort]+" · "+p.speed:label[p.effort];
+function show(p){
+ if(!p){const a=html("p","悬停、点击或用 Tab 聚焦一个点查看分数、每题 API 成本、采集时间和原表。");a.className="note pointhint";inspector.replaceChildren(a);return;}
+ const [score,cost,dur,first,error]=p.rec.metrics;
+ const title=html("h3",p.model);title.className="pointname";
+ const mode=html("p",display(p)+" · "+D.modelGroups[p.model].provider);mode.className="mode-name";
+ const row=html("dl");
+ for(const [k,v] of [["Intelligence Index "+idxVersion,scalar(score,2)+" 分"],["Cost per Task",money(cost)],["Time per Task",scalar(dur,1)+" 分钟"],["First Answer Token",scalar(first,2)+" 秒"],["Error Rate",scalar(error,2)+"%"]]){row.append(html("dt",k),html("dd",v));}
+ const ts=html("time",observed(p.rec)+" UTC");ts.dateTime=p.rec.observedAtUtc;ts.className="source-time";
+ inspector.replaceChildren(title,mode,row,link(p.rec.source),ts);
+}
+function tooltip(p,e){
+ const t=html("strong",p.model+" · "+display(p)), value=html("div","AA "+scalar(p.rec.metrics[0],2)+" 分 · "+money(p.rec.metrics[1])+"／题");
+ const stamp=html("small",observed(p.rec)+" UTC · "+idxVersion+" · "+endpointLabels[p.rec.source]);
+ float.replaceChildren(t,value,stamp);float.hidden=false;
+ float.style.left=Math.max(8,Math.min(e.clientX+14,innerWidth-float.offsetWidth-8))+"px";
+ const below=e.clientY+14;
+ float.style.top=Math.max(8,below+float.offsetHeight+8<innerHeight?below:e.clientY-float.offsetHeight-12)+"px";
+}
+function markSelection(){for(const n of chart.querySelectorAll(".point")){const v=n.dataset.point===pinned;n.classList.toggle("is-selected",v);n.setAttribute("aria-pressed",String(v));}}
+function setPinned(p){pinned=p?p.id:null;markSelection();show(p)}
+function nearest(fallback,e){
+ if(!Number.isFinite(e.clientX)||!Number.isFinite(e.clientY))return fallback;
+ let near=fallback,best=Infinity;
+ for(const el of chart.querySelectorAll(".point")){
+  const m=el.getScreenCTM();if(!m)continue;
+  const d=(e.clientX-m.e)**2+(e.clientY-m.f)**2;
+  if(d<best){best=d;near=dataPoints.get(el.dataset.point)||fallback;}
+ }
+ return near;
+}
+function preview(p,e){
+ if(e.pointerType==="touch")return;
+ const near=nearest(p,e);
+ if(hover!==near.id){hover=near.id;show(near);}
+ tooltip(near,e);
+}
+function markers(g,x,y,p){
+ const c=modelColor(p.model);const roleText=p.model+"，"+display(p)+"，AA "+idxVersion+" "+p.rec.metrics[0]+" 分，每题 "+money(p.rec.metrics[1])+"，"+observed(p.rec)+" UTC，"+endpointLabels[p.rec.source];
+ const target=svg("g",{class:"point",tabindex:0,role:"button","aria-pressed":String(p.id===pinned),"aria-label":roleText,transform:"translate("+x+" "+y+")","data-point":p.id,"data-model":p.model,"data-effort":p.effort,"data-kind":p.kind,"data-source":p.rec.source});
+ target.append(svg("circle",{r:matchMedia("(pointer: coarse)").matches?20:11,fill:"transparent"}));
+ let s;
+ if(p.kind==="persistent")s=svg("path",{d:"M0 -8 L2.4 -2.5 L8 0 L2.4 2.5 L0 8 L-2.4 2.5 L-8 0 L-2.4 -2.5 Z",fill:c});
+ else if(p.kind==="speed")s=svg("path",{d:"M0 -7 L7 0 L0 7 L-7 0 Z",fill:c});
+ else if(p.kind==="unreported")s=svg("circle",{r:5.7,fill:"var(--paper)","data-ring":1});
+ else s=svg("circle",{r:5.4,fill:c});
+ s.setAttribute("class","mark");if(p.kind==="unreported"){s.style.stroke=c;s.style.strokeWidth="2.25";}
+ target.append(s);
+ target.addEventListener("pointerenter",e=>preview(p,e));
+ target.addEventListener("pointermove",e=>preview(p,e));
+ target.addEventListener("pointerleave",()=>{hover=null;float.hidden=true;show(dataPoints.get(pinned));});
+ target.addEventListener("focus",()=>show(p));
+ target.addEventListener("blur",()=>show(dataPoints.get(hover||pinned)));
+ target.addEventListener("click",e=>setPinned(e.detail===0?p:nearest(p,e)));
+ target.addEventListener("keydown",e=>{
+  if(e.key==="Enter"||e.key===" "){e.preventDefault();setPinned(p);}
+  if(e.key==="Escape"){float.hidden=true;setPinned(null);}
+ });
+ g.append(target);
+}
+function table(scores){
+ const target=byId("rows"), f=document.createDocumentFragment();
+ for(const n of scores){
+  const group=D.modelGroups[n];
+  const map=knownTiers(group).map(e=>[label[e],group.defaultEndpoint[e]]);
+  if(byId("speed").checked)for(const [key,v] of Object.entries(group.speedVariants||{})){const [e,s]=key.split(":");map.push([label[e]+" · "+s,v]);}
+  for(const [e,r] of map){
+   const tr=html("tr");tr.dataset.missing=String(!r);
+   const [s,c,d,a,b]=r?.metrics||[null,null,null,null,null];
+   [n,e,scalar(s,2),money(c),scalar(d,1),scalar(a,2),b==null?"未测":scalar(b,2)+"%",r?observed(r):"未测"].forEach((v,i)=>{
+    const node=html("td",v);if(i>=2&&i<=6)node.className="num";if(!r&&i>=2)node.classList.add("gap");tr.append(node);
+   });
+   const td=html("td");if(r)td.append(link(r.source));else td.textContent="无此快照同口径结果";tr.append(td);f.append(tr);
+  }
+ }
+ target.replaceChildren(f);
+}
+function redraw(){
+ const chosen=names.filter(n=>selected.has(n)), mode=byId("axis").value, v=variants[mode], withSpeed=byId("speed").checked;
+ const plot=chosen.flatMap(n=>{
+  const group=D.modelGroups[n], values=knownTiers(group).flatMap(e=>{
+   const r=group.defaultEndpoint[e];return r?[mk(n,e==="persistent"||e==="unreported"?e:"standard",e,r)]:[];
+  });
+  if(withSpeed)for(const [key,r] of Object.entries(group.speedVariants||{})){
+   const [e,s]=key.split(":");if(r)values.push(mk(n,"speed",e,r,s));
+  }
+  return values;
+ }).filter(p=>Number.isFinite(p.rec.metrics[0])&&(mode==="effort"||p.rec.metrics[v.field]>0));
+ const speedPlotted=plot.filter(p=>p.kind==="speed").length;
+ byId("counts").textContent=chosen.length+" 款已选 · "+(plot.length-speedPlotted)+" 个端点结果"+(speedPlotted?" · "+speedPlotted+" 个速度档":"");
+ byId("chart-title").textContent=v.title;
+ dataPoints=new Map(plot.map(p=>[p.id,p]));
+ if(pinned&&!dataPoints.has(pinned))pinned=null;
+ show(dataPoints.get(pinned));table(chosen);float.hidden=true;hover=null;
+ chart.replaceChildren();
+ if(!plot.length){const p=html("p","请选择至少一个有同口径数据的模型。");p.id="empty";chart.append(p);return;}
+ const w=Math.floor(chart.getBoundingClientRect().width), h=w<470?353:401, compact=w<500;
+ const margin={l:compact?43:61,r:compact?14:21,t:35,b:76};
+ const gL=margin.l,gR=w-margin.r,gT=margin.t,gB=h-margin.b;
+ const lo=0,hi=Math.ceil((Math.max(...extent.map(r=>r.metrics[0]))+5)/10)*10;
+ const sy=y=>gB-(y-lo)/(hi-lo)*(gB-gT);
+ const span=(a,b,t)=>a+(b-a)*t;
+ const limits=mode==="effort"?[0,1]:extent.map(r=>r.metrics[v.field]).filter(x=>x>0);
+ const maxX=Math.max(...limits),minX=Math.min(...limits);
+ let lx=Math.log(minX), hx=Math.log(maxX);
+ if(mode!=="effort"){const offset=Math.max(.23,(hx-lx)*.10);lx-=offset;hx+=offset;}
+ const currentEfforts=mode==="effort"?allEfforts:[];
+ const posX=val=>mode==="effort"?span(gL+9,gR-9,currentEfforts.indexOf(val)/Math.max(1,currentEfforts.length-1)):span(gL,gR,(Math.log(val)-lx)/(hx-lx));
+ const panel=svg("svg",{viewBox:"0 0 "+w+" "+h,width:w,height:h,role:"group","aria-label":v.title});
+ panel.append(svg("desc",{},"横轴为 "+v.unit+"，纵轴为 Artificial Analysis Intelligence Index "+idxVersion+"。每个点都可键盘聚焦查看来源；未测值不绘出。"));
+ panel.append(svg("rect",{x:gL,y:gT,width:gR-gL,height:gB-gT,fill:"none",stroke:"var(--edge)","data-chart-frame":""}));
+ panel.append(svg("text",{x:gL,y:21,class:"axisname","data-axis":"y"},"Intelligence Index "+idxVersion+" ↑"));
+ for(let a=lo;a<=hi;a+=10){const y=sy(a);panel.append(svg("path",{d:"M"+gL+" "+y+"H"+gR,stroke:"var(--grid)"}),svg("text",{x:gL-6,y:y+4,class:"axis","text-anchor":"end"},a));}
+ const ticks=mode==="effort"?currentEfforts:(compact?v.short:v.ticks).filter(t=>Math.log(t)>=lx&&Math.log(t)<=hx);
+ if(mode!=="effort"&&ticks.length<2){
+  const set=new Set([minX,maxX]);for(const n of [...set])if(!ticks.includes(n))ticks.push(n);ticks.sort((a,b)=>a-b);
+  if(ticks.length===2&&Math.abs(posX(ticks[0])-posX(ticks[1]))<42)ticks.pop();
+ }
+ let previous=-100;
+ for(const t of ticks){
+  const x=posX(t);const compactLabel={medium:"Med",xhigh:"Xhi",persistent:"P",unreported:"?"};
+  const tx=mode==="effort"?(compact?(compactLabel[t]||label[t]):label[t]):(mode==="cost"?"$":"")+scalar(t,2);
+  if(mode!=="effort"&&x-previous<39)continue;
+  previous=x;
+  panel.append(svg("path",{d:"M"+x+" "+gT+"V"+gB,stroke:"var(--grid)"}),svg("text",{x,y:gB+18,"text-anchor":"middle",class:"axis","data-tick":"x"},tx));
+ }
+ panel.append(svg("text",{x:(gL+gR)/2,y:h-28,"text-anchor":"middle",class:"axisname","data-axis":"x"},v.unit));
+ const coords=p=>[posX(mode==="effort"?p.effort:p.rec.metrics[v.field]),sy(p.rec.metrics[0])];
+ for(const n of chosen){
+  for(let i=1;i<efforts.length;i++){
+   const a=plot.find(p=>p.model===n&&p.kind==="standard"&&p.effort===efforts[i-1]), b=plot.find(p=>p.model===n&&p.kind==="standard"&&p.effort===efforts[i]);
+   if(a&&b){const [x1,y1]=coords(a),[x2,y2]=coords(b);
+    panel.append(svg("line",{x1,y1,x2,y2,stroke:modelColor(n),"stroke-width":2.04,opacity:.76,"data-segment":n,"data-from":a.effort,"data-to":b.effort}));}
+  }
+ }
+ const lumps=[];
+ for(const p of plot){
+  const [x,y]=coords(p), prior=lumps.find(c=>Math.hypot(c.x-x,c.y-y)<6);
+  if(prior)prior.points.push({p,x,y});else lumps.push({x,y,points:[{p,x,y}]});
+ }
+ const mg=svg("g",{"data-marks":""});
+ for(const {points} of lumps)for(let i=0;i<points.length;i++){
+  const {p,x,y}=points[i], overlapping=points.length>1;
+  const r=overlapping?9+Math.min(8,points.length*1.1):0;
+  const angle=2*Math.PI*i/points.length-.5;
+  const jx=Math.max(gL+6,Math.min(gR-6,x+r*Math.cos(angle))),jy=Math.max(gT+6,Math.min(gB-6,y+r*Math.sin(angle)));
+  if(overlapping&&(Math.abs(jx-x)>.1||Math.abs(jy-y)>.1)){
+   panel.append(svg("circle",{cx:x,cy:y,r:1.35,fill:modelColor(p.model),"aria-hidden":"true"}),svg("line",{x1:x,y1:y,x2:jx,y2:jy,stroke:modelColor(p.model),"stroke-width":1,opacity:.7,"aria-hidden":"true","data-jitter":""}));
+  }
+  markers(mg,jx,jy,p);
+ }
+ panel.append(mg);
+ const chartCredit=svg("a",{href:D.sources["aa-providers"],target:"_blank",rel:"noopener noreferrer","data-chart-source":""});
+ chartCredit.append(svg("text",{x:(gL+gR)/2,y:h-9,"text-anchor":"middle",class:"axis"},"Source: Artificial Analysis · "+snapshotDate));
+ panel.append(chartCredit);chart.append(panel);
+}
+function sync(){for(const [n,c] of modelChecks)c.checked=selected.has(n);presetButtons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===activePreset)));}
+presets.forEach(([n,keys],i)=>{
+ const b=html("button",n);b.type="button";b.dataset.preset=String(i);
+ b.addEventListener("click",()=>{selected=new Set(keys);activePreset=i;sync();redraw();});presetButtons.push(b);byId("presets").append(b);
+});
+for(const n of names){
+ const l=html("label"), c=html("input"), marker=html("span");c.type="checkbox";c.value=n;marker.className="key";marker.style.setProperty("--series",modelColor(n));marker.setAttribute("aria-hidden","true");l.append(c,marker,document.createTextNode(n));choices.append(l);
+ modelChecks.set(n,c);c.addEventListener("change",()=>{if(c.checked)selected.add(n);else selected.delete(n);activePreset=-1;sync();redraw();});
+}
+byId("axis").addEventListener("change",redraw);byId("speed").addEventListener("change",redraw);
+let prevWidth=0;new ResizeObserver(entries=>{const w=Math.round(entries[0].contentRect.width);if(w>0&&w!==prevWidth){prevWidth=w;redraw();}}).observe(chart);
+sync();redraw();
+})();
+</script>
+</body>
+</html>

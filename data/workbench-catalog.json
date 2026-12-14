@@ -47,6 +47,17 @@
       "metadataApproved": true
     },
     {
+      "id": "ai-model-aa-tiers-20261214",
+      "title": "Artificial Analysis 模型档位交互图 · 2026-12-14",
+      "type": "report",
+      "task": "project-4",
+      "url": "../research/ai-models/model-tiers-aa-2026-12-14.html",
+      "updatedAt": "2026-12-14",
+      "summary": "可切换能力、每题 API 成本、耗时与推理档位；覆盖 13 个模型的 52 个原厂端点结果与 7 个速度档结果。未测 Pro 5× 实际扣额。",
+      "access": "public",
+      "metadataApproved": true
+    },
+    {
       "id": "ai-model-selection-20261205",
       "title": "AI 模型能力与选型 · 跨厂商评测图",
       "type": "report",

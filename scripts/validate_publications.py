@@ -141,7 +141,16 @@ def validate_publications():
     assert by_id['side-income-sample-v01']['url'] == '../research/ai-side-income/sample-v0.1.zip'
     assert by_id['side-income-sample-v02-candidate']['task'] == 'project-17'
     assert by_id['side-income-sample-v02-candidate']['url'] == '../research/ai-side-income/sample-v0.2-candidate.zip'
-    assert catalog['counts'] == {'artifacts': 610, 'websites': 6, 'tasks': 18}
+    chart = 'research/ai-models/model-tiers-aa-2026-12-14.html'
+    assert by_id['ai-model-aa-tiers-20261214']['url'] == '../' + chart
+    assert by_id['ai-model-aa-tiers-20261214']['task'] == 'project-4'
+    assert by_id['ai-model-aa-tiers-20261214']['type'] == 'report'
+    chart_text = (ROOT / 'dist' / chart).read_text(encoding='utf-8')
+    assert "Source: Artificial Analysis" in chart_text and 'Intelligence Index v5.0.2' in chart_text
+    assert 'Pro 5× 逐档实际扣额：未测' in chart_text
+    assert not re.search(r'\b(createObjectURL|fetch|XMLHttpRequest)\s*\(', chart_text)
+    assert not (ROOT / 'dist' / chart.replace('.html', '.json')).exists()
+    assert catalog['counts'] == {'artifacts': 611, 'websites': 6, 'tasks': 18}
     manifest = json.loads((ROOT / 'dist/release-manifest.json').read_bytes())
     latest = manifest['latestResearchSupplement']
     assert latest['version'] == '1.285'
