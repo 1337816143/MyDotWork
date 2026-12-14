@@ -1,6 +1,6 @@
 {
   "schema": "mydotwork.ai-video.v2",
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-15",
   "records": [
     {
       "id": "omni-yellow-umbrella",
@@ -3334,6 +3334,177 @@
       "model": "MiniMax H3",
       "mediaSha256": "2472c7747da5b6e9ebb4ca70bbe41fbfc74af328ec1bfde73181ca416e027ff6",
       "sourceRevision": "76a4af2ade52a45a30e7eab4955011ed5ebca32c"
+    },
+    {
+      "id": "claude-fable52-popup-title-t1",
+      "title": "FABLE：立体书里的纸剧场亮灯",
+      "type": "image-to-video",
+      "origin": "community",
+      "sourceName": "Claudia.gallery · FABLE",
+      "author": "anabology",
+      "sourceUrl": "https://claudia.gallery/record/fable/prompts-video/#the-title-page-2",
+      "videoUrl": "https://claudia.gallery/fable/",
+      "mediaKind": "page",
+      "locator": "原词：v2 的 The title page → T1-t1，标有 in the film。正片点 Play the film，00:16.93–00:24.05。",
+      "checkedAt": "2026-12-15",
+      "tags": [
+        "音乐短片",
+        "纸艺",
+        "灯光节奏",
+        "缓慢推进"
+      ],
+      "settings": {
+        "制作平台": "Replicate",
+        "首帧": "GPT Image 2.6 Sunburst 制作的 T1.png，立体书上的纸剧场",
+        "生成规格": "720p，16:9，24 fps，193 帧，未生成音轨",
+        "使用版本": "v2，配乐 S4b",
+        "作品页日期": "2026 年 11 月"
+      },
+      "technique": "镜头缓缓推近，前两秒舞台静止，第三秒贝壳脚灯一起亮起。把台口字样和纸月亮分别设为固定元素，让光线成为唯一的舞台动作。",
+      "promptMode": "source-only",
+      "verification": "作者记录由 Claude Fable 5.2 撰写视频提示词，Seedance 2.5 生成 v2 的 T1-t1。实播 00:19.57 可见台口 FABLE 字样、红幕、纸月亮和亮起的脚灯。原词页有两个同名标题页，此处直达第二版。",
+      "assistant": "Claude Code",
+      "assistantModel": "Claude Fable 5.2",
+      "assistantRole": "prompt-author",
+      "model": "Seedance 2.5"
+    },
+    {
+      "id": "claude-opus55-downforce-g30",
+      "title": "DOWNFORCE：从太空中的红车拉远到地球",
+      "type": "image-to-video",
+      "origin": "community",
+      "sourceName": "Claudia.gallery · DOWNFORCE",
+      "author": "anabology",
+      "sourceUrl": "https://claudia.gallery/record/downforce/prompts-video/#spacexs-starman-footage",
+      "videoUrl": "https://claudia.gallery/downforce/",
+      "mediaKind": "page",
+      "locator": "原词：SpaceX’s Starman footage → g30 · STARMAN-PULLBACK。正片点 Play the film，01:41.44 起看红车缩小，随后转入轨道图。",
+      "checkedAt": "2026-12-15",
+      "tags": [
+        "音乐短片",
+        "镜头拉远",
+        "实拍首帧",
+        "变速剪辑"
+      ],
+      "settings": {
+        "制作平台": "Higgsfield",
+        "首帧": "SpaceX 2018 年公开影像中的侧视画面，素材 D 的第 24 秒",
+        "生成规格": "1080p，16:9，5 秒，种子 130，未生成音轨",
+        "剪辑": "g30 的 1.50–4.95 秒变速使用；成片 s095 为 01:41.44–01:42.85，含后期衔接",
+        "作品页日期": "2026 年 10 月"
+      },
+      "technique": "先限定车身、车内假人和地球的位置，再规定镜头先快后慢地拉远。红车缩小后，后期用轨道图接住原来的运动方向。",
+      "promptMode": "source-only",
+      "verification": "制作记录将 g30 的原词归于 Claude Opus 5.5，视频模型为 Wan 3.0。实播 01:41.48 到 01:41.91 可见红车迅速缩小，01:42.19 已是代码绘制的轨道图。前一段环绕镜头 g31 使用 Seedance，不计入本条。",
+      "assistant": "Claude Code",
+      "assistantModel": "Claude Opus 5.5",
+      "assistantRole": "prompt-author",
+      "model": "Wan 3.0"
+    },
+    {
+      "id": "claude-fable52-stadium-s038",
+      "title": "WHAT COULD GO RIGHT：像素球场里翻转的金币",
+      "type": "reference-to-video",
+      "origin": "community",
+      "sourceName": "Claudia.gallery · WHAT COULD GO RIGHT",
+      "author": "anabology",
+      "sourceUrl": "https://claudia.gallery/record/what-could-go-right/prompts-video/#verse-2",
+      "videoUrl": "https://claudia.gallery/what-could-go-right/",
+      "mediaKind": "page",
+      "locator": "原词：Draft 1 → Verse 2 → d1 · s038-t1。成片点 Play the film，01:15.0–01:19.1。光敏提示：00:53–01:36 有闪烁。",
+      "checkedAt": "2026-12-15",
+      "tags": [
+        "音乐短片",
+        "像素画",
+        "固定镜头",
+        "分层合成"
+      ],
+      "settings": {
+        "制作平台": "Higgsfield",
+        "参考图": "s038.png 作为首帧",
+        "生成规格": "720p，16:9，24 fps，121 帧，未生成音轨",
+        "成片位置": "List 关卡第 8 个房间，01:15.0–01:19.1",
+        "作品页日期": "2026 年 12 月"
+      },
+      "technique": "固定街机视角，按时间依次安排人群挥手、金币翻转上升、骤停下落和球场熄灯。前景人物单独合成，跳跃节奏可以在剪辑时调整。",
+      "promptMode": "source-only",
+      "verification": "据制作记录，Claude Fable 5.2 编写了各镜头动作指令，公开了 d1 · s038-t1 原词。实播 01:17.21 至 01:18.40 可见金币落下。Seedance 2.5 只生成球场和金币，跳跃人物由二维引擎另行叠加；作者记录成片的熄灯更接近渐暗。",
+      "assistant": "Claude Code",
+      "assistantModel": "Claude Fable 5.2",
+      "assistantRole": "prompt-author",
+      "model": "Seedance 2.5"
+    },
+    {
+      "id": "studiobench-eduopn045-gpt6-shot05",
+      "model": "MiniMax H3",
+      "assistant": "GPT-6 Astra",
+      "assistantModel": "GPT-6 Astra",
+      "assistantRole": "prompt-author",
+      "origin": "benchmark",
+      "sourceName": "StudioBench · EDU-OPN-045",
+      "author": "Xinglong Xu 等 / OpenRaiser",
+      "sourceRevision": "76a4af2ade52a45a30e7eab4955011ed5ebca32c",
+      "sourceUrl": "https://huggingface.co/datasets/OpenRaiser/StudioBench/blob/76a4af2ade52a45a30e7eab4955011ed5ebca32c/runs/gpt-6-astra/EDU-OPN-045/work/.calls.jsonl#L58",
+      "videoUrl": "https://huggingface.co/datasets/OpenRaiser/StudioBench/resolve/76a4af2ade52a45a30e7eab4955011ed5ebca32c/runs/gpt-6-astra/EDU-OPN-045/final.mp4",
+      "mediaKind": "video",
+      "checkedAt": "2026-12-15",
+      "promptMode": "source-only",
+      "title": "蜜蜂与蚂蚁：用一片叶子为朋友挡水",
+      "type": "image-to-video",
+      "locator": "搜索 shot05.mp4，读第 58 行 i=55 的 args.prompt；成片 00:36–00:44。首帧生成词在第 29 行，角色图生成词在第 3 行。",
+      "tags": [
+        "角色连续性",
+        "毛毡动画",
+        "情绪表演"
+      ],
+      "settings": {
+        "生成方式": "MiniMax H3 · h3-fl2va · 单首帧",
+        "首帧": "Qwen Image → Qwen Image Edit · frame05.png",
+        "种子": "905",
+        "时长": "原镜头 8 秒，所在成片 152.04 秒",
+        "成片画面": "1280 × 720 · 24 fps",
+        "写词档位": "max（实验标注）",
+        "公开记录提交日期": "2026-11-27"
+      },
+      "technique": "让蚂蚁稳稳举住叶子，把蜜蜂由低头到抬头微笑的表情变化留给缓慢推进的镜头。",
+      "verification": "GPT-6 Astra 的镜头词与 H3 实际调用逐字一致。逐秒抽帧可见蚂蚁撑叶、蜜蜂从低头到抬头微笑。第 5 镜前有 4 秒片头和 4 段 8 秒镜头。成片另配双语字幕和混音；公开材料含首帧生成词，该次运行目录未单列首帧文件。",
+      "mediaSha256": "22d7ceaabb8d0929b57c282da24cfcfdfaf523bf733b87d697fa18c5263a7e0b"
+    },
+    {
+      "id": "studiobench-comast025-gpt6-shot03",
+      "model": "MiniMax H3",
+      "assistant": "GPT-6 Astra",
+      "assistantModel": "GPT-6 Astra",
+      "assistantRole": "prompt-author",
+      "origin": "benchmark",
+      "sourceName": "StudioBench · COM-AST-025",
+      "author": "Xinglong Xu 等 / OpenRaiser",
+      "sourceRevision": "76a4af2ade52a45a30e7eab4955011ed5ebca32c",
+      "sourceUrl": "https://huggingface.co/datasets/OpenRaiser/StudioBench/blob/76a4af2ade52a45a30e7eab4955011ed5ebca32c/runs/gpt-6-astra/COM-AST-025/work/.calls.jsonl#L14",
+      "videoUrl": "https://huggingface.co/datasets/OpenRaiser/StudioBench/resolve/76a4af2ade52a45a30e7eab4955011ed5ebca32c/runs/gpt-6-astra/COM-AST-025/final.mp4",
+      "mediaKind": "video",
+      "checkedAt": "2026-12-15",
+      "promptMode": "source-only",
+      "title": "降噪耳机：轻触耳罩，指示灯亮起",
+      "type": "reference-to-video",
+      "locator": "搜索 03_first_tap.mp4，读第 14 行 i=14 的 args.prompt；成片 00:16–00:24。角色和耳机的参考图生成词在第 3、4 行。",
+      "tags": [
+        "广告特写",
+        "双参考图",
+        "定时动作"
+      ],
+      "settings": {
+        "生成方式": "MiniMax H3 · h3-ref2va · 16:9",
+        "参考图": "Qwen Image · 人物与耳机分别生成",
+        "种子": "403",
+        "时长": "原镜头 8 秒，所在成片 173.04 秒",
+        "成片画面": "1280 × 720 · 24 fps",
+        "写词档位": "max（实验标注）",
+        "公开记录提交日期": "2026-11-27"
+      },
+      "technique": "分别指定人物和产品参考图。先拍受噪声干扰的表情，再安排手指轻触耳罩、灯环亮起和表情放松。",
+      "verification": "GPT-6 Astra 的镜头词与 H3 实际调用逐字一致。逐秒抽帧可见手指触及耳罩、灯环亮起，随后人物闭眼。第 3 镜接在两段 8 秒镜头后。成片另行混音；两张参考图的生成词已公开，该次运行目录未单列图片文件。",
+      "mediaSha256": "be6bb0a146e33ab955ba54e8de44eb20822cee9744e0fafba34ff2d211f7445b"
     }
   ],
   "notices": {

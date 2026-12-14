@@ -8,7 +8,7 @@
       "type": "report",
       "task": "project-4",
       "url": "../research/ai-video/index.html",
-      "updatedAt": "2026-12-14",
+      "updatedAt": "2026-12-15",
       "summary": "按模型、输入方式和来源筛选作品。查看对应视频、原提示词和镜头写法。",
       "access": "public",
       "metadataApproved": true
@@ -19,7 +19,7 @@
       "type": "dataset",
       "task": "project-4",
       "url": "../research/ai-video/catalog.json",
-      "updatedAt": "2026-12-14",
+      "updatedAt": "2026-12-15",
       "summary": "逐条列出模型、提示词位置、媒体链接、输入条件、核查日期及转载许可。",
       "access": "public",
       "metadataApproved": true
