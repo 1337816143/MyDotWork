@@ -6722,6 +6722,28 @@
       "summary": "对照第45、30及284轮，票费不变、实际全费与主体仍未知；保留原始历史。",
       "access": "public",
       "metadataApproved": true
+    },
+    {
+      "id": "gpt-source-followup-r286-20261215",
+      "title": "GPT源头第286轮：PayForGPT普票另收费，¥160仅为商品价",
+      "type": "report",
+      "task": "project-1",
+      "url": "../research/2026-12-15/payforgpt-invoice-correction.html",
+      "updatedAt": "2026-12-15",
+      "summary": "PayForGPT 当前公开页面显示普票和专票均另收费；单买含票总价未核实，未达到合格上游的证据标准。",
+      "access": "public",
+      "metadataApproved": true
+    },
+    {
+      "id": "gpt-source-followup-r286-20261215-evidence",
+      "title": "GPT源头第286轮：PayForGPT普票另收费，¥160仅为商品价 · 结构化证据",
+      "type": "dataset",
+      "task": "project-1",
+      "url": "../research/2026-12-15/payforgpt-invoice-correction-evidence.json",
+      "updatedAt": "2026-12-15",
+      "summary": "PayForGPT 当前公开页面显示普票和专票均另收费；单买含票总价未核实，未达到合格上游的证据标准。",
+      "access": "public",
+      "metadataApproved": true
     }
   ],
   "websites": [

@@ -3309,6 +3309,11 @@ const r281=JSON.parse(fs.readFileSync(path.join(root,'dist/research/2026-11-24/s
 assert.equal(r281.round,281);assert.equal(r281.plus.warranted_unpaid_preview,149);assert.equal(r281.sms.current_retain_days,null);assert.equal(r281.sms.current_default_checkout_total_display,5.45);assert.equal(r281.qualification.real_sms_successes,0);
 
 // R285: observed invoicing schedule and pre-purchase vs fulfillment credential scope.
+const r286rec=d.records.find(x=>x.id==='gpt-source-followup-r286-20261215');
+const r286ev=d.records.find(x=>x.id==='gpt-source-followup-r286-20261215-evidence');
+assert(r286rec&&r286ev);
+assert.equal(r286rec.url,'../research/2026-12-15/payforgpt-invoice-correction.html');
+assert.equal(r286ev.url,'../research/2026-12-15/payforgpt-invoice-correction-evidence.json');
 const r285rec=d.records.find(x=>x.id==='gpt-source-followup-r285-20261126'),r285ev=d.records.find(x=>x.id==='gpt-source-followup-r285-20261126-evidence');
 assert(r285rec&&r285ev);
 const r285=JSON.parse(fs.readFileSync(path.join(root,'dist/research/2026-11-26/supplier-followup-20261126-evidence.json'),'utf8'));

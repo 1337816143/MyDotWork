@@ -150,17 +150,40 @@ def validate_publications():
     assert 'Pro 5× 逐档实际扣额：未测' in chart_text
     assert not re.search(r'\b(createObjectURL|fetch|XMLHttpRequest)\s*\(', chart_text)
     assert not (ROOT / 'dist' / chart.replace('.html', '.json')).exists()
-    assert catalog['counts'] == {'artifacts': 611, 'websites': 6, 'tasks': 18}
+    assert catalog['counts'] == {'artifacts': 613, 'websites': 6, 'tasks': 18}
     manifest = json.loads((ROOT / 'dist/release-manifest.json').read_bytes())
     latest = manifest['latestResearchSupplement']
-    assert latest['version'] == '1.285'
-    assert latest['date'] == '2026-11-26'
-    assert latest['path'] == 'research/2026-11-26/supplier-followup-20261126.html'
-    assert latest['dataPath'] == 'research/2026-11-26/supplier-followup-20261126-evidence.json'
-    assert latest['previousPath'] == 'research/2026-11-25/supplier-followup-20261125-r03.html'
-    assert by_id['gpt-source-followup-r285-20261126']['url'] == '../' + latest['path']
-    assert by_id['gpt-source-followup-r285-20261126-evidence']['url'] == '../' + latest['dataPath']
-    r285 = json.loads((ROOT / 'dist' / latest['dataPath']).read_bytes())
+    home_html = (ROOT / 'dist/index.html').read_text(encoding='utf-8')
+    assert '工作台 v' + manifest['contentVersion'] in home_html
+    assert '工作台 v1.9.319' not in home_html
+    home_nav = home_html.split('<nav>', 1)[1].split('</nav>', 1)[0]
+    assert home_nav.index('href="#delta-2026-12-15-r286"') < home_nav.index('href="#delta-2026-11-26-r285"')
+    assert latest['version'] == '1.286'
+    assert latest['date'] == '2026-12-15'
+    assert latest['path'] == 'research/2026-12-15/payforgpt-invoice-correction.html'
+    assert latest['dataPath'] == 'research/2026-12-15/payforgpt-invoice-correction-evidence.json'
+    assert latest['previousPath'] == 'research/2026-11-26/supplier-followup-20261126.html'
+    assert by_id['gpt-source-followup-r286-20261215']['url'] == '../' + latest['path']
+    assert by_id['gpt-source-followup-r286-20261215-evidence']['url'] == '../' + latest['dataPath']
+    r286 = json.loads((ROOT / 'dist' / latest['dataPath']).read_bytes())
+    assert r286['round'] == 286 and r286['site_version'] == '1.9.320'
+    assert r286['historical_claim']['ordinary_invoice_no_extra_fee_claim_for_1_to_4_units'] is True
+    corrected = r286['current_claim']
+    assert corrected['catalog_price_cny'] == 160
+    assert corrected['ordinary_invoice_extra_fee_required'] is True
+    assert corrected['special_invoice_extra_fee_required'] is True
+    for key in ('ordinary_invoice_fee_cny', 'special_invoice_fee_cny', 'all_additional_mandatory_payment_fees_cny', 'actual_total_including_valid_china_vat_cny'):
+        assert corrected[key] is None
+    for key in ('actual_invoice_verified', 'actual_payment_verified', 'formal_resale_authorization_verified', 'qualifies_under_170_verified', 'sample_can_be_used_for_reimbursement'):
+        assert corrected[key] is False
+    assert r286['qualification']['verified_true_plus_wholesale_upstreams'] == 0
+    assert r286['historical_claim']['same_article_url'] == r286['sources'][0]['url']
+    assert r286['sources'][0]['page_self_labeled_date'] == '2026-12-13'
+    assert r286['sources'][1]['page_self_labeled_date'] == '2026-12-12'
+    assert r286['sources'][2]['page_self_labeled_date'] is None
+    assert by_id['gpt-source-followup-r285-20261126']['url'] == '../' + latest['previousPath']
+    assert by_id['gpt-source-followup-r285-20261126-evidence']['url'] == '../research/2026-11-26/supplier-followup-20261126-evidence.json'
+    r285 = json.loads((ROOT / 'dist/research/2026-11-26/supplier-followup-20261126-evidence.json').read_bytes())
     assert r285['round'] == 285 and r285['site_version'] == '1.9.293'
     assert r285['invoice_delta']['current_invoice_issue_schedule_claim'] == '每周二固定出票'
     assert r285['invoice_delta']['actual_all_mandatory_payment_and_valid_china_vat_cny'] is None

@@ -1,0 +1,80 @@
+{
+  "schema": "mydotwork.gpt-source-delta.v1",
+  "round": 286,
+  "site_version": "1.9.320",
+  "observed_on": "2026-12-15",
+  "previous_report": "research/2026-11-26/supplier-followup-20261126.html",
+  "criteria": {
+    "own_original_account": true,
+    "one_unit": true,
+    "one_month": true,
+    "no_agent_upfront_fee": true,
+    "max_cny_including_all_payment_and_valid_china_vat": 170
+  },
+  "historical_claim": {
+    "source_report": "research/2026-11-25/supplier-followup-20261125-r03.html",
+    "archived_evidence": "https://github.com/1337816143/MyDotWork/blob/c665990f1a12ec9e66a415847a4497cca0594360/publications/research/2026-11-25/supplier-followup-20261125-r03-evidence.json",
+    "observed_on": "2026-11-25",
+    "merchant_article_self_updated_on": "2026-11-21",
+    "same_article_url": "https://payforgpt.com/ai-subscriptions/chatgpt-invoice-tax-point-zero-markup-comparison",
+    "ordinary_invoice_no_extra_fee_claim_for_1_to_4_units": true,
+    "post_order_application_claim": true,
+    "example_cny": 160,
+    "verified_transaction": false
+  },
+  "current_claim": {
+    "merchant": "PayForGPT",
+    "catalog_price_cny": 160,
+    "ordinary_invoice_extra_fee_required": true,
+    "special_invoice_extra_fee_required": true,
+    "ordinary_invoice_fee_cny": null,
+    "special_invoice_fee_cny": null,
+    "all_additional_mandatory_payment_fees_cny": null,
+    "actual_total_including_valid_china_vat_cny": null,
+    "actual_invoice_verified": false,
+    "actual_payment_verified": false,
+    "merchant_disclaims_openai_authorization": true,
+    "formal_resale_authorization_verified": false,
+    "actual_invoice_issuer": null,
+    "actual_payment_recipient": null,
+    "qualifies_under_170_verified": false,
+    "sample_can_be_used_for_reimbursement": false
+  },
+  "qualification": {
+    "verified_true_plus_wholesale_upstreams": 0
+  },
+  "sources": [
+    {
+      "url": "https://payforgpt.com/ai-subscriptions/chatgpt-invoice-tax-point-zero-markup-comparison",
+      "page_self_labeled_date": "2026-12-13",
+      "observed_on": "2026-12-15",
+      "finding": "正文称普票不论席数均另收费。费用示例是假设数字。"
+    },
+    {
+      "url": "https://payforgpt.com/price",
+      "page_self_labeled_date": "2026-12-12",
+      "observed_on": "2026-12-15",
+      "finding": "购买说明显示 Plus 月卡 ¥160 是商品价，普票与专票均另收费。"
+    },
+    {
+      "url": "https://payforgpt.com/invoices",
+      "page_self_labeled_date": null,
+      "observed_on": "2026-12-15",
+      "finding": "公司抬头须签约并对公转账，高校抬头须用预先确认的公务卡渠道；个人转入对公账户只能开个人抬头。个人线上付款或个人微信转账后不能补开单位或学校抬头。样票不能报销。"
+    },
+    {
+      "url": "https://payforgpt.com/about",
+      "page_self_labeled_date": "2026-12-07",
+      "observed_on": "2026-12-15",
+      "finding": "商家称与 OpenAI 无代理或授权关系。"
+    },
+    {
+      "url": "https://github.com/1337816143/MyDotWork/blob/c665990f1a12ec9e66a415847a4497cca0594360/publications/research/2026-11-25/supplier-followup-20261125-r03-evidence.json",
+      "archived_round": 284
+    },
+    {
+      "url": "https://github.com/1337816143/MyDotWork/blob/1a8446d2457700d99b8c8d5d0f43c41005a00fa2/publications/research/2026-11-26/supplier-followup-20261126-evidence.json",
+      "archived_round": 285
+    }
+  ]
+}

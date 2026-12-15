@@ -630,6 +630,8 @@ PUBLICATIONS = (
     ('research/2026-11-25/supplier-followup-20261125-r03-evidence.json', '791526094c58c1cd0055cef5fa0bd36d6c498476dd7d418aba527eb29d4b0a90'),
     ('research/2026-11-26/supplier-followup-20261126.html', 'db2ddee3cf7ccbf9f30f7981d9d69e1f67ee3f946b63eb16e3fe6963abe04a0f'),
     ('research/2026-11-26/supplier-followup-20261126-evidence.json', 'a0546f7f6e116155fb0c7e79fbe580a2df2d757ca88ade50aed5da0e6eb67817'),
+    ('research/2026-12-15/payforgpt-invoice-correction.html', '8af43e273f1adb69c469a1a58ddaec9120170e6e575511bd349ad8415d89aff0'),
+    ('research/2026-12-15/payforgpt-invoice-correction-evidence.json', '91d1c0b887e9d029e8666a1617cfd7c993a269988eff198edaaa92599a299dd2'),
 )
 PUBLICATION_ARTIFACTS = [name for name, _ in PUBLICATIONS]
 
