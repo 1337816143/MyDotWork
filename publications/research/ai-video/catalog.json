@@ -3652,6 +3652,72 @@
       "technique": "用四段画面表现问题、合并密钥、连接产品与收尾；指定单文件画布按时间计算画面，便于逐帧导出和复核。",
       "promptMode": "source-only",
       "verification": "制作者明确公开了发出的原始任务、模型返回的 HTML 与渲染脚本。核对同一制作页的 MP4：2.30 秒散落标签，3.50 秒合成一把发光钥匙，7.20 秒连接模型卡片，11.30 秒显示结束标题。120 BPM 用来排画面，没有实际配乐。日期为原词和代码首次 GitHub 提交。"
+    },
+    {
+      "id": "tw-park-bicycle",
+      "title": "迎面骑过树荫的自行车手",
+      "model": "Kling 3.0 Standard",
+      "type": "image-to-video",
+      "origin": "community",
+      "sourceName": "Twistavo",
+      "author": "Twistavo",
+      "sourceUrl": "https://twistavo.com/prompts/kling-3-image-to-video#pr-example-park-bicycle",
+      "videoUrl": "https://twistavo.com/prompts/kling-3-image-to-video/park-bicycle.mp4",
+      "datasetUrl": "https://twistavo.com/prompts/dataset",
+      "mediaKind": "video",
+      "mediaSha256": "82475719e1b8a7b99cff70e608243d85898de4af62eacbf72208ec8ca637aca2",
+      "locator": "Kling 3.0 图生视频示例 2，park-bicycle：首帧词与动作词分列",
+      "checkedAt": "2026-12-15",
+      "tags": [
+        "公园骑行",
+        "后退跟拍",
+        "树影"
+      ],
+      "settings": {
+        "成片": "5.04 秒，960 × 540，24 帧/秒，无声",
+        "首帧": "Soul 2，16:9，1080p，关闭提示增强",
+        "视频模型 ID": "kling-3-std",
+        "视频设置": "16:9，5 秒，CFG 0.5，关闭声音与多镜头"
+      },
+      "technique": "用 Soul 2 生成首帧，再把首帧和动作提示词交给 Kling。镜头平稳后退，骑手迎面靠近。首帧词指定的是橄榄色外套，成片保留了生成图中的深棕色皮衣和眼镜。",
+      "promptMode": "licensed",
+      "license": "CC BY 4.0 · 提示词与元数据，视频与图片仅外链",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "noticeId": "twistavo-cc-by",
+      "prompt": "Start image (Soul 2, 16:9, 1080p):\nCinematic photo of an adult woman in her thirties in a plain olive jacket riding a bicycle along a sunny park path lined with trees, medium shot, face clearly visible, relaxed smile, warm morning light, 35mm, absolutely no text, no logos, no prints\n\nVideo (Kling 3.0 Standard, image to video):\nThe woman rides her bicycle toward the camera along the sunny park path, smiling, natural pedalling, the camera tracks backward smoothly, trees and lawn around, warm morning light, no text",
+      "verification": "作者页面第 2 例列出首帧和动作两段提示词、Kling 3.0 Standard 设置及成片。两段原词和视频链接与作者数据集的 park-bicycle 一致。",
+      "realismNote": "骑手迎着镜头蹬车，双手握着车把，膝盖交替抬起。树影依次掠过她的脸和皮衣。",
+      "realismCheckedAt": "2026-12-15"
+    },
+    {
+      "id": "vrt-veo31-fast-blue-peel",
+      "title": "蓝色表层卷起，露出浅色木纹",
+      "model": "Veo 3.1 Fast",
+      "type": "image-to-video",
+      "origin": "benchmark",
+      "sourceName": "Video Reality Test · Veo3.1-fast",
+      "author": "Jiaqi Wang 等",
+      "sourceUrl": "https://huggingface.co/datasets/kolerk/Video_Reality_Test/blob/920a97e52ebe0a02c20f19185fb6157ce41dd5d1/Veo3.1-fast/flow.json#L51",
+      "sourceRevision": "920a97e52ebe0a02c20f19185fb6157ce41dd5d1",
+      "videoUrl": "https://zhanyi1.github.io/VideoRealityTest/static/videos/RealVSFake3/veo3.1-fast.mp4",
+      "inputUrl": "https://huggingface.co/datasets/kolerk/Video_Reality_Test/resolve/920a97e52ebe0a02c20f19185fb6157ce41dd5d1/Real_ASMR/pictures/49.jpg",
+      "datasetUrl": "https://zhanyi1.github.io/VideoRealityTest/",
+      "mediaKind": "video",
+      "mediaSha256": "95598d5624de998c408bf6874cbf1a7329fa7d4fdda1fe1fb1e47b13977e949a",
+      "locator": "flow.json 第 51 行，键 49；作者项目页 Real or Fake 第 3 组",
+      "checkedAt": "2026-12-15",
+      "tags": [
+        "近景",
+        "材质",
+        "原片对照"
+      ],
+      "settings": {
+        "成片": "8 秒，720 × 1280，24 帧/秒，有声",
+        "输入": "提示词与参考图"
+      },
+      "technique": "固定近景拍蓝色表层剥离，用浅色木纹衬出卷边的移动。约 6 秒处，已经露出木纹的地方又卷起一层蓝皮。",
+      "promptMode": "source-only",
+      "verification": "作者项目页第 3 组的 Veo 片段与数据集 Veo3.1-fast/49.mp4 的文件指纹一致，生成词与实拍参考记录中的场景描述逐字相同。"
     }
   ],
   "notices": {
