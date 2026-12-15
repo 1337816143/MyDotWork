@@ -3718,6 +3718,96 @@
       "technique": "固定近景拍蓝色表层剥离，用浅色木纹衬出卷边的移动。约 6 秒处，已经露出木纹的地方又卷起一层蓝皮。",
       "promptMode": "source-only",
       "verification": "作者项目页第 3 组的 Veo 片段与数据集 Veo3.1-fast/49.mp4 的文件指纹一致，生成词与实拍参考记录中的场景描述逐字相同。"
+    },
+    {
+      "id": "astra-sutro-baths",
+      "title": "旧金山苏特罗浴场：从海岸走进玻璃泳厅",
+      "type": "code-render",
+      "origin": "community",
+      "sourceName": "X",
+      "author": "Sharif Shameem",
+      "sourceUrl": "https://x.com/sharifshameem/status/2131472455046930477",
+      "videoUrl": "https://video.twimg.com/amplify_video/2131468268355637248/vid/avc1/3840x2160/vb9_BpydymmBVX1I.mp4",
+      "mediaKind": "video",
+      "locator": "Sharif Shameem 在浴场原帖下确认分两轮提交任务。两轮文字转录见本页大兼制作专题。",
+      "checkedAt": "2026-12-15",
+      "publishedAt": "2026-12-11",
+      "tags": [
+        "大兼制作",
+        "DJ FILM",
+        "历史建筑",
+        "水面反光"
+      ],
+      "settings": {
+        "原帖视频": "60 秒，3840 × 2160，24 帧/秒"
+      },
+      "technique": "先查建筑图纸和旧照片，复原浴场；再逐段检查哪些镜头显得像游戏画面，改完重新渲染。片中先从海面看玻璃屋顶，再靠近泳池看窗格在水中的倒影。",
+      "promptMode": "source-only",
+      "verification": "作者在原帖展示 Blender 成片，回帖说明两轮任务。指令还引用了以往项目的反馈，作者没有公开完整的照片清单和旧对话。",
+      "assistant": "GPT-6.3 Astra",
+      "assistantModel": "GPT-6.3 Astra",
+      "renderer": "Blender",
+      "mediaSha256": "388dd86873eff299c81371a784a97142a015de91e647aff58a900bda805950af"
+    },
+    {
+      "id": "astra-crystal-palace",
+      "title": "伦敦水晶宫：从喷泉倒影到音乐厅",
+      "type": "code-render",
+      "origin": "community",
+      "sourceName": "X",
+      "author": "Thomas Ricouard",
+      "sourceUrl": "https://x.com/Dimillian/status/2131471492412027075",
+      "videoUrl": "https://video.twimg.com/amplify_video/2131286426536792064/vid/avc1/3840x1608/dYgVMHcPYODKeDGC.mp4",
+      "mediaKind": "video",
+      "locator": "Thomas Ricouard 在水晶宫原帖下公布的首轮指令。人物动作后来另行调整。",
+      "checkedAt": "2026-12-15",
+      "publishedAt": "2026-12-11",
+      "tags": [
+        "大兼制作",
+        "DJ FILM",
+        "玻璃建筑",
+        "人物动画"
+      ],
+      "settings": {
+        "原帖视频": "60 秒，3840 × 1608，24 帧/秒"
+      },
+      "technique": "镜头从池中的拱顶倒影切回喷泉前的宫殿全景，再跟着游客走进大厅。作者让助手查找历史图像和文献，并参考真人视频重做指挥的动作。",
+      "promptMode": "source-only",
+      "verification": "原帖是水晶宫的 Blender 影片，作者回帖给出首轮要求。首轮要求 4K、24 帧/秒、60 秒，原帖文件的实际画幅为 3840 × 1608。",
+      "assistant": "GPT-6.3 Astra",
+      "assistantModel": "GPT-6.3 Astra",
+      "renderer": "Blender / Cycles",
+      "mediaSha256": "c4b965a6c9249a6342096fd6dea9c18c4a355aa38dd4b5b61fd097d8000babb6"
+    },
+    {
+      "id": "astra-breakwater-trailer",
+      "title": "BREAKWATER：风暴中的游戏预告片",
+      "type": "code-render",
+      "origin": "community",
+      "sourceName": "X",
+      "author": "Rez",
+      "sourceUrl": "https://x.com/RezAIT00/status/2131490871396663501",
+      "videoUrl": "https://video.twimg.com/amplify_video/2131490352137646080/vid/avc1/1920x1080/U5Y5mBKZrEgelhHZ.mp4",
+      "mediaKind": "video",
+      "locator": "Rez 在视频首发帖正文中给出的简短任务指令。",
+      "checkedAt": "2026-12-15",
+      "publishedAt": "2026-12-11",
+      "tags": [
+        "大兼制作",
+        "DJ FILM",
+        "游戏预告",
+        "引擎回放"
+      ],
+      "settings": {
+        "原帖视频": "26 秒，1920 × 1080，30 帧/秒"
+      },
+      "technique": "同一个任务里先提出第一人称游戏的画面风格，再要求交付 MP4 预告片。镜头从风暴中的通信站全景切到第一人称视角，片尾停在游戏标题。",
+      "promptMode": "source-only",
+      "verification": "原帖同时展示任务和 26 秒成片。GitHub 发布版与原帖预告的画面顺序一致。工程说明为 24 秒引擎回放加 2 秒标题，署名表只对应发布版素材。",
+      "assistant": "GPT-6.3 Astra",
+      "assistantModel": "GPT-6.3 Astra",
+      "renderer": "Godot（发布版工程）",
+      "mediaSha256": "1d8b32dd3c210ac620eb6eb504c1f4321733c8fcda6ecb0e94164925c9580037"
     }
   ],
   "notices": {

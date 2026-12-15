@@ -132,7 +132,63 @@ def validate_video_library():
     for script in scripts:
         subprocess.run(['node', '--check', '-'], input=script, check=True, text=True)
     allowed = {u for r in rows for k,u in r.items() if k.endswith('Url')}
-    assert {u for u in audit.links if u.startswith('https:')} == allowed
+    # Editorial sources have a separate, closed link list. They are not prompt pairs.
+    note = re.findall(r'<section id="djfilm-case-sources".*?</section>', actual, re.S)
+    assert len(note) == 1 and note[0].count('<li>') == 9
+    sources = LibraryAudit()
+    sources.feed(note[0])
+    assert not sources.articles and not sources.copies and not sources.prompts
+    assert {u for u in sources.links if u.startswith('https:')} == {
+        'https://commons.wikimedia.org/wiki/File:Chinese_Culture_and_Movie_Center_Taipei1.jpg',
+        'https://commons.wikimedia.org/wiki/File:Chinese_Culture_and_Movie_Center_Taipei2.jpg',
+        'https://commons.wikimedia.org/wiki/File:Chinese_Culture_and_Movie_Center_Taipei3.jpg',
+        'https://createmotion.io/motions/x-2131470229683548483/',
+        'https://developers.openai.com/api/docs/guides/tools-video-understanding#analyze-an-uploaded-video',
+        'https://fa.tfai.org.tw/fa/article/38435',
+        'https://github.com/RezAIT00/breakwater/blob/main/post/README.md',
+        'https://github.com/RezAIT00/breakwater/releases/download/v1.0.0/BREAKWATER-Trailer.mp4',
+        'https://github.com/RezAIT00/breakwater/tree/main/credits',
+        'https://historicengland.org.uk/images-books/photos/collection/dlm01',
+        'https://metro-paris-simulator.openai.chatgpt.site/',
+        'https://openai.com/index/introducing-gpt-6-3-astra/#reconstructing-a-tennis-rally',
+        'https://tcmb.culture.tw/zh-tw/detail?id=189162&indexCode=Culture_Place',
+        'https://video.twimg.com/amplify_video/2131508721465663488/vid/avc1/1920x1080/yqDuO436H0L32vGv.mp4',
+        'https://videos.ctfassets.net/kftzwdyauwt9/312LUZ1caZyRTyJTJAsF7e/8901d99ea8142d18e8d62a562f0f1c2e/audio-video-perception-tennis-rally.mp4',
+        'https://www.djfilm.tv/vlog/gpt-astra-rebuilds-cmpc-film-city',
+        'https://www.dpm.org.cn/collection/paint/228226.html',
+        'https://www.facebook.com/reel/1017199604270757/',
+        'https://www.huxiu.com/article/4912937.html',
+        'https://www.nps.gov/goga/learn/historyculture/vestiges-sutro-baths.htm',
+        'https://www.youtube.com/watch?v=TdEo1-TLIBc',
+        'https://www.youtube.com/watch?v=UOhQ26BeR_s',
+        'https://www.youtube.com/watch?v=UOhQ26BeR_s&t=117s',
+        'https://www.youtube.com/watch?v=UOhQ26BeR_s&t=124s',
+        'https://www.youtube.com/watch?v=UOhQ26BeR_s&t=15s',
+        'https://www.youtube.com/watch?v=UOhQ26BeR_s&t=17s',
+        'https://www.youtube.com/watch?v=UOhQ26BeR_s&t=180s',
+        'https://www.youtube.com/watch?v=UOhQ26BeR_s&t=236s',
+        'https://www.youtube.com/watch?v=UOhQ26BeR_s&t=23s',
+        'https://www.youtube.com/watch?v=UOhQ26BeR_s&t=28s',
+        'https://www.youtube.com/watch?v=UOhQ26BeR_s&t=34s',
+        'https://www.youtube.com/watch?v=UOhQ26BeR_s&t=411s',
+        'https://www.youtube.com/watch?v=UOhQ26BeR_s&t=44s',
+        'https://www.youtube.com/watch?v=UOhQ26BeR_s&t=544s',
+        'https://www.youtube.com/watch?v=UOhQ26BeR_s&t=566s',
+        'https://www.youtube.com/watch?v=UOhQ26BeR_s&t=5s',
+        'https://x.com/Dimillian/status/2131468152685121921',
+        'https://x.com/Dimillian/status/2131480908460957867',
+        'https://x.com/Dimillian/status/2131480914714931497',
+        'https://x.com/Khazix0918/status/2131535183144996911',
+        'https://x.com/pter/status/2131511624758669562',
+        'https://x.com/sharifshameem/status/2131470229683548483',
+    }
+    assert {u for u in sources.links if u.startswith('#clip-')} == {
+        '#clip-astra-sutro-baths', '#clip-astra-crystal-palace', '#clip-astra-breakwater-trailer',
+    }
+    core = LibraryAudit()
+    core.feed(actual.replace(note[0], ''))
+    assert {u for u in core.links if u.startswith('https:')} == allowed
+    assert '#djfilm-case-sources' in core.links and '#video-top' in sources.links
     assert {u for u in audit.links if not u.startswith(('https:', '#'))} == {'../../dashboard/index.html', 'catalog.json'}
     assert all(url[1:] in audit.ids for url in audit.links if url.startswith('#'))
     workbench = json.loads((dist/'dashboard/catalog.json').read_bytes())

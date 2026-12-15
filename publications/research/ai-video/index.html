@@ -190,11 +190,30 @@ summary::-webkit-details-marker{display:none}
   .scene-top{gap:7px}
   article{padding:14px}
 }
+.case-link{display:inline-block;color:var(--gold);margin-left:.5em}
+.case-note{border-top:1px solid var(--line);padding:26px 0;scroll-margin-top:8px}
+.case-note h2{font-size:clamp(21px,2.4vw,28px);line-height:1.45}
+.case-note p{font-size:15px;line-height:1.75;max-width:58em;margin:6px 0;color:var(--muted)}
+.case-note ol{padding:0;list-style:none;margin:13px 0 0}
+.case-note li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;padding:16px 0;border-top:1px solid var(--line)}
+.case-note h3{font-size:17px;font-weight:650;display:flex;align-items:center;gap:5px 12px;flex-wrap:wrap}
+.case-note h3 span{padding:1px 7px;border-radius:4px;font-size:13px;font-weight:500;color:var(--muted);background:var(--soft)}
+.case-note a{color:var(--gold);font-size:14px;display:inline-block;padding:4px 0;text-decoration-thickness:1px}
+.case-note a:hover{text-decoration-thickness:2px}
+.case-note li>div:first-child a{font:600 15px/1.45 var(--mono)}
+.case-note .refs{display:flex;gap:0 18px;flex-wrap:wrap}
+.case-note aside{padding:16px 20px;background:var(--paper);border-radius:9px;margin:0 0 15px 68px}
+@media(max-width:820px){
+  .case-link{display:block;margin:6px 0 0;width:fit-content}
+  .case-note li{grid-template-columns:50px minmax(0,1fr);gap:6px}
+  .case-note aside{margin-left:0;padding:15px}
+  .case-note a{padding:7px 0}
+}
 </style>
 </head>
 <body>
 <div class="shell">
-<header class="bar">
+<header id="video-top" class="bar">
   <a class="brand" href="../../dashboard/index.html" aria-label="返回 MyDotWork 工作台">
     <svg viewBox="0 0 30 26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
       <rect x="1" y="2" width="28" height="22" rx="4"/><path d="M2 8h26M7 2l4 6M15 2l4 6M23 2l4 6M13 13l5 3-5 3z"/>
@@ -205,8 +224,8 @@ summary::-webkit-details-marker{display:none}
 <main>
   <div class="mast">
     <div><h1>AI 视频提示词库</h1>
-      <p><b>113</b> 条作品 · <b>30</b> 个视频模型标签 · 2026-12-15 更新</p>
-      <p>区分编程助手代码渲染、助手撰写生成词，以及助手调度视频模型。</p>
+      <p><b>116</b> 条作品 · <b>30</b> 个视频模型标签 · 2026-12-15 更新</p>
+      <p>区分编程助手代码渲染、助手撰写生成词，以及助手调度视频模型。<a class="case-link" href="#djfilm-case-sources">大兼制作 · 案例出处 ↓</a></p>
       <div class="spotlight" hidden>
         <button id="realism" type="button" aria-pressed="false" aria-describedby="realism-hint">极像实拍<span>8</span></button>
         <span id="realism-hint">仅依据画面观感，未经人眼盲测，不代表平台识别结果。发布时请按要求标注 AI 生成。</span>
@@ -239,7 +258,7 @@ summary::-webkit-details-marker{display:none}
   </div>
   <div class="desk" id="desk">
     <section class="list" aria-label="作品目录">
-      <div class="library-head"><h2>作品目录</h2><span id="count" role="status">113 条</span></div>
+      <div class="library-head"><h2>作品目录</h2><span id="count" role="status">116 条</span></div>
       <nav class="entries" aria-label="选择作品"><a href="#clip-omni-yellow-umbrella" class="item"><span class="number">01</span><span class="entry"><b>雪地里的黄伞：先停，再撑开</b>
     <span class="meta">Gemini Omni Flash Preview · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
 <a href="#clip-rapidata-0006-sora-0" class="item"><span class="number">02</span><span class="entry"><b>霓虹舞台上的火焰绸带</b>
@@ -465,7 +484,13 @@ summary::-webkit-details-marker{display:none}
 <a href="#clip-tw-park-bicycle" class="item"><span class="number">112</span><span class="entry"><b>迎面骑过树荫的自行车手</b>
     <span class="meta"><span class="realism-badge">极像实拍</span>Kling 3.0 Standard · 图生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
 <a href="#clip-vrt-veo31-fast-blue-peel" class="item"><span class="number">113</span><span class="entry"><b>蓝色表层卷起，露出浅色木纹</b>
-    <span class="meta">Veo 3.1 Fast · 图生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a></nav>
+    <span class="meta">Veo 3.1 Fast · 图生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-astra-sutro-baths" class="item"><span class="number">114</span><span class="entry"><b>旧金山苏特罗浴场：从海岸走进玻璃泳厅</b>
+    <span class="meta">GPT-6.3 Astra · 代码渲染 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-astra-crystal-palace" class="item"><span class="number">115</span><span class="entry"><b>伦敦水晶宫：从喷泉倒影到音乐厅</b>
+    <span class="meta">GPT-6.3 Astra · 代码渲染 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a href="#clip-astra-breakwater-trailer" class="item"><span class="number">116</span><span class="entry"><b>BREAKWATER：风暴中的游戏预告片</b>
+    <span class="meta">GPT-6.3 Astra · 代码渲染 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a></nav>
     </section>
     <div class="stage" id="stage">
       <article id="clip-omni-yellow-umbrella" data-origin="official" data-type="text-to-video" data-model="Gemini Omni Flash Preview" data-assistant="" data-workflow="video-model" data-family=""
@@ -2559,10 +2584,97 @@ The woman rides her bicycle toward the camera along the sunny park path, smiling
     <div><dt>对应依据</dt><dd>作者项目页第 3 组的 Veo 片段与数据集 Veo3.1-fast/49.mp4 的文件指纹一致，生成词与实拍参考记录中的场景描述逐字相同。</dd></div><div><dt>原始数据</dt><dd><a class="" href="https://zhanyi1.github.io/VideoRealityTest/" target="_blank" rel="noopener noreferrer">打开数据来源<span aria-hidden="true"> ↗</span></a></dd></div><div><dt>来源版本</dt><dd>920a97e52ebe0a02c20f19185fb6157ce41dd5d1</dd></div></dl>
   </details>
 </article>
+<article id="clip-astra-sutro-baths" data-origin="community" data-type="code-render" data-model="" data-assistant="GPT-6.3 Astra" data-workflow="code-render" data-family="gpt"
+    data-mode="source-only" data-medium="video" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 114</span><span>社区作品</span><span>代码渲染</span>
+    <a class="permalink" href="#clip-astra-sutro-baths" aria-label="定位到本条">#</a></header>
+  <h2>旧金山苏特罗浴场：从海岸走进玻璃泳厅</h2>
+  <div class="descriptor"><strong>GPT-6.3 Astra</strong><div class="chips"><span>大兼制作</span><span>DJ FILM</span><span>历史建筑</span><span>水面反光</span></div></div>
+  <dl class="settings production-roles" aria-label="制作分工"><div><dt>编程助手</dt><dd>GPT-6.3 Astra</dd></div><div><dt>渲染工具或技术栈</dt><dd>Blender</dd></div><div><dt>制作方式</dt><dd>代码渲染，非原生文生视频</dd></div></dl>
+  <div class="actions"><a class="play" href="https://video.twimg.com/amplify_video/2131468268355637248/vid/avc1/3840x2160/vb9_BpydymmBVX1I.mp4" target="_blank" rel="noopener noreferrer">看视频 MP4<span aria-hidden="true"> ↗</span></a><a class="source" href="https://x.com/sharifshameem/status/2131472455046930477" target="_blank" rel="noopener noreferrer">查看给编程助手的提示词<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词见来源</h3></div>
+    <p class="locator"><b>原文位置：</b>Sharif Shameem 在浴场原帖下确认分两轮提交任务。两轮文字转录见本页大兼制作专题。</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>先查建筑图纸和旧照片，复原浴场；再逐段检查哪些镜头显得像游戏画面，改完重新渲染。片中先从海面看玻璃屋顶，再靠近泳池看窗格在水中的倒影。</p></section>
+  <dl class="settings"><div><dt>原帖视频</dt><dd>60 秒，3840 × 2160，24 帧/秒</dd></div></dl>
+  <details><summary>来源与核查<span>2026-12-15</span></summary>
+    <dl><div><dt>发布来源</dt><dd>X · Sharif Shameem · 2026-12-11</dd></div>
+    <div><dt>对应依据</dt><dd>作者在原帖展示 Blender 成片，回帖说明两轮任务。指令还引用了以往项目的反馈，作者没有公开完整的照片清单和旧对话。</dd></div></dl>
+  </details>
+</article>
+<article id="clip-astra-crystal-palace" data-origin="community" data-type="code-render" data-model="" data-assistant="GPT-6.3 Astra" data-workflow="code-render" data-family="gpt"
+    data-mode="source-only" data-medium="video" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 115</span><span>社区作品</span><span>代码渲染</span>
+    <a class="permalink" href="#clip-astra-crystal-palace" aria-label="定位到本条">#</a></header>
+  <h2>伦敦水晶宫：从喷泉倒影到音乐厅</h2>
+  <div class="descriptor"><strong>GPT-6.3 Astra</strong><div class="chips"><span>大兼制作</span><span>DJ FILM</span><span>玻璃建筑</span><span>人物动画</span></div></div>
+  <dl class="settings production-roles" aria-label="制作分工"><div><dt>编程助手</dt><dd>GPT-6.3 Astra</dd></div><div><dt>渲染工具或技术栈</dt><dd>Blender / Cycles</dd></div><div><dt>制作方式</dt><dd>代码渲染，非原生文生视频</dd></div></dl>
+  <div class="actions"><a class="play" href="https://video.twimg.com/amplify_video/2131286426536792064/vid/avc1/3840x1608/dYgVMHcPYODKeDGC.mp4" target="_blank" rel="noopener noreferrer">看视频 MP4<span aria-hidden="true"> ↗</span></a><a class="source" href="https://x.com/Dimillian/status/2131471492412027075" target="_blank" rel="noopener noreferrer">查看给编程助手的提示词<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词见来源</h3></div>
+    <p class="locator"><b>原文位置：</b>Thomas Ricouard 在水晶宫原帖下公布的首轮指令。人物动作后来另行调整。</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>镜头从池中的拱顶倒影切回喷泉前的宫殿全景，再跟着游客走进大厅。作者让助手查找历史图像和文献，并参考真人视频重做指挥的动作。</p></section>
+  <dl class="settings"><div><dt>原帖视频</dt><dd>60 秒，3840 × 1608，24 帧/秒</dd></div></dl>
+  <details><summary>来源与核查<span>2026-12-15</span></summary>
+    <dl><div><dt>发布来源</dt><dd>X · Thomas Ricouard · 2026-12-11</dd></div>
+    <div><dt>对应依据</dt><dd>原帖是水晶宫的 Blender 影片，作者回帖给出首轮要求。首轮要求 4K、24 帧/秒、60 秒，原帖文件的实际画幅为 3840 × 1608。</dd></div></dl>
+  </details>
+</article>
+<article id="clip-astra-breakwater-trailer" data-origin="community" data-type="code-render" data-model="" data-assistant="GPT-6.3 Astra" data-workflow="code-render" data-family="gpt"
+    data-mode="source-only" data-medium="video" tabindex="-1">
+  <header class="scene-top"><span class="scene-id">SHOT 116</span><span>社区作品</span><span>代码渲染</span>
+    <a class="permalink" href="#clip-astra-breakwater-trailer" aria-label="定位到本条">#</a></header>
+  <h2>BREAKWATER：风暴中的游戏预告片</h2>
+  <div class="descriptor"><strong>GPT-6.3 Astra</strong><div class="chips"><span>大兼制作</span><span>DJ FILM</span><span>游戏预告</span><span>引擎回放</span></div></div>
+  <dl class="settings production-roles" aria-label="制作分工"><div><dt>编程助手</dt><dd>GPT-6.3 Astra</dd></div><div><dt>渲染工具或技术栈</dt><dd>Godot（发布版工程）</dd></div><div><dt>制作方式</dt><dd>代码渲染，非原生文生视频</dd></div></dl>
+  <div class="actions"><a class="play" href="https://video.twimg.com/amplify_video/2131490352137646080/vid/avc1/1920x1080/U5Y5mBKZrEgelhHZ.mp4" target="_blank" rel="noopener noreferrer">看视频 MP4<span aria-hidden="true"> ↗</span></a><a class="source" href="https://x.com/RezAIT00/status/2131490871396663501" target="_blank" rel="noopener noreferrer">查看给编程助手的提示词<span aria-hidden="true"> ↗</span></a></div>
+  <section class="prompt">
+    <div class="prompt-top"><h3>原词见来源</h3></div>
+    <p class="locator"><b>原文位置：</b>Rez 在视频首发帖正文中给出的简短任务指令。</p>
+  </section>
+  <section class="technique"><h3>写法拆解</h3><p>同一个任务里先提出第一人称游戏的画面风格，再要求交付 MP4 预告片。镜头从风暴中的通信站全景切到第一人称视角，片尾停在游戏标题。</p></section>
+  <dl class="settings"><div><dt>原帖视频</dt><dd>26 秒，1920 × 1080，30 帧/秒</dd></div></dl>
+  <details><summary>来源与核查<span>2026-12-15</span></summary>
+    <dl><div><dt>发布来源</dt><dd>X · Rez · 2026-12-11</dd></div>
+    <div><dt>对应依据</dt><dd>原帖同时展示任务和 26 秒成片。GitHub 发布版与原帖预告的画面顺序一致。工程说明为 24 秒引擎回放加 2 秒标题，署名表只对应发布版素材。</dd></div></dl>
+  </details>
+</article>
       <nav class="step" aria-label="切换作品" hidden><button class="back" id="back" type="button">返回目录</button><button id="prev" type="button">← 上一条</button><button id="next" type="button">下一条 →</button></nav>
     </div>
   </div>
   <section class="empty" hidden><p>没有符合条件的作品。</p><button id="show-all" type="button">查看全部</button></section>
+<section id="djfilm-case-sources" class="case-note" aria-labelledby="case-title">
+  <h2 id="case-title">大兼制作：Astra 影片里的案例从哪里来？</h2>
+  <p>点时间回看原片。浴场、水晶宫和游戏预告收录在提示词库中，其余案例仅列出处。历史资料供对照，未确认作者逐一使用了这些文件。</p>
+  <div class="refs"><a href="https://www.youtube.com/watch?v=UOhQ26BeR_s" target="_blank" rel="noopener noreferrer">看完整解说 · 11:13</a><a href="https://www.djfilm.tv/vlog/gpt-astra-rebuilds-cmpc-film-city" target="_blank" rel="noopener noreferrer">胡治汉的配套文章</a></div>
+  <ol>
+    <li><div><a href="https://www.youtube.com/watch?v=UOhQ26BeR_s&amp;t=5s" target="_blank" rel="noopener noreferrer">00:05</a></div><div><h3>旧金山苏特罗浴场<span>两轮提示</span></h3>
+      <p>Sharif Shameem 用 GPT-6.3 Astra 和 Blender 重建火灾前的浴场，再逐段调整画面的真实感。</p><div class="refs"><a href="#clip-astra-sutro-baths">看成片和作者回复</a><a href="https://createmotion.io/motions/x-2131470229683548483/" target="_blank" rel="noopener noreferrer">两轮提示转录</a><a href="https://x.com/sharifshameem/status/2131470229683548483" target="_blank" rel="noopener noreferrer">作者原帖</a><a href="https://www.nps.gov/goga/learn/historyculture/vestiges-sutro-baths.htm" target="_blank" rel="noopener noreferrer">建筑史料参考</a></div></div></li>
+    <li><div><a href="https://www.youtube.com/watch?v=UOhQ26BeR_s&amp;t=15s" target="_blank" rel="noopener noreferrer">00:15</a></div><div><h3>伦敦水晶宫<span>首轮原词</span></h3>
+      <p>Thomas Ricouard 让 Astra 用 Blender Cycles 重建水晶宫，后来又参考真人视频修改人物动作。</p><div class="refs"><a href="#clip-astra-crystal-palace">看成片和首轮任务</a><a href="https://x.com/Dimillian/status/2131468152685121921" target="_blank" rel="noopener noreferrer">作者原帖</a><a href="https://historicengland.org.uk/images-books/photos/collection/dlm01" target="_blank" rel="noopener noreferrer">历史照片参考</a></div></div></li>
+    <li><div><a href="https://www.youtube.com/watch?v=UOhQ26BeR_s&amp;t=17s" target="_blank" rel="noopener noreferrer">00:17</a></div><div><h3>《清明上河图》<span>早期无人版</span></h3>
+      <p>数字生命卡兹克首发的 60 秒画面里，虹桥和汴河沿岸留有生活痕迹，街上没有行人。作者长文列了两轮指令，尚未确认文中的渲染版本与首发视频完全相同。</p><div class="refs"><a href="https://x.com/Khazix0918/status/2131535183144996911" target="_blank" rel="noopener noreferrer">首发视频</a><a href="https://www.huxiu.com/article/4912937.html" target="_blank" rel="noopener noreferrer">作者长文与两轮指令</a><a href="https://www.dpm.org.cn/collection/paint/228226.html" target="_blank" rel="noopener noreferrer">故宫藏画参考</a></div></div></li>
+    <li><div><a href="https://www.youtube.com/watch?v=UOhQ26BeR_s&amp;t=23s" target="_blank" rel="noopener noreferrer">00:23</a></div><div><h3>BREAKWATER<span>游戏与预告</span></h3>
+      <p>Rez 在首发帖中同时给出任务原文和 26 秒预告。后续公开工程包含 24 秒游戏画面和 2 秒片名，署名表列的是发布版素材。</p><div class="refs"><a href="#clip-astra-breakwater-trailer">看成片和任务</a><a href="https://github.com/RezAIT00/breakwater/releases/download/v1.0.0/BREAKWATER-Trailer.mp4" target="_blank" rel="noopener noreferrer">GitHub 同版预告</a><a href="https://github.com/RezAIT00/breakwater/blob/main/post/README.md" target="_blank" rel="noopener noreferrer">预告工程说明</a><a href="https://github.com/RezAIT00/breakwater/tree/main/credits" target="_blank" rel="noopener noreferrer">发布版素材署名</a></div></div></li>
+    <li><div><a href="https://www.youtube.com/watch?v=UOhQ26BeR_s&amp;t=28s" target="_blank" rel="noopener noreferrer">00:28</a></div><div><h3>巴黎地铁<span>交互模拟器</span></h3>
+      <p>Thomas Ricouard 的初始任务包括 16 条线路、车站、车辆与乘客和驾驶视角。原帖中的 53 秒视频演示了这个可操作的网页。</p><div class="refs"><a href="https://x.com/Dimillian/status/2131480908460957867" target="_blank" rel="noopener noreferrer">作者原帖</a><a href="https://x.com/Dimillian/status/2131480914714931497" target="_blank" rel="noopener noreferrer">作者初始指令</a><a href="https://metro-paris-simulator.openai.chatgpt.site/" target="_blank" rel="noopener noreferrer">打开模拟器</a></div></div></li>
+    <li><div><a href="https://www.youtube.com/watch?v=UOhQ26BeR_s&amp;t=34s" target="_blank" rel="noopener noreferrer">00:34</a></div><div><h3>海洋生态<span>模拟演示</span></h3>
+      <p>Peter Vidani 展示了能用键盘操作的海洋生态模拟。视频长约 50 秒，原帖未给出制作指令。</p><div class="refs"><a href="https://x.com/pter/status/2131511624758669562" target="_blank" rel="noopener noreferrer">作者原帖</a><a href="https://video.twimg.com/amplify_video/2131508721465663488/vid/avc1/1920x1080/yqDuO436H0L32vGv.mp4" target="_blank" rel="noopener noreferrer">看演示</a></div></div></li>
+    <li><div><a href="https://www.youtube.com/watch?v=UOhQ26BeR_s&amp;t=44s" target="_blank" rel="noopener noreferrer">00:44</a></div><div><h3>网球回合<span>视频理解</span></h3>
+      <p>OpenAI 给 Astra 一段已生成的单机位视频。它根据击球声和画面估计三维球路，补出透视和俯视视角。开发文档演示的是查询落点，完整重建指令未公开。</p><div class="refs"><a href="https://openai.com/index/introducing-gpt-6-3-astra/#reconstructing-a-tennis-rally" target="_blank" rel="noopener noreferrer">官方演示</a><a href="https://videos.ctfassets.net/kftzwdyauwt9/312LUZ1caZyRTyJTJAsF7e/8901d99ea8142d18e8d62a562f0f1c2e/audio-video-perception-tennis-rally.mp4" target="_blank" rel="noopener noreferrer">输入视频 MP4</a><a href="https://developers.openai.com/api/docs/guides/tools-video-understanding#analyze-an-uploaded-video" target="_blank" rel="noopener noreferrer">video_read 教程</a></div></div></li>
+    <li><div><a href="https://www.youtube.com/watch?v=UOhQ26BeR_s&amp;t=117s" target="_blank" rel="noopener noreferrer">01:57</a></div><div><h3>大稻埕<span>作者整理版</span></h3>
+      <p>萧上农用代码重建约 1930 年的街屋、霞海城隍庙和河港。作者公开的是繁体中文整理稿，目标为 60 秒漫游；公开社交版长 116 秒。</p><div class="refs"><a href="https://www.youtube.com/watch?v=TdEo1-TLIBc" target="_blank" rel="noopener noreferrer">作者视频与说明</a><a href="https://www.facebook.com/reel/1017199604270757/" target="_blank" rel="noopener noreferrer">社交版</a></div></div></li>
+    <li><div><a href="https://www.youtube.com/watch?v=UOhQ26BeR_s&amp;t=124s" target="_blank" rel="noopener noreferrer">02:04</a></div><div><h3>中影文化城<span>大兼制作</span></h3>
+      <p>胡治汉团队用老照片里的人物和栏杆估算尺度。Astra 写代码控制 Blender，搭出城门、石桥和古街。团队对比了原渲染、本地开源模型处理和 Higgsfield 上的 Happy Wan 处理，未公开完整指令和输入清单。</p><div class="refs"><a href="https://www.youtube.com/watch?v=UOhQ26BeR_s&amp;t=180s" target="_blank" rel="noopener noreferrer">03:00 照片</a><a href="https://www.youtube.com/watch?v=UOhQ26BeR_s&amp;t=236s" target="_blank" rel="noopener noreferrer">03:56 建模</a><a href="https://www.youtube.com/watch?v=UOhQ26BeR_s&amp;t=411s" target="_blank" rel="noopener noreferrer">06:51 三版对照</a><a href="https://www.youtube.com/watch?v=UOhQ26BeR_s&amp;t=544s" target="_blank" rel="noopener noreferrer">09:04 Happy Wan</a><a href="https://www.youtube.com/watch?v=UOhQ26BeR_s&amp;t=566s" target="_blank" rel="noopener noreferrer">09:26 机位预演</a></div></div></li>
+  </ol>
+  <aside><h3>中影文化城的老照片与访谈</h3>
+    <p>Peter Bronski 在 2005 年从三个角度拍下古街和城门。王童回忆，搭景用过拆屋留下的旧木料和砖瓦。国家文化记忆库的 1976 年照片可供比对，未确认团队上传过这张照片。</p>
+    <div class="refs"><a href="https://commons.wikimedia.org/wiki/File:Chinese_Culture_and_Movie_Center_Taipei1.jpg" target="_blank" rel="noopener noreferrer">俯看古街</a><a href="https://commons.wikimedia.org/wiki/File:Chinese_Culture_and_Movie_Center_Taipei2.jpg" target="_blank" rel="noopener noreferrer">正门</a><a href="https://commons.wikimedia.org/wiki/File:Chinese_Culture_and_Movie_Center_Taipei3.jpg" target="_blank" rel="noopener noreferrer">回望城楼</a><a href="https://tcmb.culture.tw/zh-tw/detail?id=189162&amp;indexCode=Culture_Place" target="_blank" rel="noopener noreferrer">记忆库 189162</a><a href="https://fa.tfai.org.tw/fa/article/38435" target="_blank" rel="noopener noreferrer">王童访谈</a></div>
+  </aside>
+  <a href="#video-top">返回提示词库 ↑</a>
+</section>
 </main>
 <section aria-label="来源许可"><details class="notice" id="notice-google-cookbook-apache"><summary>Google Gemini Cookbook · Apache 2.0</summary><pre>Copyright 2026 Google LLC.
 
@@ -3300,6 +3412,11 @@ OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THESE WORKFLOWS.</pre></detai
     if (selected() !== featured) {
       setRealism(featured);
       apply(true);
+    }
+    if (location.hash === '#djfilm-case-sources' || location.hash === '#video-top') {
+      if (!active) move(results[0],false);
+      one(location.hash).scrollIntoView({block:'start'});
+      return;
     }
     const notice = many('.notice').find(el => '#' + el.id === location.hash);
     if (notice) {notice.open = true; notice.scrollIntoView({block:'start'}); return;}
