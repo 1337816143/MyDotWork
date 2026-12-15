@@ -3,6 +3,7 @@ import copy
 import json
 import re
 import subprocess
+from html import escape
 from html.parser import HTMLParser
 
 from video_library import ROOT, REL, check_catalog, render, workflow, assistant_family
@@ -55,6 +56,18 @@ def validate_video_library():
     assert [a['id'] for a in audit.articles] == ['clip-' + r['id'] for r in rows]
     assert audit.prompts == [r['prompt'] for r in rows if 'prompt' in r]
     assert audit.copies == sum(r['promptMode'] == 'licensed' for r in rows)
+    reviewed = [r for r in rows if 'realismNote' in r]
+    assert 'realism' in audit.ids and 'realism-hint' in audit.ids
+    assert f'极像实拍<span>{len(reviewed)}</span>' in actual
+    assert actual.count('class="realism-note"') == actual.count('class="realism-badge"') == len(reviewed)
+    assert '未经人眼盲测' in actual and '不代表平台识别结果' in actual
+    cards = re.findall(r'<article\b.*?</article>', actual, re.S)
+    assert len(cards) == len(rows)
+    for card, row in zip(cards, rows):
+        assert ('class="realism-note"' in card) == ('realismNote' in row)
+        if 'realismNote' in row:
+            assert escape(row['realismNote']) in card
+            assert '画面复核 ' + row['realismCheckedAt'] in card
     for attrs,row in zip(audit.articles,rows):
         route = workflow(row)
         assert attrs['data-workflow'] == route
@@ -68,7 +81,8 @@ def validate_video_library():
     def fixture(id, **roles):
         row = {k:v for k,v in rows[0].items() if k not in
                {'prompt','license','licenseUrl','noticeId','sourceRevision','datasetUrl','mediaSha256',
-                'inputUrl','assistant','assistantModel','assistantRole','renderer','model'}}
+                'inputUrl','assistant','assistantModel','assistantRole','renderer','model',
+                'realismNote','realismCheckedAt'}}
         row.update(id=id, origin='community', sourceName='Role fixture',
                    sourceUrl='https://example.org/prompt-'+id, videoUrl='https://example.org/result-'+id,
                    mediaKind='page', promptMode='source-only', **roles)
@@ -157,6 +171,20 @@ def validate_video_library():
                         lambda d:d['records'][full[0]].pop('author')])
     if data['notices']:
         invalid.append(lambda d:d.update(notices={}))
+    if reviewed:
+        def selected(d):
+            return next(r for r in d['records'] if 'realismNote' in r)
+        invalid.extend([
+            lambda d:selected(d).pop('realismNote'),
+            lambda d:selected(d).pop('realismCheckedAt'),
+            lambda d:selected(d).update(realismNote='很像实拍'),
+            lambda d:selected(d).update(realismCheckedAt='2026-02-30'),
+            lambda d:selected(d).update(realismCheckedAt='2999-01-01'),
+            lambda d:selected(d)['tags'].append('极像实拍'),
+        ])
+        if any(r['mediaKind'] != 'page' for r in reviewed):
+            invalid.append(lambda d:next(r for r in d['records']
+                           if 'realismNote' in r and r['mediaKind'] != 'page').pop('mediaSha256'))
     for mutate in invalid:
         bad = copy.deepcopy(data)
         mutate(bad)
@@ -167,6 +195,7 @@ def validate_video_library():
         raise AssertionError('Rejected video test case was accepted')
     print(f'PASS: {len(rows)} video pairs, {len(full)} attributed full prompts, standalone page, search entries and {len(invalid)} negative checks')
     print('PASS: explicit author, video model, and code renderer roles; eleven unsafe role cases rejected')
+    print(f'PASS: {len(reviewed)} visually reviewed clips; separate review dates, badges and disclosure')
 
 
 if __name__ == '__main__':

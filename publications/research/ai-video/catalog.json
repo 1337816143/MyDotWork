@@ -490,7 +490,9 @@
       "mediaKind": "video",
       "mediaSha256": "2ed93a8821aad4da8b323b51621172b3b0af8ed90af3ac59d54b555658b467ab",
       "author": "Google LLC",
-      "noticeId": "google-cookbook-apache"
+      "noticeId": "google-cookbook-apache",
+      "realismNote": "晨光落在雪坡上，近处山脊从镜头下方掠过，原先被遮住的远峰逐渐露出来。",
+      "realismCheckedAt": "2026-12-15"
     },
     {
       "title": "手指松开，手机竖立在杯中",
@@ -1575,7 +1577,9 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "prompt": "Medium close-up of a fictional adult woman in a linen apron standing in a sunlit greenhouse, looking into the camera and saying in a calm voice: \"The tomatoes ripen last, so be patient.\" Natural lip movement, soft birdsong in the background, no music.",
       "verification": "作者实测页的提示词、模型和视频路径与公开数据集中的 greenhouse-spoken-line 一一对应。",
-      "noticeId": "twistavo-cc-by"
+      "noticeId": "twistavo-cc-by",
+      "realismNote": "人物说话时嘴唇轻动，逆光勾出发丝，身后温室的斜梁和藤蔓位置稳定。",
+      "realismCheckedAt": "2026-12-15"
     },
     {
       "title": "雨后广场上的环绕舞步",
@@ -1711,7 +1715,9 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "prompt": "Cinematic vertical 9:16 shot. A grand ancient library with high arches and shelves of old books, warm light streaming through a window, empty, reverent. Camera slowly glides forward between shelves. Audio: soft ambient, faint page rustle, no music.",
       "verification": "作者实测页的提示词、模型和视频路径与公开数据集中的 library-glide 一一对应。",
-      "noticeId": "twistavo-cc-by"
+      "noticeId": "twistavo-cc-by",
+      "realismNote": "镜头沿书廊向前推，两旁的书架向画面外移，高窗投下的斜光延伸到光亮的地板上。",
+      "realismCheckedAt": "2026-12-15"
     },
     {
       "title": "暮色中，驼队走过沙丘脊线",
@@ -2528,7 +2534,9 @@
       "verification": "原始发布版代码指定 Veo 3.0 Preview，公开 MP4 与同一提示词单元内嵌的输出文件 SHA-256 一致。",
       "origin": "official",
       "mediaKind": "video",
-      "mediaSha256": "1ba940f88492724cebf87cc7bced1604a38d6dcb7f67ec1985ff5fffc987c3f9"
+      "mediaSha256": "1ba940f88492724cebf87cc7bced1604a38d6dcb7f67ec1985ff5fffc987c3f9",
+      "realismNote": "视角从车头一侧移向车尾，漆面反光沿着车身滑动，近处护栏掠过时带着运动模糊。",
+      "realismCheckedAt": "2026-12-15"
     },
     {
       "id": "veo3-raindrops",
@@ -2595,7 +2603,9 @@
       "verification": "原始发布版代码指定 Veo 3.0 Preview，公开 MP4 与同一提示词单元内嵌的输出文件 SHA-256 一致。",
       "origin": "official",
       "mediaKind": "video",
-      "mediaSha256": "4281ef930e7048ec9a69b6cf72c62bbfa42058cb767d9032d659d1da1ff9f09e"
+      "mediaSha256": "4281ef930e7048ec9a69b6cf72c62bbfa42058cb767d9032d659d1da1ff9f09e",
+      "realismNote": "烟花在楼群上方接连亮起，江面倒影跟着变色，上一簇焰火留下的烟还没有散开。",
+      "realismCheckedAt": "2026-12-15"
     },
     {
       "id": "veo3-sunflowers",
@@ -2721,7 +2731,9 @@
       "technique": "镜头固定在同一位置，先交代从哪边转向哪边，再把岸边小船设成横摇的落点。",
       "promptMode": "source-only",
       "verification": "官网将原词与成片列在 Pan 同一行，并明确这组为 Gen-4.5 文生视频。独立打开了原站动图链接，看到画面扫过湖面和划艇。",
-      "mediaSha256": "1b5952cbe5d87c90f0cce7a17cd453b5a917e75caedb077ac1dcd6f114680c0f"
+      "mediaSha256": "1b5952cbe5d87c90f0cce7a17cd453b5a917e75caedb077ac1dcd6f114680c0f",
+      "realismNote": "镜头扫到岸边时，木桩和小船的倒影贴着水面，远处的山腰笼在薄雾里。",
+      "realismCheckedAt": "2026-12-15"
     },
     {
       "id": "runway-gen45-field-truck",
@@ -3178,7 +3190,9 @@
       "verification": "官网同页公开起始提示、后续步骤和影片；素材许可证只适用于其标明的部分素材，不推及影片或提示词。 已在原站播放核对；成片来自代码与后续迭代，不是 GPT 的原生视频推理。",
       "assistant": "Codex",
       "assistantModel": "GPT-6.3 Astra",
-      "renderer": "Blender / Cycles"
+      "renderer": "Blender / Cycles",
+      "realismNote": "黄昏的室内灯光映在池面上。镜头靠近棋盘时，后方的茶几和沙发逐渐虚化。这段建筑漫游由 Blender 渲染。",
+      "realismCheckedAt": "2026-12-15"
     },
     {
       "id": "claude-opus55-lovely-preview",

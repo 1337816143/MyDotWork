@@ -59,6 +59,14 @@ h1,h2,h3,p,blockquote,dl,dd{margin:0}
 .mast h1{font-size:clamp(30px,3.45vw,48px);letter-spacing:-.035em;line-height:1.3;font-weight:710}
 .mast p{font-size:14px;color:var(--muted);margin-top:10px}
 .mast b{color:var(--ink);font-family:var(--mono);font-size:15px;font-weight:600}
+.spotlight{display:flex;align-items:center;gap:7px 14px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:13px}
+#realism{display:inline-flex;align-items:center;gap:9px;border-radius:24px;border-color:var(--gold);color:var(--gold);font-weight:650}
+#realism span{font:600 13px var(--mono);padding:1px 6px;border-radius:16px;background:var(--pick);color:var(--gold)}
+#realism[aria-pressed=true]{color:var(--cta);background:var(--cta-bg);border-color:transparent}
+#realism[aria-pressed=true]::before{content:"✓"}
+.realism-badge,.realism-note b{display:inline-block;padding:1px 7px;margin-right:7px;border-radius:4px;background:var(--pick);color:var(--gold);font-size:13px}
+.realism-note{margin:-5px 0 18px;font-size:15px;line-height:1.8}
+.realism-note span{display:block;font-size:13px;color:var(--muted);margin-top:3px}
 .mark{height:100px;max-width:38%;color:var(--gold)}
 #filters{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;padding-bottom:22px}
 #filters label{flex:1 1 240px;position:relative}
@@ -199,6 +207,10 @@ summary::-webkit-details-marker{display:none}
     <div><h1>AI 视频提示词库</h1>
       <p><b>111</b> 条作品 · <b>28</b> 个视频模型标签 · 2026-12-15 更新</p>
       <p>区分编程助手代码渲染、助手撰写生成词，以及助手调度视频模型。</p>
+      <div class="spotlight" hidden>
+        <button id="realism" type="button" aria-pressed="false" aria-describedby="realism-hint">极像实拍<span>7</span></button>
+        <span id="realism-hint">仅依据画面观感，未经人眼盲测，不代表平台识别结果。发布时请按要求标注 AI 生成。</span>
+      </div>
     </div>
     <svg class="mark" viewBox="0 0 344 104" fill="none" stroke="currentColor" aria-hidden="true">
       <defs>
@@ -257,7 +269,7 @@ summary::-webkit-details-marker{display:none}
 <a href="#clip-physvid-veo2-b1" class="item"><span class="number">14</span><span class="entry"><b>把手机放进床头玻璃杯</b>
     <span class="meta">Veo 2 · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
 <a href="#clip-omni-mountain" class="item"><span class="number">15</span><span class="entry"><b>日出时一镜飞越雪峰</b>
-    <span class="meta">Gemini Omni Flash Preview · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
+    <span class="meta"><span class="realism-badge">极像实拍</span>Gemini Omni Flash Preview · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
 <a href="#clip-physvid-wan14-b1" class="item"><span class="number">16</span><span class="entry"><b>手指松开，手机竖立在杯中</b>
     <span class="meta">Wan 2.1 (14B) · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
 <a href="#clip-omni-watch" class="item"><span class="number">17</span><span class="entry"><b>摊开的皮面笔记本与金怀表</b>
@@ -323,7 +335,7 @@ summary::-webkit-details-marker{display:none}
 <a href="#clip-tw-dripper-pour-from-still" class="item"><span class="number">47</span><span class="entry"><b>一张滤杯静物照，添一道水流</b>
     <span class="meta">Seedance 2.0 · 图生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
 <a href="#clip-tw-greenhouse-spoken-line" class="item"><span class="number">48</span><span class="entry"><b>温室里的一句对白</b>
-    <span class="meta">Seedance 2.0 · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
+    <span class="meta"><span class="realism-badge">极像实拍</span>Seedance 2.0 · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
 <a href="#clip-tw-plaza-orbit-dancer" class="item"><span class="number">49</span><span class="entry"><b>雨后广场上的环绕舞步</b>
     <span class="meta">Seedance 2.0 · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
 <a href="#clip-tw-ice-sparkling-water" class="item"><span class="number">50</span><span class="entry"><b>冰块入水，气泡上浮</b>
@@ -331,7 +343,7 @@ summary::-webkit-details-marker{display:none}
 <a href="#clip-tw-souk-glide" class="item"><span class="number">51</span><span class="entry"><b>沿拱门俯览香料集市</b>
     <span class="meta">Seedance 2.0 · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
 <a href="#clip-tw-library-glide" class="item"><span class="number">52</span><span class="entry"><b>循着窗光穿过高架书廊</b>
-    <span class="meta">Seedance 2.0 · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
+    <span class="meta"><span class="realism-badge">极像实拍</span>Seedance 2.0 · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
 <a href="#clip-tw-caravan-establishing" class="item"><span class="number">53</span><span class="entry"><b>暮色中，驼队走过沙丘脊线</b>
     <span class="meta">Seedance 2.0 · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
 <a href="#clip-tw-kayak-cup-roll" class="item"><span class="number">54</span><span class="entry"><b>皮艇翻滚，手里的水杯还满吗</b>
@@ -377,11 +389,11 @@ summary::-webkit-details-marker{display:none}
 <a href="#clip-veo3-oak" class="item"><span class="number">74</span><span class="entry"><b>夕阳穿过古橡树，天空渐暗</b>
     <span class="meta">Veo 3.0 Preview · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
 <a href="#clip-veo3-coast" class="item"><span class="number">75</span><span class="entry"><b>从高机位跟到车尾：海岸公路上的红色跑车</b>
-    <span class="meta">Veo 3.0 Preview · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
+    <span class="meta"><span class="realism-badge">极像实拍</span>Veo 3.0 Preview · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
 <a href="#clip-veo3-raindrops" class="item"><span class="number">76</span><span class="entry"><b>两滴雨珠的对话：最后一句刚说完就融化</b>
     <span class="meta">Veo 3.0 Preview · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
 <a href="#clip-veo3-fireworks" class="item"><span class="number">77</span><span class="entry"><b>江面烟花与身旁人群的欢呼</b>
-    <span class="meta">Veo 3.0 Preview · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
+    <span class="meta"><span class="realism-badge">极像实拍</span>Veo 3.0 Preview · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
 <a href="#clip-veo3-sunflowers" class="item"><span class="number">78</span><span class="entry"><b>向日葵丛里的金毛犬特写</b>
     <span class="meta">Veo 3.0 Preview · 文生视频 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
 <a href="#clip-omni-alphabet" class="item"><span class="number">79</span><span class="entry"><b>十秒看完 26 个字母：桌面实物快切</b>
@@ -389,7 +401,7 @@ summary::-webkit-details-marker{display:none}
 <a href="#clip-omni-under-glow" class="item"><span class="number">80</span><span class="entry"><b>只给银色跑车加紫色底灯</b>
     <span class="meta">Gemini Omni Flash Preview · 视频编辑 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
 <a href="#clip-runway-gen45-lakeside-pan" class="item"><span class="number">81</span><span class="entry"><b>湖湾横摇</b>
-    <span class="meta">Runway Gen-4.5 · 文生视频 · 动图</span></span><span class="arrow" aria-hidden="true">›</span></a>
+    <span class="meta"><span class="realism-badge">极像实拍</span>Runway Gen-4.5 · 文生视频 · 动图</span></span><span class="arrow" aria-hidden="true">›</span></a>
 <a href="#clip-runway-gen45-field-truck" class="item"><span class="number">82</span><span class="entry"><b>花田侧移跟拍</b>
     <span class="meta">Runway Gen-4.5 · 文生视频 · 动图</span></span><span class="arrow" aria-hidden="true">›</span></a>
 <a href="#clip-runway-gen45-lunar-tracking" class="item"><span class="number">83</span><span class="entry"><b>月面滑板跟拍</b>
@@ -421,7 +433,7 @@ summary::-webkit-details-marker{display:none}
 <a href="#clip-codex-astra-the-little-door" class="item"><span class="number">96</span><span class="entry"><b>The Little Door：小鱼穿过礁洞</b>
     <span class="meta">Codex · GPT-6.3 Astra · 代码渲染 · 视频页</span></span><span class="arrow" aria-hidden="true">›</span></a>
 <a href="#clip-codex-astra-vesper-house" class="item"><span class="number">97</span><span class="entry"><b>Vesper House：黄昏穿窗建筑漫游</b>
-    <span class="meta">Codex · GPT-6.3 Astra · 代码渲染 · 视频页</span></span><span class="arrow" aria-hidden="true">›</span></a>
+    <span class="meta"><span class="realism-badge">极像实拍</span>Codex · GPT-6.3 Astra · 代码渲染 · 视频页</span></span><span class="arrow" aria-hidden="true">›</span></a>
 <a href="#clip-claude-opus55-lovely-preview" class="item"><span class="number">98</span><span class="entry"><b>Lovely：iPhone 应用商店预览</b>
     <span class="meta">Claude Code · Claude Opus 5.5 · 代码渲染 · MP4</span></span><span class="arrow" aria-hidden="true">›</span></a>
 <a href="#clip-claude-fable52-orbit-notes" class="item"><span class="number">99</span><span class="entry"><b>Orbit Notes：展示笔记应用的搜索</b>
@@ -714,6 +726,7 @@ summary::-webkit-details-marker{display:none}
   <h2>日出时一镜飞越雪峰</h2>
   <div class="descriptor"><strong>Gemini Omni Flash Preview</strong><div class="chips"><span>航拍</span><span>一镜到底</span><span>风光</span></div></div>
   <div class="actions"><a class="play" href="https://storage.googleapis.com/generativeai-downloads/videos/omni_mountain_sunrise_drone.mp4" target="_blank" rel="noopener noreferrer">看视频 MP4<span aria-hidden="true"> ↗</span></a><a class="source" href="https://colab.research.google.com/github/google-gemini/cookbook/blob/63da4e2a3a7e3369d53ea038c9b3e6f6a4572cf3/quickstarts/Get_started_Omni.ipynb#scrollTo=5406be14d5be" target="_blank" rel="noopener noreferrer">查看原提示词<span aria-hidden="true"> ↗</span></a></div>
+  <p class="realism-note"><b>极像实拍</b>晨光落在雪坡上，近处山脊从镜头下方掠过，原先被遮住的远峰逐渐露出来。<span>画面复核 2026-12-15</span></p>
   <section class="prompt">
     <div class="prompt-top"><h3>原词全文</h3><button class="copy" type="button" hidden>复制原词</button></div><blockquote>A sweeping aerial drone shot of snowy mountain peaks at sunrise in a single unbroken scene.</blockquote>
     <p class="locator"><b>原文位置：</b>Get started with Gemini Omni · interaction_uri · 5406be14d5be</p>
@@ -1317,6 +1330,7 @@ Native sound: cafe ambience, a ceramic cup touching its saucer, wind through umb
   <h2>温室里的一句对白</h2>
   <div class="descriptor"><strong>Seedance 2.0</strong><div class="chips"><span>对白</span><span>口型</span><span>自然光</span></div></div>
   <div class="actions"><a class="play" href="https://twistavo.com/prompts/seedance-2-0-prompts/greenhouse-spoken-line.mp4" target="_blank" rel="noopener noreferrer">看视频 MP4<span aria-hidden="true"> ↗</span></a><a class="source" href="https://twistavo.com/prompts/seedance-2-0-prompts#pr-example-greenhouse-spoken-line" target="_blank" rel="noopener noreferrer">查看原提示词<span aria-hidden="true"> ↗</span></a></div>
+  <p class="realism-note"><b>极像实拍</b>人物说话时嘴唇轻动，逆光勾出发丝，身后温室的斜梁和藤蔓位置稳定。<span>画面复核 2026-12-15</span></p>
   <section class="prompt">
     <div class="prompt-top"><h3>原词全文</h3><button class="copy" type="button" hidden>复制原词</button></div><blockquote>Medium close-up of a fictional adult woman in a linen apron standing in a sunlit greenhouse, looking into the camera and saying in a calm voice: &quot;The tomatoes ripen last, so be patient.&quot; Natural lip movement, soft birdsong in the background, no music.</blockquote>
     <p class="locator"><b>原文位置：</b>A spoken line in quotation marks, lip movement and all</p>
@@ -1389,6 +1403,7 @@ Native sound: cafe ambience, a ceramic cup touching its saucer, wind through umb
   <h2>循着窗光穿过高架书廊</h2>
   <div class="descriptor"><strong>Seedance 2.0</strong><div class="chips"><span>建筑</span><span>光束</span><span>缓慢推进</span></div></div>
   <div class="actions"><a class="play" href="https://twistavo.com/prompts/faceless-history-video/library-glide.mp4" target="_blank" rel="noopener noreferrer">看视频 MP4<span aria-hidden="true"> ↗</span></a><a class="source" href="https://twistavo.com/prompts/faceless-history-video#pr-example-library-glide" target="_blank" rel="noopener noreferrer">查看原提示词<span aria-hidden="true"> ↗</span></a></div>
+  <p class="realism-note"><b>极像实拍</b>镜头沿书廊向前推，两旁的书架向画面外移，高窗投下的斜光延伸到光亮的地板上。<span>画面复核 2026-12-15</span></p>
   <section class="prompt">
     <div class="prompt-top"><h3>原词全文</h3><button class="copy" type="button" hidden>复制原词</button></div><blockquote>Cinematic vertical 9:16 shot. A grand ancient library with high arches and shelves of old books, warm light streaming through a window, empty, reverent. Camera slowly glides forward between shelves. Audio: soft ambient, faint page rustle, no music.</blockquote>
     <p class="locator"><b>原文位置：</b>Shot 3: the library</p>
@@ -1811,6 +1826,7 @@ Shot 2: [1] comes to life: it blinks, looks around curiously, then takes a few s
   <h2>从高机位跟到车尾：海岸公路上的红色跑车</h2>
   <div class="descriptor"><strong>Veo 3.0 Preview</strong><div class="chips"><span>运镜</span><span>汽车</span><span>追拍</span></div></div>
   <div class="actions"><a class="play" href="https://storage.googleapis.com/generativeai-downloads/gemini-cookbook/videos/camera_control.mp4" target="_blank" rel="noopener noreferrer">看视频 MP4<span aria-hidden="true"> ↗</span></a><a class="source" href="https://colab.research.google.com/github/google-gemini/cookbook/blob/44953b3a455e75689dec4a3dc6ddc50f32441c80/quickstarts/Get_started_Veo.ipynb#scrollTo=5EIpvP7nCJvS" target="_blank" rel="noopener noreferrer">查看原提示词<span aria-hidden="true"> ↗</span></a></div>
+  <p class="realism-note"><b>极像实拍</b>视角从车头一侧移向车尾，漆面反光沿着车身滑动，近处护栏掠过时带着运动模糊。<span>画面复核 2026-12-15</span></p>
   <section class="prompt">
     <div class="prompt-top"><h3>原词全文</h3><button class="copy" type="button" hidden>复制原词</button></div><blockquote>a realistic video of a futuristic red sportscar speeding down a winding coastal highway at dusk. Begin with a high-angle drone shot that slowly descends, transitioning into a close-up, low-angle tracking shot that perfectly follows the car as it rounds a curve, emphasizing its speed and the gleam of its paint under the fading light. Then, execute a smooth, rapid dolly zoom, making the background compress as the car remains the same size, conveying a sense of intense focus and speed. Finally, end with a perfectly stable, slow-motion shot from a fixed roadside perspective as the car blurs past, its taillights streaking across the frame. Include the immersive sound of the engine roaring, the tires gripping the asphalt, and the distant crash of waves.</blockquote>
     <p class="locator"><b>原文位置：</b>Get started with Veo · 5EIpvP7nCJvS · camera_control.mp4</p>
@@ -1847,6 +1863,7 @@ Shot 2: [1] comes to life: it blinks, looks around curiously, then takes a few s
   <h2>江面烟花与身旁人群的欢呼</h2>
   <div class="descriptor"><strong>Veo 3.0 Preview</strong><div class="chips"><span>声音设计</span><span>夜景</span><span>烟花</span></div></div>
   <div class="actions"><a class="play" href="https://storage.googleapis.com/generativeai-downloads/gemini-cookbook/videos/audio_control.mp4" target="_blank" rel="noopener noreferrer">看视频 MP4<span aria-hidden="true"> ↗</span></a><a class="source" href="https://colab.research.google.com/github/google-gemini/cookbook/blob/44953b3a455e75689dec4a3dc6ddc50f32441c80/quickstarts/Get_started_Veo.ipynb#scrollTo=DB3k5hOiED_2" target="_blank" rel="noopener noreferrer">查看原提示词<span aria-hidden="true"> ↗</span></a></div>
+  <p class="realism-note"><b>极像实拍</b>烟花在楼群上方接连亮起，江面倒影跟着变色，上一簇焰火留下的烟还没有散开。<span>画面复核 2026-12-15</span></p>
   <section class="prompt">
     <div class="prompt-top"><h3>原词全文</h3><button class="copy" type="button" hidden>复制原词</button></div><blockquote>fireworks at a beautiful city skyline scene with many different fireworks colors and sounds. sounds from excited people enjoying the show surrounding the camera POV can be heard too.</blockquote>
     <p class="locator"><b>原文位置：</b>Get started with Veo · DB3k5hOiED_2 · audio_control.mp4</p>
@@ -1926,6 +1943,7 @@ Shot 2: [1] comes to life: it blinks, looks around curiously, then takes a few s
   <h2>湖湾横摇</h2>
   <div class="descriptor"><strong>Runway Gen-4.5</strong><div class="chips"><span>横摇</span><span>风景</span><span>定点机位</span></div></div>
   <div class="actions"><a class="play" href="https://help.runwayml.com/hc/article_attachments/47313504738835" target="_blank" rel="noopener noreferrer">看动图<span aria-hidden="true"> ↗</span></a><a class="source" href="https://help.runwayml.com/hc/en-us/articles/47313504791059-Camera-Terms-Prompts-Examples#toc-heading-3" target="_blank" rel="noopener noreferrer">查看原提示词<span aria-hidden="true"> ↗</span></a></div>
+  <p class="realism-note"><b>极像实拍</b>镜头扫到岸边时，木桩和小船的倒影贴着水面，远处的山腰笼在薄雾里。<span>画面复核 2026-12-15</span></p>
   <section class="prompt">
     <div class="prompt-top"><h3>原词见来源</h3></div>
     <p class="locator"><b>原文位置：</b>Camera movements → Pan 行 → Prompt example 和 Output</p>
@@ -2218,6 +2236,7 @@ Shot 2: [1] comes to life: it blinks, looks around curiously, then takes a few s
   <div class="descriptor"><strong>Codex</strong><div class="chips"><span>建筑可视化</span><span>连续运镜</span><span>材质光照</span></div></div>
   <dl class="settings production-roles" aria-label="制作分工"><div><dt>编程助手</dt><dd>Codex</dd></div><div><dt>助手模型</dt><dd>GPT-6.3 Astra</dd></div><div><dt>渲染工具或技术栈</dt><dd>Blender / Cycles</dd></div><div><dt>制作方式</dt><dd>代码渲染，非原生文生视频</dd></div></dl>
   <div class="actions"><a class="play" href="https://developers.openai.com/showcase/vesper-house" target="_blank" rel="noopener noreferrer">打开视频页<span aria-hidden="true"> ↗</span></a><a class="source" href="https://developers.openai.com/showcase/vesper-house" target="_blank" rel="noopener noreferrer">查看给编程助手的提示词<span aria-hidden="true"> ↗</span></a></div>
+  <p class="realism-note"><b>极像实拍</b>黄昏的室内灯光映在池面上。镜头靠近棋盘时，后方的茶几和沙发逐渐虚化。这段建筑漫游由 Blender 渲染。<span>画面复核 2026-12-15</span></p>
   <section class="prompt">
     <div class="prompt-top"><h3>原词见来源</h3></div>
     <p class="locator"><b>原文位置：</b>How it was built → Initial prompt → Show full prompt；同页上方播放器，另见后续步骤</p>
@@ -3152,10 +3171,14 @@ OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THESE WORKFLOWS.</pre></detai
   const many = s => Array.from(document.querySelectorAll(s));
   const norm = s => s.normalize('NFKC').toLowerCase();
   const desk = one('#desk'), q = one('#q'), filters = many('[data-filter]');
+  const realism = one('#realism');
+  const selected = () => realism.getAttribute('aria-pressed') === 'true';
+  const setRealism = value => realism.setAttribute('aria-pressed', String(value));
   const mobile = matchMedia('(max-width:820px)');
   const rows = many('.item').map(a => {
     const article = document.getElementById(a.hash.slice(1));
-    return {a, article, search:norm(article.textContent), hash:a.hash};
+    return {a, article, search:norm(article.textContent), hash:a.hash,
+            realistic:!!article.querySelector('.realism-note')};
   });
   let active, results = rows;
   const labelTheme = () => {
@@ -3199,10 +3222,12 @@ OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THESE WORKFLOWS.</pre></detai
     }
     move(row, inspect, true);
   };
-  function apply() {
+  function apply(keepHash = false) {
     const terms = norm(q.value).trim().split(/\s+/).filter(Boolean);
+    const featured = selected();
     results = rows.filter(r => {
-      const ok = filters.every(f => !f.value || f.value === r.article.dataset[f.dataset.filter])
+      const ok = (!featured || r.realistic)
+        && filters.every(f => !f.value || f.value === r.article.dataset[f.dataset.filter])
         && terms.every(t => r.search.includes(t));
       r.a.hidden = !ok;
       return ok;
@@ -3210,28 +3235,35 @@ OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THESE WORKFLOWS.</pre></detai
     desk.hidden = !results.length;
     one('.empty').hidden = !!results.length;
     one('#count').textContent = results.length + ' / ' + rows.length + ' 条';
-    if (location.hash) {
-      try {history.replaceState(null,'',location.href.split('#')[0]);} catch {location.hash='';}
+    const url = new URL(location.href);
+    if (!keepHash) url.hash = '';
+    if (featured) url.searchParams.set('style','realism');
+    else if (url.searchParams.get('style') === 'realism') url.searchParams.delete('style');
+    if (url.href !== location.href) {
+      try {history.replaceState(null,'',url.href);} catch {if (!keepHash) location.hash='';}
     }
     move(results[0], false);
   }
   function clear() {
     filters.forEach(f => {f.value='';});
     q.value='';
+    setRealism(false);
     apply();
   }
   function restore() {
+    const featured = new URL(location.href).searchParams.get('style') === 'realism';
+    if (selected() !== featured) {
+      setRealism(featured);
+      apply(true);
+    }
     const notice = many('.notice').find(el => '#' + el.id === location.hash);
     if (notice) {notice.open = true; notice.scrollIntoView({block:'start'}); return;}
     const row = rows.find(r => r.hash === location.hash);
     if (row && !results.includes(row)) {
       filters.forEach(f => {f.value='';});
       q.value='';
-      rows.forEach(r => {r.a.hidden=false;});
-      results = rows;
-      one('#count').textContent = results.length + ' / ' + rows.length + ' 条';
-      desk.hidden = false;
-      one('.empty').hidden = true;
+      if (!row.realistic) setRealism(false);
+      apply(true);
     }
     move(row || results[0], !!row, !!row);
   }
@@ -3263,12 +3295,15 @@ OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THESE WORKFLOWS.</pre></detai
   one('#prev').onclick = () => update(results[results.indexOf(active)-1],true);
   one('#next').onclick = () => update(results[results.indexOf(active)+1],true);
   one('#back').onclick = () => update(active,false);
-  q.oninput = apply;
-  filters.forEach(f => f.onchange = apply);
+  realism.onclick = () => {setRealism(!selected()); apply();};
+  q.oninput = () => apply();
+  filters.forEach(f => f.onchange = () => apply());
   window.addEventListener('hashchange', restore);
+  window.addEventListener('popstate', restore);
   window.addEventListener('pageshow', e => {if (!e.persisted && !location.hash) apply();});
   document.documentElement.classList.add('ready');
   one('#filters').hidden = one('#theme').hidden = one('.step').hidden = false;
+  one('.spotlight').hidden = !rows.some(r => r.realistic);
   restore();
 })();
 </script>

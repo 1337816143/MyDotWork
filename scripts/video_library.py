@@ -31,7 +31,8 @@ REQUIRED = {
     'locator', 'checkedAt', 'tags', 'settings', 'technique', 'promptMode', 'verification',
 }
 OPTIONAL = {'model', 'inputUrl', 'author', 'license', 'licenseUrl', 'prompt', 'publishedAt',
-            'mediaSha256', 'noticeId', 'datasetUrl', 'sourceRevision'} | ROLE_FIELDS
+            'mediaSha256', 'noticeId', 'datasetUrl', 'sourceRevision',
+            'realismNote', 'realismCheckedAt'} | ROLE_FIELDS
 
 
 def check(ok, reason):
@@ -152,6 +153,16 @@ def check_catalog(data):
         check(isinstance(item['settings'], dict) and all(is_text(k) and is_text(v) for k,v in item['settings'].items()), 'invalid settings')
         day = date.fromisoformat(item['checkedAt'])
         check(day.isoformat() == item['checkedAt'], 'use ISO dates')
+        check(('realismNote' in item) == ('realismCheckedAt' in item), 'incomplete realism review')
+        check('极像实拍' not in item['tags'], 'use a reviewed observation instead of a free-form realism tag')
+        if 'realismNote' in item:
+            check(data['schema'] == 'mydotwork.ai-video.v2', 'realism review requires schema v2')
+            check(12 <= len(item['realismNote'].strip()) <= 160, 'need a specific visual observation')
+            check(item['mediaKind'] == 'page' or 'mediaSha256' in item, 'missing reviewed media checksum')
+            review = date.fromisoformat(item['realismCheckedAt'])
+            check(review.isoformat() == item['realismCheckedAt'], 'use ISO review dates')
+            if 'publishedAt' in item:
+                check(date.fromisoformat(item['publishedAt']) <= review, 'visual review before publication')
         if 'sourceRevision' in item:
             check(re.fullmatch(r'[0-9a-f]{40}', item['sourceRevision']), 'invalid source revision')
         if 'publishedAt' in item:
@@ -186,7 +197,8 @@ def check_catalog(data):
         for field, val in item.items():
             if field not in {'sourceUrl','videoUrl','inputUrl','licenseUrl','datasetUrl'}:
                 check('://' not in json.dumps(val, ensure_ascii=False), 'unexpected URL inside text field')
-    check(data['updatedAt'] == max(r['checkedAt'] for r in rows), 'catalog date must equal latest check')
+    check(data['updatedAt'] == max(max(r['checkedAt'], r.get('realismCheckedAt', '')) for r in rows),
+          'catalog date must equal latest check')
     text = decoded_scan_text(json.dumps(data, ensure_ascii=False))
     check(not re.search(r'(?i)libfile_|/workspace/|file_000000|sentinel_|(?:^|\W)(?:cookie|authorization)\s*[:=]|[\w.%+-]+@[\w.-]+\.[a-z]{2,}', text), 'private metadata')
     scan(text)
@@ -217,8 +229,13 @@ def render_pair(row, number, related):
     roles = role_summary(row)
     role_line = ('\n  '+roles) if roles else ''
     family_attr = assistant_family(row)
+    badge = note = ''
+    if 'realismNote' in row:
+        badge = '<span class="realism-badge">极像实拍</span>'
+        note = (f'\n  <p class="realism-note"><b>极像实拍</b>{data["realismNote"]}'
+                f'<span>画面复核 {data["realismCheckedAt"]}</span></p>')
     entry = f"""<a href="#{slug}" class="item"><span class="number">{n}</span><span class="entry"><b>{data['title']}</b>
-    <span class="meta">{listing}{author_suffix} · {kind} · {media_label(row)}</span></span><span class="arrow" aria-hidden="true">›</span></a>"""
+    <span class="meta">{badge}{listing}{author_suffix} · {kind} · {media_label(row)}</span></span><span class="arrow" aria-hidden="true">›</span></a>"""
     chips = ''.join(f'<span>{escape(tag)}</span>' for tag in row['tags'])
     settings = ''.join(f'<div><dt>{escape(k)}</dt><dd>{escape(v)}</dd></div>' for k,v in row['settings'].items())
     if settings:
@@ -259,7 +276,7 @@ def render_pair(row, number, related):
     <a class="permalink" href="#{slug}" aria-label="定位到本条">#</a></header>
   <h2>{data['title']}</h2>
   <div class="descriptor"><strong>{name}</strong><div class="chips">{chips}</div></div>{role_line}
-  <div class="actions">{play}{source}{reference}</div>
+  <div class="actions">{play}{source}{reference}</div>{note}
   <section class="prompt">
     <div class="prompt-top"><h3>{mode}</h3>{copy}</div>{prompt}
     <p class="locator"><b>原文位置：</b>{data['locator']}</p>
@@ -302,6 +319,7 @@ def render(data):
     fields = {
         'BOOT': (ROOT/'src/appearance-boot.js').read_text(encoding='utf-8').strip(),
         'NOTICES': notices, 'DATE': data['updatedAt'], 'COUNT': str(len(rows)), 'MODELS': str(len({r['model'] for r in rows if 'model' in r})),
+        'REALCOUNT': str(sum('realismNote' in r for r in rows)),
         'FILTERS': '\n'.join(filters), 'ENTRIES': '\n'.join(entries), 'PANELS': '\n'.join(panels),
     }
     template = (ROOT/'src/ai-video.html').read_text(encoding='utf-8')
