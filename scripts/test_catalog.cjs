@@ -3318,3 +3318,14 @@ const r285rec=d.records.find(x=>x.id==='gpt-source-followup-r285-20261126'),r285
 assert(r285rec&&r285ev);
 const r285=JSON.parse(fs.readFileSync(path.join(root,'dist/research/2026-11-26/supplier-followup-20261126-evidence.json'),'utf8'));
 assert.equal(r285.round,285);assert.equal(r285.invoice_delta.current_invoice_issue_schedule_claim,'每周二固定出票');assert.equal(r285.invoice_delta.actual_all_mandatory_payment_and_valid_china_vat_cny,null);assert.equal(r285.payforgpt_clarification.current_enterprise_contract_template_requires_temporary_session_claim,true);assert.equal(r285.payforgpt_clarification.no_session_enterprise_delivery_verified,false);assert.equal(r285.qualification.verified_true_plus_wholesale_upstreams,0);
+
+// R287: one-month listed price vs invoice-only component; no sale verified.
+const round287=C.filter(d.records,{task:'project-1',q:'第287轮',from:'2026-12-16',to:'2026-12-16'},d.tasks);
+assert.deepEqual(round287.map(r=>r.id).sort(),['gpt-source-followup-r287-20261216','gpt-source-followup-r287-20261216-evidence']);
+const r287=JSON.parse(fs.readFileSync(path.join(root,'dist/research/2026-12-16/supplier-invoice-terms-evidence.json'),'utf8'));
+assert.equal(r287.prodclub.computed_listing_plus_invoice_component_cny,178.08);
+assert.equal(r287.prodclub.usdt_invoice_policy,false);
+assert.equal(r287.prodclub.observed_actual_payment_total_cny,null);
+assert.equal(r287.gpt_buy.formal_standard_single_order_invoice_terms_verified,false);
+assert.equal(r287.gpt_buy.actual_all_in_cny,null);
+assert.equal(r287.qualification.verified_true_plus_wholesale_upstreams,0);

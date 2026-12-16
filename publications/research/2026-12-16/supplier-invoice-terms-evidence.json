@@ -1,0 +1,299 @@
+{
+  "schema": "mydotwork.gpt-source-delta.v1",
+  "round": 287,
+  "site_version": "1.9.321",
+  "observed_on": "2026-12-16",
+  "observation_window_beijing": [
+    "2026-12-16T10:48:00+08:00",
+    "2026-12-16T10:50:00+08:00"
+  ],
+  "previous_report": "research/2026-12-15/payforgpt-invoice-correction.html",
+  "criteria": {
+    "plan": "ChatGPT Plus",
+    "original_personal_account": true,
+    "quantity": 1,
+    "months": 1,
+    "no_agent_upfront_fee": true,
+    "currency": "CNY",
+    "max_including_all_mandatory_fees_and_valid_china_vat": 170
+  },
+  "prodclub": {
+    "scope": "existing_retail_offer_not_authorized_resale",
+    "offer_url": "https://prodclub.ai/offers/chatgpt-plus-1m",
+    "invoice_policy_url": "https://prodclub.ai/guide/invoice",
+    "historical_round": 67,
+    "historical_observed_on": "2026-11-06",
+    "historical_invoice_rate_on_general_policy_pct": 5,
+    "historical_exact_sku_invoice_eligibility_known": false,
+    "listing_price_cny": 168,
+    "invoice_label_appears_on_exact_offer": true,
+    "stated_invoice_rate_pct": 6,
+    "invoice_route": "RMB Alipay; offer must be marked invoice-eligible",
+    "usdt_discount_cny": 8,
+    "usdt_invoice_policy": false,
+    "computed_listing_plus_invoice_component_cny": 178.08,
+    "computed_component_sum_over_ceiling_cny": 8.08,
+    "observed_actual_payment_total_cny": null,
+    "invoice_type_verified": null,
+    "invoice_issuer_legal_entity": null,
+    "payee_legal_entity": null,
+    "actual_payment_verified": false,
+    "actual_invoice_verified": false,
+    "formal_resale_authorization_verified": false,
+    "merchant_disclaims_openai_affiliation_or_cooperation": true,
+    "has_credential_handling_risk": true,
+    "qualifies_under_170_verified": false
+  },
+  "gpt_buy": {
+    "scope": "existing_retail_offer_and_merchant_b2b_invoice_claim_not_authorized_resale",
+    "offer_url": "https://www.gpt-buy.com/products/chatgpt-plus",
+    "invoice_policy_url": "https://www.gpt-buy.com/help/qa/company-invoice-b2b",
+    "overall_terms_url": "https://www.gpt-buy.com/legal/terms",
+    "baseline": {
+      "rounds": [
+        49,
+        64
+      ],
+      "gpt_buy_observed_on": "2026-11-06",
+      "gpt_buy_first_variant_cny": 130,
+      "gpt_buy_ios_cny": 155,
+      "gpt_buy_default_new_account_cny": 79
+    },
+    "listing_variants": [
+      {
+        "merchant_label": "菲区卡充",
+        "retail_price_cny": 130,
+        "own_account_vendor_claim": true,
+        "month_count": 1
+      },
+      {
+        "merchant_label": "iOS 充值",
+        "retail_price_cny": 157,
+        "own_account_vendor_claim": true,
+        "month_count": 1
+      },
+      {
+        "merchant_label": "美区卡充",
+        "retail_price_cny": 162,
+        "own_account_vendor_claim": true,
+        "month_count": 1
+      }
+    ],
+    "excluded_default_new_account_cny": 81,
+    "public_quantity_min": 1,
+    "public_quantity_max": 1,
+    "b2b_page_label_date": "2026-12-08",
+    "china_invoice_b2b_merchant_claim": true,
+    "after_order_invoice_application_merchant_claim": true,
+    "formal_standard_single_order_invoice_terms_verified": false,
+    "minimum_units_for_domestic_vat_invoice": null,
+    "actual_invoice_type": null,
+    "invoice_fee_cny": null,
+    "payee_legal_entity": null,
+    "invoice_issuer_legal_entity": null,
+    "actual_all_in_cny": null,
+    "actual_payment_verified": false,
+    "actual_invoice_verified": false,
+    "terms_full_page_unpublished": true,
+    "formal_resale_authorization_verified": false,
+    "qualifies_under_170_verified": false,
+    "related_domain_observations": [
+      {
+        "url": "https://www.365buygpt.com/products/chatgpt-plus",
+        "published_retail_cny": [
+          130,
+          155,
+          159
+        ],
+        "offer_labels_same": true,
+        "invoice_claim_same_wording": true,
+        "identity_or_upstream_verified": false
+      },
+      {
+        "url": "https://www.ainovahub.store/products/chatgpt-plus",
+        "published_retail_cny": [
+          130,
+          155,
+          159
+        ],
+        "offer_labels_same": true,
+        "invoice_claim_same_wording": true,
+        "identity_or_upstream_verified": false
+      }
+    ],
+    "related_domains_counted_as_new_independent_sources": 0
+  },
+  "unchanged_checked": [
+    {
+      "merchant": "PayForGPT",
+      "listing_price_cny": 160,
+      "invoice_fee_cny": null,
+      "url": "https://payforgpt.com/price",
+      "prior_round": 286
+    },
+    {
+      "merchant": "OKAI66",
+      "merchant_advertised_invoiced_total_cny": 183,
+      "actual_all_in_cny": null,
+      "url": "https://okai66.com/",
+      "prior_rounds": [
+        27,
+        97
+      ]
+    },
+    {
+      "merchant": "瑶瑶",
+      "listing_price_cny": 129,
+      "invoice_fee_cny": null,
+      "url": "https://kw.yaoyao.chat/guide/fapiao.html",
+      "prior_rounds": [
+        80,
+        230,
+        265
+      ]
+    }
+  ],
+  "official_scope": {
+    "chatgpt_plus_usd_month": 20,
+    "chatgpt_mainland_on_supported_list": false,
+    "official_gift_card_only_us_and_usd": true,
+    "official_gift_card_eligible_web_charges_only": true,
+    "claude_pro_usd_month": 20,
+    "claude_mainland_on_supported_list": false,
+    "claude_current_sale_of_gift_subscriptions": false,
+    "openai_or_app_store_receipt_is_proof_of_china_vat": false
+  },
+  "qualification": {
+    "verified_true_plus_wholesale_upstreams": 0,
+    "verified_single_month_original_account_retail_with_valid_china_vat_and_all_fees_under_cap": 0
+  },
+  "actions": {
+    "purchase": false,
+    "invoice_submission": false,
+    "contact": false,
+    "checkout": false,
+    "login": false,
+    "account_data_submitted": false
+  },
+  "sources": [
+    {
+      "url": "https://prodclub.ai/offers/chatgpt-plus-1m",
+      "kind": "merchant_exact_sku",
+      "observed_on": "2026-12-16",
+      "page_self_labeled_date": null,
+      "point": "¥168/份；保障栏列开票另收6%，USDT折价另列。"
+    },
+    {
+      "url": "https://prodclub.ai/guide/invoice",
+      "kind": "merchant_invoice_policy",
+      "observed_on": "2026-12-16",
+      "page_self_labeled_date": "2026-12-11",
+      "point": "产品须标注可开票；限人民币支付宝订单，USDT不适用。一般说明不承诺该单实际出票。"
+    },
+    {
+      "url": "https://www.gpt-buy.com/products/chatgpt-plus",
+      "kind": "merchant_exact_sku",
+      "observed_on": "2026-12-16",
+      "page_self_labeled_date": null,
+      "point": "单笔一份；原号月卡三项分列，¥81为新账号，不是原号。"
+    },
+    {
+      "url": "https://www.gpt-buy.com/help/qa/company-invoice-b2b",
+      "kind": "merchant_b2b_invoice_claim",
+      "observed_on": "2026-12-16",
+      "page_self_labeled_date": "2026-12-08",
+      "point": "企业采购称支持大陆发票、对公、合同；也提到已付订单可申请。未公布标准一单的票种、票费、收款及出票法人。"
+    },
+    {
+      "url": "https://www.gpt-buy.com/legal/terms",
+      "kind": "merchant_policy_gap",
+      "observed_on": "2026-12-16",
+      "page_self_labeled_date": null,
+      "point": "通用服务条款页面显示内容尚未发布。"
+    },
+    {
+      "url": "https://www.365buygpt.com/products/chatgpt-plus",
+      "kind": "similar_storefront_exact_sku",
+      "observed_on": "2026-12-16",
+      "page_self_labeled_date": null,
+      "point": "同意向规格，不同价与库存，不据模板推断法人或共用货源。"
+    },
+    {
+      "url": "https://www.ainovahub.store/products/chatgpt-plus",
+      "kind": "similar_storefront_exact_sku",
+      "observed_on": "2026-12-16",
+      "page_self_labeled_date": null,
+      "point": "页面报价与365BuyGPT相同，独立运营/授权未核。"
+    },
+    {
+      "url": "https://www.365buygpt.com/help/qa/company-invoice-b2b",
+      "kind": "similar_storefront_b2b_claim",
+      "observed_on": "2026-12-16",
+      "page_self_labeled_date": "2026-12-08",
+      "point": "企业采购开票主张与GPT-Buy同措辞，不作独立证据。"
+    },
+    {
+      "url": "https://www.ainovahub.store/help/qa/company-invoice-b2b",
+      "kind": "similar_storefront_b2b_claim",
+      "observed_on": "2026-12-16",
+      "page_self_labeled_date": "2026-12-08",
+      "point": "企业采购开票主张与GPT-Buy同措辞，不作独立证据。"
+    },
+    {
+      "url": "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
+      "kind": "platform_official",
+      "observed_on": "2026-12-16",
+      "page_self_labeled_date": null,
+      "point": "Plus基本价$20/月，仅为参考非本地全费。"
+    },
+    {
+      "url": "https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories",
+      "kind": "platform_official",
+      "observed_on": "2026-12-16",
+      "page_self_labeled_date": null,
+      "point": "中国大陆不在当前服务支持列表。"
+    },
+    {
+      "url": "https://help.openai.com/en/articles/20001491-buying-and-redeeming-openai-gift-cards",
+      "kind": "platform_official",
+      "observed_on": "2026-12-16",
+      "page_self_labeled_date": null,
+      "point": "官方礼品卡仅适用人在美国且美元计费账号，用于符合条件的网页购买，不等于第三方卡充。"
+    },
+    {
+      "url": "https://openai.com/policies/row-terms-of-use/",
+      "kind": "platform_official",
+      "observed_on": "2026-12-16",
+      "page_self_labeled_date": "2026-01-01",
+      "point": "个人服务条款禁止共享账号凭据；商家所称无需密码不代表不存在授权风险。"
+    },
+    {
+      "url": "https://www.anthropic.com/legal/supported-regions",
+      "kind": "platform_official",
+      "observed_on": "2026-12-16",
+      "page_self_labeled_date": "2026-11-12",
+      "point": "Anthropic 现行支持地区要求也适用于获授权转售；中国大陆不在名单。"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/12938627-how-to-gift-a-claude-subscription",
+      "kind": "platform_official",
+      "observed_on": "2026-12-16",
+      "page_self_labeled_date": "2026-10-30",
+      "point": "官方礼物订阅目前不可新买；不推断过往赠礼无效。"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/8325606-what-is-the-pro-plan",
+      "kind": "platform_official",
+      "observed_on": "2026-12-16",
+      "page_self_labeled_date": "2026-10-30",
+      "point": "Claude Pro 美国月价$20，税按地区展示。"
+    },
+    {
+      "url": "https://inv-veri.chinatax.gov.cn/fpcysm.html",
+      "kind": "tax_authority",
+      "observed_on": "2026-12-16",
+      "page_self_labeled_date": null,
+      "point": "税务查验支持多类中国增值税发票；样票、外国商业收据不是本单验真。"
+    }
+  ]
+}

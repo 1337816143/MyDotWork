@@ -6744,7 +6744,29 @@
       "summary": "PayForGPT 当前公开页面显示普票和专票均另收费；单买含票总价未核实，未达到合格上游的证据标准。",
       "access": "public",
       "metadataApproved": true
-    }
+    },
+      {
+        "id": "gpt-source-followup-r287-20261216",
+        "title": "GPT 源头第287轮：ProdClub 单月开票小计 ¥178.08，GPT-Buy 含票总价未确认",
+        "type": "report",
+        "task": "project-1",
+        "url": "../research/2026-12-16/supplier-invoice-terms.html",
+        "updatedAt": "2026-12-16",
+        "summary": "ProdClub 原号 Plus ¥168，商品页标明开票另收 6%，标价加开票费为 ¥178.08。GPT-Buy 三档原号月卡为 ¥130／157／162，企业采购说明称可开大陆发票，单件全部费用及出票主体未确认。没有核实新的合格上游。",
+        "access": "public",
+        "metadataApproved": true
+      },
+      {
+        "id": "gpt-source-followup-r287-20261216-evidence",
+        "title": "GPT 源头第287轮：ProdClub 单月开票小计 ¥178.08，GPT-Buy 含票总价未确认 · 结构化证据",
+        "type": "dataset",
+        "task": "project-1",
+        "url": "../research/2026-12-16/supplier-invoice-terms-evidence.json",
+        "updatedAt": "2026-12-16",
+        "summary": "ProdClub 原号 Plus ¥168，商品页标明开票另收 6%，标价加开票费为 ¥178.08。GPT-Buy 三档原号月卡为 ¥130／157／162，企业采购说明称可开大陆发票，单件全部费用及出票主体未确认。没有核实新的合格上游。",
+        "access": "public",
+        "metadataApproved": true
+      }
   ],
   "websites": [
     {

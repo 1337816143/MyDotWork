@@ -35,8 +35,8 @@ def build():
             'reportSha256': hashlib.sha256(payload).hexdigest(),
             'reportPath': 'index.html',
             # Latest bounded research observation; individual offer dates remain authoritative.
-            'researchDate': '2026-12-15',
-            'latestResearchSupplement': {'version': '1.286', 'date': '2026-12-15', 'path': 'research/2026-12-15/payforgpt-invoice-correction.html', 'dataPath': 'research/2026-12-15/payforgpt-invoice-correction-evidence.json', 'observationDates': ['2026-11-25', '2026-12-15'], 'previousPath': 'research/2026-11-26/supplier-followup-20261126.html'},
+            'researchDate': '2026-12-16',
+            'latestResearchSupplement': {'version': '1.287', 'date': '2026-12-16', 'path': 'research/2026-12-16/supplier-invoice-terms.html', 'dataPath': 'research/2026-12-16/supplier-invoice-terms-evidence.json', 'observationDates': ['2026-11-05', '2026-11-06', '2026-12-16'], 'previousPath': 'research/2026-12-15/payforgpt-invoice-correction.html'},
             'baselineResearchDate': '2026-10-01',
             'researchVersion': '1.8.12',
             # Historical dates of research/2026-10-02.html and its round2 supplement.
