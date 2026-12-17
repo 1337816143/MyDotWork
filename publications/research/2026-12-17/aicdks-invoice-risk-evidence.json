@@ -1,0 +1,89 @@
+{
+  "schema": "mydotwork.gpt-source-delta.v1",
+  "round": 288,
+  "site_version": "1.9.322",
+  "observed_on": "2026-12-17",
+  "previous_report": "research/2026-12-16/supplier-invoice-terms.html",
+  "criteria": {
+    "plan": "ChatGPT Plus",
+    "original_personal_account": true,
+    "quantity": 1,
+    "months": 1,
+    "no_agent_upfront_fee": true,
+    "currency": "CNY",
+    "max_including_all_mandatory_fees_and_valid_china_vat": 170
+  },
+  "change": {
+    "previous_listing_record": null,
+    "new_evidence": "首次记录 AICDKS 收录的 #109535 挂牌价及开票附加费。仅新增比价平台报价线索，不新增独立商家或合格供货渠道。",
+    "discovery": "查阅 AICDKS 开票专区后核对同编号商品说明与平台免责声明。",
+    "same_or_different_supplier_verified": false
+  },
+  "aicdks": {
+    "role": "comparison_guide",
+    "sku": "109535",
+    "listed_on_self_reported": "2026-10-18",
+    "offer_name": "ChatGPT Plus Full-Price Top-up Monthly Plan · With Official Receipt 1-Month Warranty",
+    "currency": "CNY",
+    "quantity": 1,
+    "months": 1,
+    "account_eligibility_claim": "本人原号，目前无有效订阅",
+    "listing_price_cny": 129,
+    "stated_invoice_type": "增值税普通发票",
+    "stated_invoice_surcharge_pct": 8,
+    "surcharge_on_exact_offer": true,
+    "computed_surcharge_cny": 10.32,
+    "computed_listing_plus_invoice_component_cny": 139.32,
+    "payment_channel_fee_cny": null,
+    "invoice_issuer_legal_entity": null,
+    "payment_recipient_legal_entity": null,
+    "upfront_agent_fee_cny": null,
+    "actual_total_including_valid_china_vat_cny": null,
+    "supplier_legal_entity": null,
+    "actual_invoice_verified": false,
+    "actual_payment_verified": false,
+    "formal_resale_authorization_verified": false,
+    "qualifies_under_170_verified": false,
+    "requires_full_session_credential_per_listing": true,
+    "recommended": false,
+    "classification": "credential_risk_not_recommended",
+    "checkout_terms_claim": "第三方平台按自身规则收取通道费，未见本单具体费率。",
+    "after_sales_claim": "页面标注一个月订阅质保；因账号不符合条件而充值失败可申请全额退款，数字商品一般不退。LDXP 担保申诉截至购买日北京时间 24:00。",
+    "phone_verification_exemption_verified": false
+  },
+  "sources": [
+    {
+      "role": "public_listing",
+      "url": "https://aicdks.com/product/109535?lang=en",
+      "observed_on": "2026-12-17",
+      "page_labeled_listing_date": "2026-10-18",
+      "evidence": "单件月卡、适用账号、标价、普票收费、第三方通道费提示、售后期限及会话凭据风险。"
+    },
+    {
+      "role": "invoice_policy",
+      "url": "https://aicdks.com/invoice",
+      "observed_on": "2026-12-17",
+      "page_self_labeled_date": null,
+      "evidence": "标价默认不含税；提交抬头免费，开票费用另付。#109535 的 8% 来自该商品，不能套用其他规格。"
+    },
+    {
+      "role": "platform_disclaimer",
+      "url": "https://aicdks.com/disclaimer",
+      "observed_on": "2026-12-17",
+      "page_self_labeled_date": null,
+      "evidence": "平台自述为比价导购，第三方平台负责结算与交付，供应方负责供货及质保。"
+    }
+  ],
+  "qualification": {
+    "verified_true_plus_wholesale_upstreams": 0,
+    "new_independent_suppliers_verified": 0,
+    "verified_with_all_fees_and_valid_invoice": 0
+  },
+  "actions": {
+    "contacted_supplier": false,
+    "logged_in": false,
+    "credentials_submitted": false,
+    "purchased": false,
+    "invoice_requested": false
+  }
+}

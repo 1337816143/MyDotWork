@@ -3329,3 +3329,13 @@ assert.equal(r287.prodclub.observed_actual_payment_total_cny,null);
 assert.equal(r287.gpt_buy.formal_standard_single_order_invoice_terms_verified,false);
 assert.equal(r287.gpt_buy.actual_all_in_cny,null);
 assert.equal(r287.qualification.verified_true_plus_wholesale_upstreams,0);
+
+// R288: a comparison listing carries a credential risk; the subtotal is not checkout.
+const round288=C.filter(d.records,{task:'project-1',q:'第288轮',from:'2026-12-17',to:'2026-12-17'},d.tasks);
+assert.deepEqual(round288.map(r=>r.id).sort(),['gpt-source-followup-r288-20261217','gpt-source-followup-r288-20261217-evidence']);
+const r288=JSON.parse(fs.readFileSync(path.join(root,'dist/research/2026-12-17/aicdks-invoice-risk-evidence.json'),'utf8'));
+assert.equal(r288.aicdks.computed_listing_plus_invoice_component_cny,139.32);
+assert.equal(r288.aicdks.payment_channel_fee_cny,null);
+assert.equal(r288.aicdks.actual_total_including_valid_china_vat_cny,null);
+assert.equal(r288.aicdks.recommended,false);
+assert.equal(r288.qualification.new_independent_suppliers_verified,0);

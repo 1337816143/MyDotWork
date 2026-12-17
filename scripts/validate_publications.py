@@ -151,7 +151,7 @@ def validate_publications():
     assert 'Pro 5× 逐档实际扣额：未测' in chart_text
     assert not re.search(r'\b(createObjectURL|fetch|XMLHttpRequest)\s*\(', chart_text)
     assert not (ROOT / 'dist' / chart.replace('.html', '.json')).exists()
-    assert catalog['counts'] == {'artifacts': 615, 'websites': 6, 'tasks': 18}
+    assert catalog['counts'] == {'artifacts': 617, 'websites': 6, 'tasks': 18}
     manifest = json.loads((ROOT / 'dist/release-manifest.json').read_bytes())
     latest = manifest['latestResearchSupplement']
     home_html = (ROOT / 'dist/index.html').read_text(encoding='utf-8')
@@ -160,21 +160,49 @@ def validate_publications():
     home_nav = home_html.split('<nav>', 1)[1].split('</nav>', 1)[0]
     assert home_nav.index('href="#delta-2026-12-15-r286"') < home_nav.index('href="#delta-2026-11-26-r285"')
     assert home_nav.index('href="#delta-2026-12-16-r287"') < home_nav.index('href="#delta-2026-12-15-r286"')
-    assert latest == {
+    assert home_nav.index('href="#delta-2026-12-17-r288"') < home_nav.index('href="#delta-2026-12-16-r287"')
+    assert latest == {'version': '1.288', 'date': '2026-12-17', 'path': 'research/2026-12-17/aicdks-invoice-risk.html', 'dataPath': 'research/2026-12-17/aicdks-invoice-risk-evidence.json', 'observationDates': ['2026-12-17'], 'previousPath': 'research/2026-12-16/supplier-invoice-terms.html'}
+    assert manifest['researchDate'] == '2026-12-17'
+    for suffix, key in [('', 'path'), ('-evidence', 'dataPath')]:
+        row = by_id['gpt-source-followup-r288-20261217' + suffix]
+        assert row['url'] == '../' + latest[key] and row['task'] == 'project-1'
+        assert row['updatedAt'] == latest['date'] and '不建议购买' in row['summary']
+    r288 = json.loads((ROOT / 'dist' / latest['dataPath']).read_bytes())
+    assert r288['schema'] == 'mydotwork.gpt-source-delta.v1'
+    assert r288['round'] == 288 and r288['site_version'] == '1.9.322'
+    assert r288['previous_report'] == latest['previousPath'] and r288['observed_on'] == latest['date']
+    assert r288['criteria']['max_including_all_mandatory_fees_and_valid_china_vat'] == 170
+    offer = r288['aicdks']
+    assert offer['role'] == 'comparison_guide' and offer['sku'] == '109535'
+    assert offer['quantity'] == offer['months'] == 1 and offer['currency'] == 'CNY'
+    assert offer['requires_full_session_credential_per_listing'] and not offer['recommended']
+    assert offer['surcharge_on_exact_offer'] and offer['stated_invoice_type'] == '增值税普通发票'
+    price = Decimal(offer['listing_price_cny'])
+    fee = price * Decimal(offer['stated_invoice_surcharge_pct']) / 100
+    assert price == 129 and fee == Decimal('10.32') == Decimal(str(offer['computed_surcharge_cny']))
+    assert price + fee == Decimal('139.32') == Decimal(str(offer['computed_listing_plus_invoice_component_cny']))
+    assert all(offer[k] is None for k in ('payment_channel_fee_cny', 'invoice_issuer_legal_entity', 'upfront_agent_fee_cny', 'actual_total_including_valid_china_vat_cny', 'supplier_legal_entity'))
+    assert not any(offer[k] for k in ('actual_invoice_verified', 'actual_payment_verified', 'formal_resale_authorization_verified', 'qualifies_under_170_verified', 'phone_verification_exemption_verified'))
+    assert not any(r288['qualification'].values()) and not any(r288['actions'].values())
+    assert {x['url'] for x in r288['sources']} == {'https://aicdks.com/product/109535?lang=en', 'https://aicdks.com/invoice', 'https://aicdks.com/disclaimer'}
+    h288 = (ROOT / 'dist' / latest['path']).read_text(encoding='utf-8')
+    assert '¥139.32' in h288 and '不建议购买' in h288 and '北京时间 24:00' in h288
+    assert not any(term in h288 for term in ('aicdks.com/product/', 'api/auth/session', '<form', '<script'))
+    previous = {
         'version': '1.287', 'date': '2026-12-16',
         'path': 'research/2026-12-16/supplier-invoice-terms.html', 'dataPath': 'research/2026-12-16/supplier-invoice-terms-evidence.json',
         'observationDates': ['2026-11-05', '2026-11-06', '2026-12-16'],
         'previousPath': 'research/2026-12-15/payforgpt-invoice-correction.html',
     }
-    assert manifest['researchDate'] == '2026-12-16'
+    assert previous['path'] == latest['previousPath']
     for suffix, key in [('', 'path'), ('-evidence', 'dataPath')]:
         row = by_id['gpt-source-followup-r287-20261216' + suffix]
-        assert row['url'] == '../' + latest[key]
+        assert row['url'] == '../' + previous[key]
         assert row['task'] == 'project-1' and row['updatedAt'] == '2026-12-16'
-    r287 = json.loads((ROOT / 'dist' / latest['dataPath']).read_bytes())
+    r287 = json.loads((ROOT / 'dist' / previous['dataPath']).read_bytes())
     assert r287['schema'] == 'mydotwork.gpt-source-delta.v1'
     assert r287['round'] == 287 and r287['site_version'] == '1.9.321'
-    assert r287['observed_on'] == '2026-12-16' and r287['previous_report'] == latest['previousPath']
+    assert r287['observed_on'] == '2026-12-16' and r287['previous_report'] == previous['previousPath']
     assert r287['criteria']['max_including_all_mandatory_fees_and_valid_china_vat'] == 170
     assert r287['criteria']['quantity'] == r287['criteria']['months'] == 1
     prod = r287['prodclub']
@@ -201,11 +229,11 @@ def validate_publications():
     assert not any(r287['qualification'].values()) and not any(r287['actions'].values())
     assert not r287['official_scope']['chatgpt_mainland_on_supported_list']
     assert r287['official_scope']['official_gift_card_only_us_and_usd']
-    h287 = (ROOT / 'dist' / latest['path']).read_text(encoding='utf-8')
+    h287 = (ROOT / 'dist' / previous['path']).read_text(encoding='utf-8')
     assert '¥178.08' in h287 and '没有核实新的合格供货' in h287
     assert 'prodclub.ai/offers/' not in h287 and 'gpt-buy.com/products/' not in h287
     assert 'api/auth/session' not in h287 and '<form' not in h287
-    assert by_id['gpt-source-followup-r286-20261215']['url'] == '../' + latest['previousPath']
+    assert by_id['gpt-source-followup-r286-20261215']['url'] == '../' + previous['previousPath']
     prior_data = 'research/2026-12-15/payforgpt-invoice-correction-evidence.json'
     assert by_id['gpt-source-followup-r286-20261215-evidence']['url'] == '../' + prior_data
     r286 = json.loads((ROOT / 'dist' / prior_data).read_bytes())

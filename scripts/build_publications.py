@@ -634,6 +634,8 @@ PUBLICATIONS = (
     ('research/2026-12-15/payforgpt-invoice-correction-evidence.json', '91d1c0b887e9d029e8666a1617cfd7c993a269988eff198edaaa92599a299dd2'),
     ('research/2026-12-16/supplier-invoice-terms.html', 'd549cde9288cb33b3fb5faf041ec98e3ce749bf6ca197c8c0200b318eccbff98'),
     ('research/2026-12-16/supplier-invoice-terms-evidence.json', '117c086679238cf605a1fba26a1af059366cd6423fd98cc0af4f321231f2c395'),
+    ('research/2026-12-17/aicdks-invoice-risk.html', '25d75525d79024d8f3d47f703f60d0f0fb53515a611932c7916cc31acde6ed90'),
+    ('research/2026-12-17/aicdks-invoice-risk-evidence.json', '2dcee2db237e1660d59df0344b65b54c28956eea011bb9f4c2558c518dd77f05'),
 )
 PUBLICATION_ARTIFACTS = [name for name, _ in PUBLICATIONS]
 

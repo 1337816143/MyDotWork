@@ -6766,6 +6766,28 @@
         "summary": "ProdClub 原号 Plus ¥168，商品页标明开票另收 6%，标价加开票费为 ¥178.08。GPT-Buy 三档原号月卡为 ¥130／157／162，企业采购说明称可开大陆发票，单件全部费用及出票主体未确认。没有核实新的合格上游。",
         "access": "public",
         "metadataApproved": true
+      },
+      {
+        "id": "gpt-source-followup-r288-20261217",
+        "title": "GPT 源头第288轮：AICDKS 原号 Plus 月卡，标价与开票费合计 ¥139.32",
+        "type": "report",
+        "task": "project-1",
+        "url": "../research/2026-12-17/aicdks-invoice-risk.html",
+        "updatedAt": "2026-12-17",
+        "summary": "比价平台 AICDKS 收录的 #109535 标价 ¥129，开普票另收 8%（¥10.32）。支付通道费和出票主体未核实，¥139.32 不是含票实付价。该商品要求完整会话凭据，有账号被接管的风险，不建议购买。",
+        "access": "public",
+        "metadataApproved": true
+      },
+      {
+        "id": "gpt-source-followup-r288-20261217-evidence",
+        "title": "GPT 源头第288轮：AICDKS 原号 Plus 月卡，标价与开票费合计 ¥139.32 · 结构化证据",
+        "type": "dataset",
+        "task": "project-1",
+        "url": "../research/2026-12-17/aicdks-invoice-risk-evidence.json",
+        "updatedAt": "2026-12-17",
+        "summary": "比价平台 AICDKS 收录的 #109535 标价 ¥129，开普票另收 8%（¥10.32）。支付通道费和出票主体未核实，¥139.32 不是含票实付价。该商品要求完整会话凭据，有账号被接管的风险，不建议购买。",
+        "access": "public",
+        "metadataApproved": true
       }
   ],
   "websites": [
